@@ -352,6 +352,26 @@
     "library": "lucide"
   },
   "fonts": {
-    "family": "Geist"
+    "heading": {
+      "family": "Geist"
+    },
+    "body": {
+      "family": "Geist"
+    }
+  },
+  "seo": {
+    "organization": {
+      "id": "https://wamatrix.io/#organization",
+      "name": "WaMatrix",
+      "legalName": "Corbital Technologies LLP",
+      "url": "https://wamatrix.io",
+      "logo": "https://wamatrix.io",
+      "sameAs": [
+        "https://x.com/wamatrix_io",
+        "https://www.linkedin.com/company/wamatrixio",
+        "https://www.instagram.com/wamatrix.io"
+      ]
+    },
+    "indexing": "navigable"
   }
 }
