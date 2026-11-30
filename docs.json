@@ -71,6 +71,18 @@
     {
       "source": "/automation/message-types/integrations",
       "destination": "/automation/flow-steps/integrations"
+    },
+    {
+      "source": "/api-reference/auth-&-account/ping",
+      "destination": "/api-reference/auth-and-account/ping"
+    },
+    {
+      "source": "/api-reference/auth-&-account/account",
+      "destination": "/api-reference/auth-and-account/account"
+    },
+    {
+      "source": "/api-reference/auth-&-account/usage",
+      "destination": "/api-reference/auth-and-account/usage"
     }
   ],
   "navigation": {
@@ -359,6 +371,9 @@
       "linkedin": "https://linkedin.com/company/wamatrixio"
     }
   },
+  "feedback": {
+    "issues": false
+  },
   "icons": {
     "library": "lucide"
   },
@@ -373,10 +388,10 @@
   "seo": {
     "organization": {
       "id": "https://wamatrix.io/#organization",
-      "name": "WaMatrix",
+      "name": "WaMatrix.io",
       "legalName": "Corbital Technologies LLP",
       "url": "https://wamatrix.io",
-      "logo": "https://wamatrix.io",
+      "logo": "https://wamatrix.io/logo-512.png",
       "sameAs": [
         "https://x.com/wamatrix_io",
         "https://www.linkedin.com/company/wamatrixio",

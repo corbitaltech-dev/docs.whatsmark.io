@@ -9,3 +9,6 @@ drafts/
 # Internal planning/notes — not a nav page, but excluded explicitly rather than
 # relying only on it staying out of docs.json navigation
 scratchpad/
+
+# Internal SEO / AEO / GEO audit — working notes, not a docs page
+docs-wamatrix-seo-aeo-geo-audit.md

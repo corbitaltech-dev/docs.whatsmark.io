@@ -1,0 +1,122 @@
+# WaMatrix.io
+
+> WaMatrix.io is a WhatsApp Business platform for small businesses. Connect your WhatsApp number and Facebook Messenger, send campaigns to many contacts at once, answer customers from one shared inbox, build chatbots and WhatsApp Flows, take appointment bookings, sell from a WhatsApp catalog, and connect Shopify, WooCommerce or your own software through the REST API. You can start on the Free Forever plan.
+
+These docs explain how to set up and use WaMatrix.io. Limits and prices for each plan are listed only on the Free vs. Paid Plans page.
+
+
+## Start here
+
+- [Quick start](https://docs.wamatrix.io/): New to WaMatrix.io? See what it does, then connect your WhatsApp number and send your first message — no credit card needed.
+- [All Features](https://docs.wamatrix.io/features): Everything WaMatrix.io can do — from your first message to a chatbot that answers while you sleep.
+- [Key Concepts](https://docs.wamatrix.io/getting-started/concepts): The words and rules to know before you set up WaMatrix.io: workspace, channel, template, the 24-hour window, WhatsApp charges, and why messages fail.
+- [Free vs. Paid Plans](https://docs.wamatrix.io/getting-started/free-vs-paid): What you get on the Free Forever plan, what Professional adds, and how to tell when it's time to move up.
+- [Create your account](https://docs.wamatrix.io/getting-started/register): Sign up for WaMatrix.io, verify your WhatsApp number, and set up your own workspace, ready to send your first message. No card needed to start.
+- [Log in](https://docs.wamatrix.io/getting-started/log-in): Find your WaMatrix.io workspace, sign back in, reset a forgotten password, and turn on two-factor security.
+
+## Billing
+
+- [Plans & Subscription](https://docs.wamatrix.io/billing/plans-and-subscription): Manage your WaMatrix.io subscription — upgrade, change your billing cycle, renew, turn auto-renewal on or off, and cancel or resume.
+- [Payments & Invoices](https://docs.wamatrix.io/billing/payments-and-invoices): How to pay for your WaMatrix.io subscription, apply a coupon, and download your invoices.
+- [Add-ons & Upgrades](https://docs.wamatrix.io/billing/addons-and-upgrades): Raise a single limit — more contacts, team seats, AI, or your own domain — without changing your whole plan.
+
+## Channels
+
+- [Connecting WhatsApp](https://docs.wamatrix.io/core-setup/channels/whatsapp): How to connect a WhatsApp Business Account to WaMatrix.io via Embedded Signup or manually, and manage its health and business profile.
+- [Connecting Messenger](https://docs.wamatrix.io/core-setup/channels/messenger): How to connect a Facebook Page to WaMatrix.io via Embedded Signup or manually, to send and receive Messenger conversations.
+- [Blocked users](https://docs.wamatrix.io/core-setup/channels/blocked-users): Stop a customer from messaging your WhatsApp number, and see everyone you have blocked in the Blocked users list.
+
+## Contacts
+
+- [Managing Contacts](https://docs.wamatrix.io/contacts/managing-contacts): Keep your all contacts organized and manage their information from a single place.
+- [Importing & Exporting](https://docs.wamatrix.io/contacts/import-export): Add many contacts at once from a file, and download your contact list as a file.
+- [Bulk Actions & Merge](https://docs.wamatrix.io/contacts/bulk-actions-and-merge): Update many contacts in one go — change status, groups, labels, or owner — and join duplicate records into one.
+- [Team follow-ups](https://docs.wamatrix.io/contacts/follow-ups): Create reminders for your team to call, message, or follow up with contacts.
+
+## Messaging
+
+- [WhatsApp Templates](https://docs.wamatrix.io/messaging/whatsapp-templates): WhatsApp Templates are pre-approved message formats used to communicate with customers on WhatsApp.
+- [Messenger Templates](https://docs.wamatrix.io/messaging/messenger-templates): Messenger Templates are reusable message blocks used to communicate with customers on Facebook Messenger.
+- [QR Codes](https://docs.wamatrix.io/messaging/qr-codes): Turn posters, packaging and ads into WhatsApp chats. Customers scan, tap Send, and the conversation starts.
+- [Campaigns](https://docs.wamatrix.io/messaging/campaigns): Send one WhatsApp or Messenger message to many contacts at once with WaMatrix.io campaigns, then see how many were delivered, read, or failed.
+- [Live Chat](https://docs.wamatrix.io/messaging/live-chat): One place to handle all your WhatsApp and Messenger chats with customers.
+- [Merge Fields](https://docs.wamatrix.io/messaging/merge-fields): Add contact details to your message so each person gets a personalized message.
+
+## Commerce
+
+- [Sell on WhatsApp](https://docs.wamatrix.io/commerce/overview): Show your products in WhatsApp, take orders from customer carts, and get paid without the customer leaving the chat.
+- [Connect your catalog](https://docs.wamatrix.io/commerce/catalog): Create a product catalog for your WhatsApp account, or connect the one you already have in Meta.
+- [Products](https://docs.wamatrix.io/commerce/products): Add, edit and remove the products in your WhatsApp catalog, and see which ones Meta has approved.
+- [Send products](https://docs.wamatrix.io/commerce/send-products): Send one product, a list, a carousel or your whole catalog to customers in chat, campaigns and automations.
+- [Orders](https://docs.wamatrix.io/commerce/orders): See every cart your customers send on WhatsApp, follow each order from new to completed, and keep the customer updated.
+- [Get paid](https://docs.wamatrix.io/commerce/payments): Connect your own payment account, then ask customers to pay for their WhatsApp orders, check payments and give refunds.
+
+## Automation
+
+- [Automation](https://docs.wamatrix.io/automation/overview): Build WhatsApp chatbots with a drag-and-drop flow builder to automate replies, answer common questions, and guide customers through flows.
+- [Generate with AI](https://docs.wamatrix.io/automation/generate-with-ai): Describe the chatbot you want in plain English and get a ready-to-edit flow you can change however you like.
+- [AI Assistants](https://docs.wamatrix.io/automation/ai-assistants): Automatically give your customers quick, helpful answers on WhatsApp and Messenger using AI trained on your documents and website.
+- [Flow Builder](https://docs.wamatrix.io/automation/flow-builder): Build your chatbot by adding flow steps, connecting them together, and defining how each conversation should progress.
+- [Basic Flow Steps](https://docs.wamatrix.io/automation/flow-steps/basic): Everything you need to send messages to your customers, from simple text messages to interactive buttons and approved WhatsApp or Messenger templates.
+- [Interactive Flow Steps](https://docs.wamatrix.io/automation/flow-steps/interactive): Make your conversations more interactive with messages that customers can click, open, or view directly in WhatsApp.
+- [Ask Flow Steps](https://docs.wamatrix.io/automation/flow-steps/ask): Collect customer information by asking questions and automatically saving their answers.
+- [Advanced Flow Steps](https://docs.wamatrix.io/automation/flow-steps/advanced): Control what happens next in your chatbot by adding decisions, delays, actions, and connections to other systems.
+- [Integration Flow Steps](https://docs.wamatrix.io/automation/flow-steps/integrations): Save customer replies straight to a Google Sheet, or turn a booking into a Google Calendar event — automatically, with no manual copy-paste.
+
+## Appointments & Flows
+
+- [WhatsApp Flows](https://docs.wamatrix.io/appointment-and-flow/whatsapp-flows): Build **Form** that open inside a WhatsApp chat and collect answers from your customers.
+- [Appointments](https://docs.wamatrix.io/appointment-and-flow/appointments): View and manage appointments booked through your WhatsApp booking form.
+- [Form Builder](https://docs.wamatrix.io/appointment-and-flow/form-builder): Build a form for enquiries, bookings or sign-ups. Every response becomes a contact, with an instant WhatsApp reply.
+
+## Reporting
+
+- [Dashboard & Feature Usage](https://docs.wamatrix.io/reporting/dashboard-and-usage): See your WaMatrix.io workspace at a glance: recent activity, plan usage and limits, upcoming campaigns, and messaging performance in one dashboard.
+- [WhatsApp Analytics](https://docs.wamatrix.io/reporting/whatsapp-analytics): See what Meta charges you for WhatsApp, how many messages you sent, and how each template performs, with numbers that match Meta's billing records.
+- [Activity Log](https://docs.wamatrix.io/reporting/activity-logs): Track all activity across your workspace and see who performed each action.
+- [Notifications](https://docs.wamatrix.io/reporting/notifications): See WaMatrix.io notifications for approved templates, finished bulk actions and account changes from the bell icon, and open the full list anytime.
+
+## Media
+
+- [Media Library](https://docs.wamatrix.io/media/media-library): Upload photos, videos, audio and documents to the WaMatrix.io Media Library once, sort them into folders, and reuse them anywhere you attach a file.
+
+## Setup
+
+- [Team](https://docs.wamatrix.io/core-setup/team-and-roles): Add the people who work in your workspace and decide what they can do.
+- [Roles & Permissions](https://docs.wamatrix.io/core-setup/roles-and-permissions): Create roles like Sales Agent or Manager in WaMatrix.io, choose what each role can see and do, and update access for everyone using it at once.
+- [Invite Team Members](https://docs.wamatrix.io/core-setup/invitation-acceptance): Invite a colleague to your WaMatrix.io workspace by email, choose their role, keep track of pending invitations, and see what they do to join.
+- [Statuses](https://docs.wamatrix.io/core-setup/statuses): Use statuses to track the current stage of every contact, such as New Lead, Follow Up, or Customer.
+- [Sources](https://docs.wamatrix.io/core-setup/sources): Know where every contact came from — WhatsApp, ads, your website, or a referral.
+- [Labels](https://docs.wamatrix.io/core-setup/labels): Add colored labels such as VIP, Hot Lead, or Follow Up to make important contacts easy to identify.
+- [Groups](https://docs.wamatrix.io/core-setup/groups): Use groups to organize contacts with similar interests or categories. This makes it easier to manage and communicate with specific contacts.
+- [Canned Replies](https://docs.wamatrix.io/core-setup/canned-replies): Save the replies you send often and drop them into a chat with a shortcut.
+- [AI Prompts](https://docs.wamatrix.io/core-setup/ai-prompts): Save your own instructions that let AI rewrite a message the way you want.
+- [WhatsApp Activity Log](https://docs.wamatrix.io/core-setup/whatsapp-activity-log): See every WhatsApp message your workspace sent from campaigns, automations and chat, check its delivery status, and find out why a message failed.
+- [Custom Fields](https://docs.wamatrix.io/core-setup/custom-fields): Store extra details about your contacts, like company name or renewal date.
+- [API Tokens](https://docs.wamatrix.io/core-setup/api-keys): Create API tokens to securely connect other applications to your workspace.
+
+## Settings
+
+- [General](https://docs.wamatrix.io/settings/general): Set your WaMatrix.io workspace name, timezone, and date and time format, and see where each setting is used across campaigns, chats and invoices.
+- [Business Hours](https://docs.wamatrix.io/settings/business-hours): Set your weekly opening hours and closed dates in WaMatrix.io, so customers can only book appointments at times when your business is open.
+- [Billing Details](https://docs.wamatrix.io/settings/billing-details): Set the company name, email, GST number, country and address that appear in the Bill To section of your WaMatrix.io invoices, and how tax is applied.
+- [Custom Domain](https://docs.wamatrix.io/settings/custom-domain): Use your own website address for your workspace instead of the default WaMatrix.io address.
+- [Contact Defaults](https://docs.wamatrix.io/settings/contact-configuration): Set the default details applied to new contacts that are created automatically when someone messages you.
+- [Webhooks](https://docs.wamatrix.io/settings/webhooks): Webhook forwarding sends a copy of each WhatsApp event to your own server or app.
+- [Google Accounts](https://docs.wamatrix.io/settings/google-accounts): Connect a Google account to use Google Sheets and Google Calendar steps in your automation flows.
+- [Inbound Media](https://docs.wamatrix.io/settings/inbound-media): Automatically save your own copy of the photos and files customers send you on WhatsApp.
+- [Opt-out](https://docs.wamatrix.io/settings/opt-out): Let customers unsubscribe from your marketing messages by replying with a word like STOP.
+- [Read receipts](https://docs.wamatrix.io/settings/read-receipts): Choose whether customers see blue ticks and a typing bubble while your team replies in chat.
+- [Shopify](https://docs.wamatrix.io/settings/shopify): Connect your Shopify store to WaMatrix.io and send WhatsApp messages automatically when an order is placed, shipped or delivered, or a cart is left.
+- [WooCommerce](https://docs.wamatrix.io/settings/woocommerce): Connect your WooCommerce store to automatically send WhatsApp messages to your customers.
+- [Account & Danger Zone](https://docs.wamatrix.io/settings/account-and-danger-zone): What to check before you close your WaMatrix.io workspace, what happens to your account afterwards, and how to close it from Settings → Account.
+- [Profile & Sessions](https://docs.wamatrix.io/settings/profile): Manage your WaMatrix.io profile: change your name, photo and password, turn on two-factor authentication, and sign out devices you don't recognise.
+
+## REST API
+
+- [API Overview](https://docs.wamatrix.io/overview): Connect your own software to WaMatrix.io — what the API can do, and how to get your access token.
+- Endpoint reference: contacts, statuses, sources, groups, labels, templates, messages, conversations and OTP. Every endpoint page is included in the full docs file below.
+
+## Optional
+
+- [Full documentation in one file](https://docs.wamatrix.io/llms-full.txt): every page as Markdown
