@@ -1,5 +1,25 @@
+# robots.txt for docs.wamatrix.io
+#
+# Every crawler may read every page: search engines (Googlebot, Bingbot),
+# AI search and answer bots (OAI-SearchBot, ChatGPT-User, PerplexityBot,
+# Claude-SearchBot), and AI training crawlers (GPTBot, ClaudeBot,
+# Google-Extended).
+#
+# Content-Signal (contentsignals.org) states how the content may be used
+# after it is crawled:
+#   search=yes    - may appear in search results with links and snippets
+#   ai-input=yes  - may be used to answer questions in AI tools (ChatGPT,
+#                   Perplexity, Google AI Overviews), usually with a citation
+#   ai-train=yes  - may be used to train AI models, so they know WaMatrix.io
+#                   and how it works without a live lookup
+#
+# Do not block /_mintlify/: it serves the CSS and JS that search engines
+# need to render the pages.
+#
+# A summary of the docs for AI tools is at https://docs.wamatrix.io/llms.txt
+
 User-agent: *
-Content-Signal: ai-train=no, search=yes, ai-input=yes
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 Sitemap: https://docs.wamatrix.io/sitemap.xml
