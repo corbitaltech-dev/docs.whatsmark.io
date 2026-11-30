@@ -13,6 +13,14 @@ These docs explain how to set up and use WaMatrix.io. Limits and prices for each
 - [Free vs. Paid Plans](https://docs.wamatrix.io/getting-started/free-vs-paid): What you get on the Free Forever plan, what Professional adds, and how to tell when it's time to move up.
 - [Create your account](https://docs.wamatrix.io/getting-started/register): Sign up for WaMatrix.io, verify your WhatsApp number, and set up your own workspace, ready to send your first message. No card needed to start.
 - [Log in](https://docs.wamatrix.io/getting-started/log-in): Find your WaMatrix.io workspace, sign back in, reset a forgotten password, and turn on two-factor security.
+- [WhatsApp Business app vs. Cloud API](https://docs.wamatrix.io/getting-started/cloud-api-vs-business-app): Business app or Cloud API? Compare team access, chatbots, broadcasts, templates and cost, see when to switch, and keep your app while you do.
+- [Common questions](https://docs.wamatrix.io/getting-started/faq): Straight answers about WaMatrix.io: the Free Forever plan, what Meta charges, keeping the WhatsApp Business app, the 24-hour rule, and templates.
+
+## Use cases
+
+- [Recover abandoned carts on WhatsApp](https://docs.wamatrix.io/use-cases/abandoned-cart-recovery): Win back shoppers who leave your Shopify or WooCommerce checkout with an automatic WhatsApp reminder that links them straight back to their cart.
+- [Appointment booking and reminders on WhatsApp](https://docs.wamatrix.io/use-cases/appointment-reminders): Let customers book, reschedule or cancel appointments inside WhatsApp, then send automatic confirmations and reminders so fewer people miss their slot.
+- [Send one-time passcodes on WhatsApp](https://docs.wamatrix.io/use-cases/otp-verification): Verify sign-ups and logins with one-time passcodes sent over WhatsApp. WaMatrix.io creates each code, delivers it and checks it for you.
 
 ## Billing
 

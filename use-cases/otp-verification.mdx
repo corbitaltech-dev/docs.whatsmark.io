@@ -1,0 +1,137 @@
+---
+title: "Send one-time passcodes on WhatsApp"
+description: "Verify sign-ups and logins with one-time passcodes sent over WhatsApp. WaMatrix.io creates each code, delivers it and checks it for you."
+icon: "shield-check"
+keywords: ["WhatsMark", "WaMatrix.io", "OTP", "one-time passcode", "WhatsApp OTP", "verification code", "two-step verification", "authentication template", "API"]
+---
+
+To send one-time passcodes over WhatsApp, get an **Authentication** template approved, create an API token, and have your website or app ask WaMatrix.io to send a code and then check the code your customer types in. WaMatrix.io creates each code, sends it from your WhatsApp number and tells you whether it matches.
+
+Your customers get their code in an app they already use, with a button to copy it. *(The REST API needs a paid plan.)*
+
+## What you get
+
+<CardGroup cols={2}>
+  <Card title="Codes where customers already are" icon="message-circle">
+    The passcode arrives in WhatsApp, from your own business number.
+  </Card>
+
+  <Card title="Less typing for the customer" icon="copy">
+    A **Copy Code** button on every device, and one-tap or automatic filling in your Android app.
+  </Card>
+
+  <Card title="Nothing to store on your side" icon="lock">
+    WaMatrix.io creates each code, keeps it scrambled, and does the checking.
+  </Card>
+
+  <Card title="Resend and cancel built in" icon="refresh-cw">
+    Send a fresh code when someone asks for one, or cancel a code you no longer need.
+  </Card>
+
+  <Card title="Always know where a code stands" icon="list-checks">
+    Check whether a code is still waiting, verified, expired or cancelled.
+  </Card>
+</CardGroup>
+
+## Before you start
+
+<AccordionGroup>
+  <Accordion title="A paid plan" icon="credit-card">
+    The REST API and API tokens are part of **Professional**. They aren't on the Free Forever plan. See [Free vs. paid](/getting-started/free-vs-paid).
+  </Accordion>
+
+  <Accordion title="A connected WhatsApp number" icon="smartphone">
+    Codes go out from your own WhatsApp Business number. In WaMatrix.io a connected number is called a **channel**. If you haven't connected one yet, start with [Connecting WhatsApp](/core-setup/channels/whatsapp).
+  </Accordion>
+
+  <Accordion title="An approved Authentication template" icon="file-text">
+    WhatsApp only lets a business start a chat with a pre-approved message. These pre-approved messages are called **templates**: reusable message formats with blanks that are filled in when you send. Passcodes must use a template in the **Authentication** category, on the same WhatsApp account as the number you send from. Step 1 below covers this.
+  </Accordion>
+
+  <Accordion title="Whoever looks after your website or app" icon="code">
+    Your sign-up or login screen is what asks WaMatrix.io for a code, so the person who builds it adds the requests described in the [API reference](/overview).
+  </Accordion>
+</AccordionGroup>
+
+## Set it up
+
+<Steps>
+  <Step title="Create an Authentication template" icon="file-check">
+    Go to **Templates → WhatsApp → Create Template** and choose **Authentication**. The category is fixed to **Authentication** for you. Under **OTP button type**, choose how the customer uses the code:
+
+    - **Copy Code** works on every device, including iPhone and web.
+    - **One-Tap Autofill** and **Zero-Tap** fill the code in for them, in your Android app only.
+
+    Turn on the security recommendation to add a "do not share this code" note. Meta reviews the template, and you can use it once it shows **APPROVED**.
+
+    Details: [Authentication templates](/messaging/whatsapp-templates#authentication)
+  </Step>
+
+  <Step title="Create an API token" icon="key">
+    Go to **Setup → API Tokens** and create a token. Give it a name you'll recognise, such as `Website login`, and choose only the permissions it needs. For passcodes, that's sending codes (`otp:send`) and checking them (`otp:verify`). Copy the token straight away, because it's shown only once.
+
+    Details: [API tokens](/core-setup/api-keys)
+  </Step>
+
+  <Step title="Send a code" icon="send">
+    When a customer signs up or logs in, your website or app asks WaMatrix.io to send a code to their phone number, saying which number to send from and which template to use. You can also set how long the code stays valid. WaMatrix.io creates the code, sends it, and returns a reference you keep for the next steps.
+
+    Details: [Send OTP](/api-reference/otp/send-otp)
+  </Step>
+
+  <Step title="Check the code they type in" icon="badge-check">
+    Pass the reference and the code the customer entered back to WaMatrix.io. If it matches, the code is marked verified and you let them in. A wrong code uses up one of a limited number of tries.
+
+    Details: [Verify OTP](/api-reference/otp/verify-otp)
+  </Step>
+
+  <Step title="Handle resends and cancellations" icon="refresh-cw">
+    If the code didn't arrive, request a fresh one on the same reference. This resets the tries and extends the time it stays valid. If the customer gives up, cancel the code. You can look up where any code stands at any time.
+
+    Details: [Resend OTP](/api-reference/otp/resend-otp) · [Cancel OTP](/api-reference/otp/cancel-otp) · [Get OTP status](/api-reference/otp/get-otp-status)
+  </Step>
+</Steps>
+
+<Check>
+  Get an **Authentication** template **APPROVED** → create an API token with the OTP permissions → send a code → verify what the customer types → resend or cancel when needed.
+</Check>
+
+## Common questions
+
+<AccordionGroup>
+  <Accordion title="Does WhatsApp charge for passcodes?">
+    Yes. Meta charges for each Authentication template that's delivered, even if the customer messaged you recently, and the rate depends on the customer's country. This is separate from your WaMatrix.io plan. See [What WhatsApp charges you](/getting-started/concepts#what-whatsapp-charges-you), or Meta's own [pricing page](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing).
+  </Accordion>
+
+  <Accordion title="Why does it have to be an Authentication template?">
+    Meta sorts every template into a category, and passcodes belong in **Authentication**. WaMatrix.io only sends codes with an approved template from that category. This is a WhatsApp rule, not a WaMatrix.io one. Meta explains it in its [template guide](https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/overview).
+  </Accordion>
+
+  <Accordion title="Can someone flood a customer with codes?">
+    No. To protect your customers and your number, WaMatrix.io limits how often one phone number can receive codes and how soon you can resend. The current figures are on [Send OTP](/api-reference/otp/send-otp) and [Resend OTP](/api-reference/otp/resend-otp).
+  </Accordion>
+
+  <Accordion title="Can I fill the code in automatically on iPhone?">
+    Not with WhatsApp's autofill. **One-Tap Autofill** and **Zero-Tap** work only in Android apps. **Copy Code** works everywhere, so it's the safe choice if your customers use a mix of phones.
+  </Accordion>
+</AccordionGroup>
+
+## Where to next
+
+<CardGroup cols={2}>
+  <Card title="Explore the full API" icon="book-open" href="/overview">
+    Send messages, manage contacts and read conversations from your own software. *(Needs a paid plan.)*
+  </Card>
+
+  <Card title="Try it live" icon="play" href="https://api.wamatrix.io/docs">
+    Send real requests against your workspace from the interactive API page.
+  </Card>
+
+  <Card title="See how a template performs" icon="chart-column" href="/messaging/whatsapp-templates#managing-existing-templates">
+    Open **View Stats** for sent, delivered and read figures.
+  </Card>
+
+  <Card title="Keep your number in good standing" icon="shield" href="/getting-started/concepts">
+    Learn the WhatsApp rules behind every message, including what affects your number's reputation.
+  </Card>
+</CardGroup>

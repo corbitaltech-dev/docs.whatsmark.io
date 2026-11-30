@@ -1,0 +1,136 @@
+---
+title: "Common questions"
+description: "Straight answers about WaMatrix.io: the Free Forever plan, what Meta charges, keeping the WhatsApp Business app, the 24-hour rule, and templates."
+icon: "circle-question-mark"
+keywords: ["WhatsMark", "WaMatrix.io", "FAQ", "common questions", "WhatsApp Business", "free forever", "WhatsApp pricing", "Meta charges", "24-hour rule", "message templates", "coexistence", "shared inbox", "Shopify", "WooCommerce", "API", "Messenger"]
+---
+
+WaMatrix.io lets you and your team chat with customers, send broadcasts and run chatbots from your own WhatsApp Business number, and you can start on the Free Forever plan without a card. Below are short, direct answers to the questions people ask most before they sign up.
+
+## Plans and cost
+
+### What does WaMatrix.io cost?
+
+You can start on the **Free Forever** plan with no credit card, and move to the paid **Professional** plan when you need more. Both plans are the same product — the plan decides how much you can use and which extras are unlocked. Every limit and feature is listed on [Free vs. paid plans](/getting-started/free-vs-paid), and current prices are on the [pricing page](https://wamatrix.io/pricing).
+
+### Is there a free plan?
+
+Yes. The **Free Forever** plan includes your own connected number, the shared inbox, templates and campaigns, chatbot flows and a monthly allowance of AI usage. It's built for a business run by one person. See [what each plan includes](/getting-started/free-vs-paid).
+
+### What happens when I reach a limit on my plan?
+
+You're stopped from adding more and told which limit you've reached. **Nothing you already have is removed, hidden or switched off.** See [Free vs. paid plans](/getting-started/free-vs-paid#hitting-a-limit-never-deletes-anything).
+
+### Does WhatsApp (Meta) charge me separately?
+
+Yes, for some messages. Meta charges for certain messages your business sends, and that's separate from your WaMatrix.io plan. So there are two bills:
+
+- **Your WaMatrix.io plan** pays for the software.
+- **Meta's message charges** pay for the WhatsApp messages you send.
+
+**What's free**
+
+- Every message a customer sends you.
+- Your replies in your own words within 24 hours of the customer's last message, up to a free monthly allowance for each number.
+- Messages to someone who reached you by tapping a WhatsApp ad, while Meta's free window is open.
+
+**What's charged**
+
+- Every template you send: marketing, utility (order updates, reminders) and authentication (login codes).
+- Replies beyond the free monthly allowance.
+
+You only pay for messages that are **delivered**. A message that never reaches the phone isn't billed. The price depends on the type of message and the customer's country. Marketing messages cost the most.
+
+You can see what Meta has charged you, broken down by message type, on [WhatsApp Analytics](/reporting/whatsapp-analytics). For the full picture, see [what WhatsApp charges you](/getting-started/concepts#what-whatsapp-charges-you).
+
+<Note>
+  This is a WhatsApp rule, not a WaMatrix.io one, and Meta changes which messages are free from time to time. Meta publishes the current rates and every free case under [pricing](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing).
+</Note>
+
+## Your number
+
+### Can I keep using my number in the WhatsApp Business app?
+
+Yes. If your number is already on the **WhatsApp Business app**, WaMatrix.io can connect alongside it. You keep using the app on your phone, your chat history and contacts from the app are brought in, and new messages stay in sync between the app and WaMatrix.io. See [Connecting WhatsApp](/core-setup/channels/whatsapp#coexistence-mode).
+
+### Which phone number can I connect?
+
+A number that **isn't on WhatsApp at all**, or one you're **already using in the WhatsApp Business app**. You'll also need a Facebook account and a Meta Business account, because WhatsApp belongs to Meta and connecting a business number goes through them. See [Connecting WhatsApp](/core-setup/channels/whatsapp).
+
+### Do I need to get my business verified by Meta?
+
+Not to get started. Business verification isn't required to connect your number or send messages, but it lifts how many new customers you're allowed to message each day, so it's worth doing soon. See [Key concepts](/getting-started/concepts#your-business-identity).
+
+### Can WaMatrix.io get me the verified badge next to my business name?
+
+No platform can. Meta grants the badge based on how well known your brand is, and it can't be bought. You don't need it to message customers — a clear display name does that job. See [Key concepts](/getting-started/concepts#your-business-identity).
+
+## Messaging rules
+
+### Why can't I message a customer freely after a while?
+
+Because WhatsApp only lets you write back freely for 24 hours after a customer messages you. Each new message from them restarts the 24 hours. After a full day of silence from their side, you can only reach them again with an approved template — in **Chat**, the reply box is replaced by a **Send template** button.
+
+<Note>
+  This is a WhatsApp rule that every business on the platform follows. Meta explains it under [customer service windows](https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/send-messages#customer-service-windows).
+</Note>
+
+### Why do I need templates?
+
+WhatsApp doesn't let businesses open a conversation in their own words, so your first message to someone has to be one Meta has approved in advance. These pre-approved messages are called **templates** — reusable message formats with blanks for each person's name, order number and so on. Write one once, get it approved, and send it to anyone, any number of times.
+
+### How does template approval work?
+
+You write the template in **Templates → WhatsApp → Create Template**, choose a category such as **Marketing** or **Utility**, and submit it to Meta. It shows **PENDING** while Meta reviews it, then changes to **APPROVED** or rejected — and WaMatrix.io notifies you the moment it does. If it's rejected, the reason is shown, and you can edit and resubmit as often as you need.
+
+Already have approved templates in your Meta Business account? Click **Sync Templates** to bring them in. See [WhatsApp templates](/messaging/whatsapp-templates).
+
+<Note>
+  Approval is Meta's decision, and Meta can later pause or switch off a template that people repeatedly block or report. Meta lists every status and the rules behind them under [message templates](https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/overview).
+</Note>
+
+### Can I send a broadcast to my whole contact list?
+
+Yes. A **Template Campaign** sends one approved template to everyone, one group, or a list you pick, now or scheduled for later. Message people who gave you their number — WhatsApp limits how many new customers you can reach each day, and that limit rises as people engage with your messages. See [Campaigns](/messaging/campaigns).
+
+<Note>
+  WhatsApp requires people to have agreed to hear from you before you message them. See Meta's [Messaging Policy](https://whatsappbusiness.com/policy/) and its guide to [messaging limits](https://developers.facebook.com/documentation/business-messaging/whatsapp/messaging-limits).
+</Note>
+
+## Working with your team and tools
+
+### Can my team share one inbox?
+
+Yes — everyone answers customers from the same **Chat** screen, each on their own login, and you can assign conversations and leave private notes. The shared inbox is on both plans. *(More than one team member needs a paid plan.)* See [Team](/core-setup/team-and-roles) and [Live Chat](/messaging/live-chat).
+
+### Does WaMatrix.io work with Shopify or WooCommerce?
+
+Yes. Connect your store to send WhatsApp messages automatically when someone places an order, when it ships, and when they leave without finishing a purchase — Shopify also covers delivery. *(Shopify and WooCommerce need a paid plan.)* See [Shopify](/settings/shopify) and [WooCommerce](/settings/woocommerce).
+
+### Can I connect WaMatrix.io to my own software?
+
+Yes. The **REST API** lets your own systems work with your contacts, templates, messages, conversations and channels instead of doing it by hand on screen. *(The API needs a paid plan.)* See the [API overview](/overview).
+
+### Does WaMatrix.io support Facebook Messenger?
+
+Yes. Connect a Facebook Page as a channel and its Messenger chats land in the same inbox as your WhatsApp ones. On Messenger the customer has to message you first, and Messenger templates are saved replies you can use straight away, with no Meta approval. See [Connecting Messenger](/core-setup/channels/messenger).
+
+## Where to next
+
+<CardGroup cols={2}>
+  <Card title="WhatsApp Business app vs. Cloud API" icon="arrow-left-right" href="/getting-started/cloud-api-vs-business-app">
+    What each one does, and when it's time to move up.
+  </Card>
+
+  <Card title="Connecting WhatsApp" icon="message-circle" href="/core-setup/channels/whatsapp">
+    Connect your number through Meta's own pop-up window.
+  </Card>
+
+  <Card title="WhatsApp templates" icon="file-text" href="/messaging/whatsapp-templates">
+    Write your first template and send it to Meta for approval.
+  </Card>
+
+  <Card title="The shared inbox" icon="messages-square" href="/messaging/live-chat">
+    How your team handles conversations together.
+  </Card>
+</CardGroup>

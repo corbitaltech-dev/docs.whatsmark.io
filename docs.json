@@ -98,7 +98,17 @@
               "getting-started/concepts",
               "getting-started/free-vs-paid",
               "getting-started/register",
-              "getting-started/log-in"
+              "getting-started/log-in",
+              "getting-started/cloud-api-vs-business-app",
+              "getting-started/faq"
+            ]
+          },
+          {
+            "group": "Use cases",
+            "pages": [
+              "use-cases/abandoned-cart-recovery",
+              "use-cases/appointment-reminders",
+              "use-cases/otp-verification"
             ]
           },
           {

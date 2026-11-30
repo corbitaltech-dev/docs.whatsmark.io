@@ -1,0 +1,145 @@
+---
+title: "Appointment booking and reminders on WhatsApp"
+description: "Let customers book, reschedule or cancel appointments inside WhatsApp, then send automatic confirmations and reminders so fewer people miss their slot."
+icon: "calendar-clock"
+keywords: ["WhatsMark", "WaMatrix.io", "appointment reminders", "WhatsApp booking", "appointment booking", "booking form", "no-shows", "Google Calendar", "WhatsApp Flows"]
+---
+
+To take bookings and send appointment reminders on WhatsApp, set your opening hours, build a booking form that opens inside the chat, and choose an approved message as your reminder. WaMatrix.io then confirms every booking and reminds the customer before their appointment.
+
+Customers pick a free slot without leaving WhatsApp, and can reschedule or cancel from the same chat. You see every booking in one list. Bookings inside WhatsApp are on both plans, including Free Forever.
+
+## What you get
+
+<CardGroup cols={2}>
+  <Card title="Booking without leaving the chat" icon="calendar-plus">
+    Customers choose a date and time in a form that opens right inside WhatsApp.
+  </Card>
+
+  <Card title="Only times you're actually open" icon="clock">
+    Slots come from your business hours and closed dates, so nobody books a holiday.
+  </Card>
+
+  <Card title="Automatic confirmations and reminders" icon="bell-ring">
+    A confirmation when they book or reschedule, and a reminder before the appointment.
+  </Card>
+
+  <Card title="Changes handled by the customer" icon="calendar-sync">
+    The confirmation screen has buttons to reschedule or cancel, and a cancelled slot opens up again.
+  </Card>
+
+  <Card title="Every booking in one place" icon="calendar-check">
+    See upcoming, today's and completed appointments as a list or a calendar.
+  </Card>
+
+  <Card title="A web link for everyone else" icon="link">
+    Share a public booking page too. Customers still get their confirmation on WhatsApp.
+  </Card>
+</CardGroup>
+
+## Before you start
+
+<AccordionGroup>
+  <Accordion title="A connected WhatsApp number" icon="message-circle">
+    Your booking form and messages go out from your own WhatsApp Business number. If you haven't connected it yet, start with [Connecting WhatsApp](/core-setup/channels/whatsapp).
+  </Accordion>
+
+  <Accordion title="An approved reminder template" icon="file-text">
+    A reminder can arrive long after the customer last wrote to you, so WhatsApp requires a pre-approved message. These pre-approved messages are called **templates**. Think of them as reusable message formats with blanks for each person's name, appointment time and so on. Step 4 below covers this.
+  </Accordion>
+
+  <Accordion title="Your plan's booking forms" icon="layout-list">
+    Bookings inside WhatsApp are on both plans. How many booking forms you can have depends on your plan. See [Free vs. paid](/getting-started/free-vs-paid).
+  </Accordion>
+
+  <Accordion title="Google Calendar is optional, and paid" icon="calendar">
+    You don't need Google Calendar to take bookings. If you also want bookings to appear in Google Calendar, that needs a paid plan and a connected Google account. See [Common questions](#common-questions) below.
+  </Accordion>
+</AccordionGroup>
+
+## Set it up
+
+<Steps>
+  <Step title="Set your opening hours" icon="clock">
+    Go to **Settings → Business Hours**. Switch each day on or off, set your opening and closing times, and add holidays under **Closed Dates**. Customers can only book inside these hours.
+
+    Details: [Business hours](/settings/business-hours)
+  </Step>
+
+  <Step title="Create a booking form" icon="layout-panel-top">
+    On the **WhatsApp Flows** page, click **Create Flow**, choose your WhatsApp account, and turn on **Enable live booking**. Use **Customize form** to change the wording, add a few extra questions, or ask a screening question first.
+
+    Details: [Appointment booking flows](/appointment-and-flow/whatsapp-flows#appointment-booking-flows)
+  </Step>
+
+  <Step title="Choose your slots, then publish" icon="calendar-range">
+    Open **Booking settings** to set how long each appointment takes, how many people can book the same time, and how far ahead customers can book. Then click **Publish**. Meta reviews the form, and it's ready once it shows **Published**.
+
+    Details: [Booking settings](/appointment-and-flow/whatsapp-flows#booking-settings)
+  </Step>
+
+  <Step title="Set your confirmation and reminder" icon="bell-ring">
+    On the Appointments page, open **Settings**. Under **Confirmation**, choose who it's for in **Send for**, then pick an approved template or write a **Plain message**. Under **Reminder**, pick an approved template. The reminder only offers templates.
+
+    To create the reminder template, go to **Templates → WhatsApp → Create Template** and choose the **Utility** category. Appointment reminders belong there. You can use it once it shows **APPROVED**.
+
+    Details: [Confirmation message](/appointment-and-flow/appointments#confirmation-message) · [WhatsApp templates](/messaging/whatsapp-templates)
+  </Step>
+
+  <Step title="Send the form to customers" icon="send">
+    Pick whichever suits how customers reach you:
+
+    - Click **Send flow** on a contact's row, or **Send form** in live chat.
+    - Add a **WhatsApp Flow** step to a chatbot, so someone who writes "book" gets the form. This works while the chat is open, after the customer has messaged you.
+    - Add a **Flow (interactive form)** button to a template to reach customers who haven't written to you.
+    - Share your **Public booking link** from the Appointments page **Settings**.
+
+    Details: [Sending a flow](/appointment-and-flow/whatsapp-flows#sending-a-flow) · [WhatsApp Flow step](/automation/flow-steps/basic#whatsapp-flow)
+  </Step>
+</Steps>
+
+<Check>
+  Set business hours → create a form with **Enable live booking** → set slots and **Publish** → pick a confirmation and an approved **Reminder** template → send the form.
+</Check>
+
+## Common questions
+
+<AccordionGroup>
+  <Accordion title="Can customers change or cancel their own booking?">
+    Yes. The confirmation screen in WhatsApp has a reschedule button and a cancel button. Rescheduling updates their appointment to the new time. Cancelling frees the slot for someone else. You can also mark a booking **Confirmed**, **Completed** or **No Show** from the Appointments page. See [Appointment statuses](/appointment-and-flow/appointments#appointment-statuses).
+  </Accordion>
+
+  <Accordion title="Can bookings go into my Google Calendar?">
+    Yes, if you take the booking through a chatbot conversation. Ask for the date and time with [Ask](/automation/flow-steps/ask) steps, then add a **Calendar Event** step to create the event. If you fill in **Attendee Email**, the customer gets a calendar invite too. *(Google Calendar needs a paid plan and a connected [Google account](/settings/google-accounts).)*
+
+    Details: [Calendar Event](/automation/flow-steps/integrations#calendar-event)
+  </Accordion>
+
+  <Accordion title="Can different services have different messages?">
+    Yes. Every booking form can override your workspace confirmation, cancellation and reminder messages under **Booking messages**. See [Booking messages](/appointment-and-flow/whatsapp-flows#booking-messages).
+  </Accordion>
+
+  <Accordion title="Does WhatsApp charge for reminders?">
+    Yes. A reminder is a **Utility** template, and Meta charges for each one that's delivered, even if the customer messaged you recently. The price depends on the customer's country. This is separate from your WaMatrix.io plan. See [What WhatsApp charges you](/getting-started/concepts#what-whatsapp-charges-you), or Meta's own [pricing page](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing).
+  </Accordion>
+</AccordionGroup>
+
+## Where to next
+
+<CardGroup cols={2}>
+  <Card title="Manage your bookings" icon="calendar-check" href="/appointment-and-flow/appointments">
+    Switch between list and calendar view and update each booking's status.
+  </Card>
+
+  <Card title="Personalise your messages" icon="user-pen" href="/messaging/merge-fields">
+    Type **@** to drop the customer's name and booking details into a plain message.
+  </Card>
+
+  <Card title="Build a booking chatbot" icon="bot" href="/automation/overview">
+    Greet customers and route them to the form automatically.
+  </Card>
+
+  <Card title="Connect Google" icon="link" href="/settings/google-accounts">
+    Link a Google account for Calendar and Sheets steps. *(Needs a paid plan.)*
+  </Card>
+</CardGroup>

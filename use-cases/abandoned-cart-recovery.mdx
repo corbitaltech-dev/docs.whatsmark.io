@@ -1,0 +1,144 @@
+---
+title: "Recover abandoned carts on WhatsApp"
+description: "Win back shoppers who leave your Shopify or WooCommerce checkout with an automatic WhatsApp reminder that links them straight back to their cart."
+icon: "shopping-cart"
+keywords: ["WhatsMark", "WaMatrix.io", "abandoned cart", "cart recovery", "WhatsApp abandoned cart", "Shopify", "WooCommerce", "cart reminder", "ecommerce"]
+---
+
+To recover abandoned carts on WhatsApp, connect your Shopify or WooCommerce store to WaMatrix.io and build an automation that starts on **Cart abandoned** and sends the shopper an approved WhatsApp message with a link back to their cart.
+
+Once it's switched on, it runs by itself. Every shopper who reaches your checkout, leaves a phone number and walks away gets a friendly nudge on the app they already check all day. *(Shopify and WooCommerce need a paid plan.)*
+
+## What you get
+
+<CardGroup cols={2}>
+  <Card title="A reminder on every abandoned cart" icon="bell-ring">
+    Each abandoned cart starts your flow automatically. Nobody has to watch the store.
+  </Card>
+
+  <Card title="One tap back to checkout" icon="mouse-pointer-click">
+    The message carries their own cart recovery link, so everything is still in the basket.
+  </Card>
+
+  <Card title="No nagging" icon="hand">
+    Only one reminder goes out for each abandoned cart.
+  </Card>
+
+  <Card title="A real conversation if they reply" icon="messages-square">
+    If the shopper has a question, it lands in your inbox and you can answer in your own words.
+  </Card>
+</CardGroup>
+
+## Before you start
+
+<AccordionGroup>
+  <Accordion title="A paid plan" icon="credit-card">
+    The Shopify and WooCommerce connections are part of **Professional**. They aren't on the Free Forever plan. See [Free vs. paid](/getting-started/free-vs-paid).
+  </Accordion>
+
+  <Accordion title="A connected WhatsApp number" icon="message-circle">
+    Your reminders go out from your own WhatsApp Business number. If you haven't connected it yet, start with [Connecting WhatsApp](/core-setup/channels/whatsapp).
+  </Accordion>
+
+  <Accordion title="Your checkout collects a phone number" icon="smartphone">
+    WaMatrix.io finds the shopper by their phone number, so a cart without one can't get a message. On WooCommerce, the simplest fix is to turn off guest checkout. See [Make sure you can reach customers](/settings/woocommerce#make-sure-you-can-reach-customers).
+  </Accordion>
+
+  <Accordion title="An approved message template" icon="file-text">
+    The shopper usually hasn't messaged you, and WhatsApp only lets a business start a chat with a pre-approved message. These pre-approved messages are called **templates**. Think of them as reusable message formats with blanks for each person's name, cart link and so on. Step 2 below covers this.
+  </Accordion>
+
+  <Accordion title="Permission to message your shoppers" icon="shield-check">
+    WhatsApp expects people to have agreed to hear from you on WhatsApp before you message them. This is a WhatsApp rule, not a WaMatrix.io one. Meta sets it out in its [Messaging Policy](https://whatsappbusiness.com/policy/).
+  </Accordion>
+</AccordionGroup>
+
+## Set it up
+
+<Steps>
+  <Step title="Connect your store" icon="store">
+    **Shopify:** go to **Settings → Shopify**, enter your `.myshopify.com` domain, click **Connect Shopify** and approve the permissions in Shopify.
+
+    **WooCommerce:** go to **Settings → WooCommerce**, connect with a key you create in WooCommerce, then install the **WooCommerce Connector for WaMatrix.io** plugin in WordPress. The plugin's **Abandoned cart delay (minutes)** setting decides how long to wait before a cart counts as abandoned.
+
+    Details: [Shopify](/settings/shopify) · [WooCommerce](/settings/woocommerce)
+  </Step>
+
+  <Step title="Get a cart reminder template approved" icon="file-check">
+    Go to **Templates → WhatsApp → Create Template** and choose **Header Template**. Write a short, friendly reminder and click **+ Add Variable** to leave a blank for the cart link. You'll fill that blank with the shopper's own link in step 4.
+
+    Meta reviews every template. You can use it once it shows **APPROVED**. Meta also decides which category a template belongs to, and messages asking people to come back and buy are normally **Marketing**. See Meta's [template guide](https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/overview).
+
+    Details: [WhatsApp templates](/messaging/whatsapp-templates)
+  </Step>
+
+  <Step title="Create the flow" icon="workflow">
+    Go to **Automations**. The quickest start is **Flow Collection**, which includes ready-made **Shopify Cart Recovery** and **WooCommerce Cart Recovery** flows. Click **Use This** and pick your number. To build your own instead, click **Create Flow**.
+
+    Details: [Automation](/automation/overview#flow-collection)
+  </Step>
+
+  <Step title="Start it on Cart abandoned" icon="play">
+    Open the flow in the **Flow Builder** and click the **Start Trigger**. Set **Trigger Source** to **Shopify** or **WooCommerce**, then choose **Cart abandoned** as the event.
+
+    Details: [Shopify triggers](/automation/flow-builder#shopify) · [WooCommerce triggers](/automation/flow-builder#woocommerce)
+  </Step>
+
+  <Step title="Send your template first" icon="send">
+    Add a **WhatsApp Template** step straight after the trigger and select your cart reminder. In the variable field, type **@** and pick **Cart Recovery Link** so each shopper gets their own way back. You can add their first name the same way.
+
+    It has to be a template because the shopper hasn't written to you. If they reply, you can carry on in your own words for the next 24 hours.
+
+    Details: [WhatsApp Template step](/automation/flow-steps/basic#whatsapp-template) · [Merge fields](/messaging/merge-fields#available-fields)
+  </Step>
+
+  <Step title="Save it and switch it on" icon="toggle-right">
+    Click **Save Flow**. Back on the Automations page, turn on the switch on the flow's row. Only active flows run.
+
+    Details: [Managing your automations](/automation/overview#managing-your-automations)
+  </Step>
+</Steps>
+
+<Check>
+  Connect your store → get a reminder template **APPROVED** → create a flow on **Cart abandoned** → send the template with the **Cart Recovery Link** → save and switch it on.
+</Check>
+
+## Common questions
+
+<AccordionGroup>
+  <Accordion title="When does the reminder go out?">
+    It goes out when the store reports the cart as abandoned. On WooCommerce, you choose that wait yourself in the plugin's **Abandoned cart delay (minutes)** setting. On Shopify, the wait is fixed and can't be changed. See [How abandoned carts work on Shopify](/settings/shopify#how-abandoned-carts-work) and [on WooCommerce](/settings/woocommerce#how-abandoned-carts-work).
+  </Accordion>
+
+  <Accordion title="Will a shopper who already paid still get a reminder?">
+    On Shopify, no. Paying stops it. On WooCommerce, the cart only counts as abandoned if the shopper doesn't check out within the time you set. Either way, each abandoned cart gets one reminder, not a stream of them.
+  </Accordion>
+
+  <Accordion title="Does WhatsApp charge for these messages?">
+    Yes. Meta charges for templates you send to start a conversation, and Marketing templates cost the most. This is separate from your WaMatrix.io plan, and the rate depends on the shopper's country. See [What WhatsApp charges you](/getting-started/concepts#what-whatsapp-charges-you), or Meta's own [pricing page](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing).
+  </Accordion>
+
+  <Accordion title="Can I send a second reminder later?">
+    Yes. Add a [**Sequence**](/automation/flow-steps/advanced#sequence) step after your first message to follow up over the next few days. If the shopper hasn't replied, each later message also needs to be an approved template, because that's the WhatsApp rule for writing first.
+  </Accordion>
+</AccordionGroup>
+
+## Where to next
+
+<CardGroup cols={2}>
+  <Card title="Send order and delivery updates" icon="truck" href="/automation/flow-builder#shopify">
+    Use the same store connection to tell customers when an order is placed, shipped or delivered.
+  </Card>
+
+  <Card title="Sell inside WhatsApp" icon="store" href="/commerce/overview">
+    Show your products in the chat and take orders there too. *(Needs a paid plan.)*
+  </Card>
+
+  <Card title="Answer shoppers who reply" icon="inbox" href="/messaging/live-chat">
+    Pick up the conversation in the shared inbox when a shopper writes back.
+  </Card>
+
+  <Card title="Send an offer to everyone at once" icon="megaphone" href="/messaging/campaigns">
+    Broadcast an approved template to a list of your contacts.
+  </Card>
+</CardGroup>

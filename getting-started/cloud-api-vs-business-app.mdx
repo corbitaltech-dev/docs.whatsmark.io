@@ -1,0 +1,88 @@
+---
+title: "WhatsApp Business app vs. Cloud API"
+description: "Business app or Cloud API? Compare team access, chatbots, broadcasts, templates and cost, see when to switch, and keep your app while you do."
+icon: "arrow-left-right"
+keywords: ["WhatsMark", "WaMatrix.io", "WhatsApp Business app vs API", "WhatsApp Cloud API", "WhatsApp Business Platform", "WhatsApp Business API", "compare", "coexistence", "team inbox", "chatbot", "broadcast"]
+---
+
+The **WhatsApp Business app** is a phone app built for a small-business owner chatting with customers one at a time, while the **WhatsApp Business Platform** — the Cloud API — is Meta's service for businesses that want a team, chatbots and broadcasts, reached through a tool such as WaMatrix.io. Both come from Meta, and you can use the same number with both.
+
+## What each one is
+
+<CardGroup cols={2}>
+  <Card title="WhatsApp Business app" icon="smartphone" href="https://whatsappbusiness.com/products/business-app/">
+    A free-to-download app for your phone. Meta describes it as "built with the small business owner in mind" — a business profile, a product catalog, greeting and away messages, quick replies and labels, all handled by you on your phone.
+  </Card>
+
+  <Card title="WhatsApp Business Platform (Cloud API)" icon="building-2" href="https://whatsappbusiness.com/products/business-platform/">
+    Meta's service for messaging customers at scale, with approved templates and automated flows. Businesses reach it either by building their own connection or through a tool like WaMatrix.io. **Cloud API** is the name Meta uses for this connection.
+  </Card>
+</CardGroup>
+
+## Side by side
+
+| | WhatsApp Business app | WhatsApp Business Platform (Cloud API) |
+| --- | --- | --- |
+| **Who it's for** | A business owner answering customers from their own phone | A business that wants several people, automation and broadcasts on one number |
+| **Several people answering** | Built around your phone. You can link extra devices, and Meta's Meta Verified subscription adds more agents | Through WaMatrix.io, each person gets their own login and permissions, all in one shared inbox *(more than one team member needs a paid WaMatrix.io plan)* |
+| **Automation and chatbots** | Greeting messages, away messages and quick replies | Chatbot flows that reply instantly, answer common questions and capture leads — built in WaMatrix.io by dragging blocks or describing what you want in plain English |
+| **Messaging many contacts** | Broadcast features, some available only to eligible users in select countries | Campaigns that send one approved template to your whole list or a group, with delivered and read counts |
+| **Templates** | Not needed — you type each message yourself | Needed to start a conversation, or to reach someone who hasn't messaged you in the last 24 hours |
+| **How you pay** | Free to download | Meta charges per delivered message, by message type and the customer's country, plus the plan for the tool you use |
+
+<Note>
+  The platform's rules come from Meta, not from WaMatrix.io: templates are covered under [message templates](https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/overview), charges under [pricing](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing), and how many new customers you can reach each day under [messaging limits](https://developers.facebook.com/documentation/business-messaging/whatsapp/messaging-limits). The app's features are listed on Meta's [WhatsApp Business app features](https://whatsappbusiness.com/products/business-app-features/) page.
+</Note>
+
+## Why the platform has extra rules
+
+On the app, you type every message yourself, so WhatsApp leaves you to it. On the platform, one business can reach thousands of people, so WhatsApp adds three rules to protect its users from spam:
+
+- **Your first message has to be approved.** Meta checks your wording in advance. These pre-approved messages are called **templates** — reusable message formats with blanks for each person's name, order number and so on.
+- **You can write back freely for 24 hours** after a customer messages you. After that, you reach them again with a template. Meta explains this under [customer service windows](https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/send-messages#customer-service-windows).
+- **People must have agreed to hear from you.** See Meta's [Messaging Policy](https://whatsappbusiness.com/policy/).
+
+None of these change from one tool to another — every business on the platform follows them. [The short version of the rules →](/getting-started/concepts)
+
+## When it's time to move to the platform
+
+The app is a fine place to start. These are the moments people outgrow it:
+
+- **Someone else needs to answer messages**, and passing one phone around the office isn't working.
+- **You're typing the same answer for the tenth time today**, and a bot could handle it, day and night.
+- **You want to send an offer or reminder to your whole customer list**, personalised with each person's name, and see who read it.
+- **You want your online store to message buyers for you** — order updates and abandoned-cart reminders from Shopify or WooCommerce. *(Needs a paid WaMatrix.io plan.)*
+
+If none of those sound like you yet, the app may be all you need for now.
+
+## How WaMatrix.io fits in
+
+WaMatrix.io connects your number to the WhatsApp Business Platform and gives you the shared inbox, campaigns and chatbots on top. To connect, go to **Channels → Connect Channel**, choose **WhatsApp**, and pick **Embedded Signup** — Meta's own pop-up window walks you through logging in and choosing your number.
+
+### Do I have to give up the app?
+
+No. The number you connect can be **either** one that isn't on WhatsApp at all, **or** one you already use in the **WhatsApp Business app**. If it's on the app, you can keep using the app on your phone: your chat history and contacts from the app are brought into WaMatrix.io, and messages stay in sync between the two. See [Coexistence mode](/core-setup/channels/whatsapp#coexistence-mode).
+
+<Tip>
+  You can start on the **Free Forever** plan with your own number. See [Free vs. paid plans](/getting-started/free-vs-paid) for what each plan includes.
+</Tip>
+
+## Where to next
+
+<CardGroup cols={2}>
+  <Card title="Connecting WhatsApp" icon="message-circle" href="/core-setup/channels/whatsapp">
+    Connect your number and keep the app on your phone.
+  </Card>
+
+  <Card title="Key concepts" icon="book-open" href="/getting-started/concepts">
+    Templates, the 24-hour rule and sending limits, in plain language.
+  </Card>
+
+  <Card title="Common questions" icon="circle-question-mark" href="/getting-started/faq">
+    Straight answers on cost, Meta's charges and your number.
+  </Card>
+
+  <Card title="Let a bot answer for you" icon="bot" href="/automation/overview">
+    Answer the common questions day and night, without lifting a finger.
+  </Card>
+</CardGroup>
