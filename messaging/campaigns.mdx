@@ -2,7 +2,7 @@
 title: "Campaigns"
 description: "Send one WhatsApp or Messenger message to many contacts at once with WaMatrix.io campaigns, then see how many were delivered, read, or failed."
 icon: "megaphone"
-keywords: ["WhatsMark", "campaigns", "broadcast", "message campaign", "template campaign", "audience"]
+keywords: ["WhatsMark", "campaigns", "broadcast", "message campaign", "template campaign", "audience", "Instagram campaign"]
 ---
 
 import { Figure } from '/snippets/browser-frame.jsx';
@@ -10,7 +10,7 @@ import { Figure } from '/snippets/browser-frame.jsx';
 A campaign sends the same message to many contacts at once. Use it for an offer, an announcement, or a follow-up to a group of people.
 
 <Note>
-Before you start, **[connected channel](/core-setup/channels/whatsapp)**, add **[contacts](/contacts/managing-contacts)**, and have an approved **[template](/messaging/whatsapp-templates)** if you're creating a template campaign.
+Before you start, connect a channel: [WhatsApp](/core-setup/channels/whatsapp), [Messenger](/core-setup/channels/messenger) or [Instagram](/core-setup/channels/instagram). Add **[contacts](/contacts/managing-contacts)**. For a template campaign, have a template ready: an approved [WhatsApp template](/messaging/whatsapp-templates), a [Messenger template](/messaging/messenger-templates) or an [Instagram template](/messaging/instagram-templates).
 </Note>
 
 
@@ -20,15 +20,26 @@ You select one of two types when you create a campaign.
 
 ### Template campaign
 
-Sends a Meta-approved **[template](/messaging/whatsapp-templates)**. It can reach **any** contact on the channel. You need an approved template first. Use it for offers, announcements, and reminders.
+Sends one of your saved **templates**. A template is a ready-made message you save once and send many times. Use it for offers, announcements, and reminders.
+
+- On **WhatsApp**, the template must be approved by Meta first. A template campaign can reach **any** contact on the channel.
+- On **Messenger** and **Instagram**, it can only reach people who messaged you recently. See [Messenger campaigns](#messenger-campaigns) and [Instagram campaigns](#instagram-campaigns) below.
 
 ### Message campaign
 
-A message you create yourself using text, images, videos, or buttons. You can send it only to people who have messaged you in the [last 24 hours](/getting-started/concepts#two-whatsapp-rules-that-shape-everything). No approved template is needed.
+A message you create yourself using text, images, videos, or buttons. On WhatsApp and Instagram, you can send it only to people who messaged you in the [last 24 hours](/getting-started/concepts#two-whatsapp-rules-that-shape-everything). On Messenger, the limit is the last 7 days. No template is needed.
 
 ## Creating a campaign
 
-Campaigns are built in four steps. A live preview of your message shows on the right as you go.
+Each platform has its own campaigns page.
+
+1. In the main menu, open the platform you want, for example **WhatsApp**. Then click **Campaigns**.
+2. Click **Create Campaign**. A list of your channels opens, such as **Your WhatsApp channels**.
+3. Choose the channel to send from. The campaign form opens with that channel already chosen.
+
+{/* SCREENSHOT: /messaging/img/campaign/campaign-add-channel-list.png — WhatsApp → Campaigns with the Create Campaign button clicked, showing the "Your WhatsApp channels" list */}
+
+The form has four steps. A live preview of your message shows on the right as you go.
 
 <Steps>
 <Step title="Basics">
@@ -39,9 +50,9 @@ Campaigns are built in four steps. A live preview of your message shows on the r
   />
 
   - **Campaign name** — a name only you see, like *Diwali sale 2026*.
-  - **Campaign type** — choose **Template** or **Message** (see the two types above).
-  - **Channel** — which of your [channels](/core-setup/channels/whatsapp) to send from.
-  - **Template** — for a template campaign, select the approved [template](/messaging/whatsapp-templates) to send.
+  - **Campaign type** — choose **Template Campaign** or **Message Campaign** (see the two types above).
+  - **Channel** — the channel you chose is already filled in, for example **WhatsApp channel**. You can pick another channel of the same platform here.
+  - **Template** — for a template campaign, select the [template](/messaging/whatsapp-templates) to send.
 </Step>
 
 <Step title="Audience">
@@ -65,7 +76,7 @@ Campaigns are built in four steps. A live preview of your message shows on the r
     caption="Image shows the content step of the wizard."
   />
 
-  - **Template campaign** — fill in the [template](/messaging/whatsapp-templates)'s variables. If the template has a media header, upload the image or file here.
+  - **Template campaign** — fill in the [template](/messaging/whatsapp-templates)'s variables. If the template has a media header, upload the image or file here. If a **Website URL** button ends in a variable, a field called **Button "*button text*" URL parameter** appears. Type the end part of the link there.
   - **Message campaign** — write a **header** (optional), a **body**, and a **footer** (optional). You can also add up to three reply **buttons**, a single **call-to-action** link, or attach an image, video or document.
 
   Type `@` in any text field to add a [merge field](/messaging/merge-fields) like the contact's name.
@@ -104,7 +115,7 @@ Only products Meta has approved are shown. **Payment request** and **Order statu
 
 ## Messenger campaigns
 
-If you have a Messenger channel connected, you can pick it as the channel type in [step 1](#creating-a-campaign).
+To send a Messenger campaign, go to **Messenger → Campaigns** and click **Create Campaign**. The steps are the same as [above](#creating-a-campaign).
 
 Messenger has one important difference: **both** message and template campaigns can only reach contacts who messaged your Facebook Page in the **last 7 days**.
 
@@ -113,6 +124,31 @@ Messenger has one important difference: **both** message and template campaigns 
   alt="The Campaigns list with monthly usage chips for message and template campaigns, All / Template / Message tabs, and a table of campaigns showing name, type, status, channel and progress"
   caption="Image shows the Campaigns list."
 />
+
+## Instagram campaigns
+
+To send an Instagram campaign, go to **Instagram → Campaigns** and click **Create Campaign**. The steps are the same as [above](#creating-a-campaign). *(Instagram needs a paid plan. See [Free vs. paid](/getting-started/free-vs-paid).)*
+
+You have the same two types:
+
+- **Template Campaign** — one of your saved [Instagram templates](/messaging/instagram-templates), to people who messaged you in the last 24 hours.
+- **Message Campaign** — text, an image, a video or buttons, to people who messaged you in the last 24 hours.
+
+Instagram campaigns have stricter rules than WhatsApp:
+
+- **Who you can reach.** Only people who messaged your Instagram account in the last 24 hours. This is Meta's rule, not WaMatrix.io's. See [Instagram has its own rule](/getting-started/concepts#instagram-has-its-own-rule).
+- **No spreadsheet upload.** You cannot upload a CSV or Excel sheet. Instagram finds people by their Instagram account, not by phone number.
+- **What you can send.** Text, an image or a video. You can add reply buttons, or one link button. There is no header or footer.
+- **No documents.** WaMatrix.io doesn't send documents in Instagram campaigns. In a chat, you can still send a PDF.
+- **Text length.** Up to 1,000 bytes (emojis use more). See [Instagram rules to know](/core-setup/channels/instagram#instagram-rules-to-know).
+
+{/* SCREENSHOT: /messaging/img/campaign/campaign-instagram-audience.png — The Audience step for an Instagram campaign, with the notice that Instagram campaigns can only reach people who messaged your Instagram account in the last 24 hours */}
+
+### How Instagram reports results
+
+- **Delivered** means Meta accepted the message. Instagram does not send a separate "delivered" signal.
+- **Read** means the person has seen the message.
+- A campaign takes some time to reach everyone. If a person's 24 hours run out before their message goes out, it is not sent. Their row shows as failed, with a reason such as **This person has not messaged you in the last 24 hours.**
 
 ## Campaign statuses
 
@@ -161,25 +197,32 @@ Click **Recipients** to see everyone in the campaign. You can filter the list by
 
 Open the **Replied** tab to see all contacts who replied to your campaign. Click **New Campaign for Replied** to create a new campaign for only those contacts.
 
-## Common Reasons for Failed Messages
+## Common reasons for failed messages
 
-If a message fails, open the campaign's Recipients list to see why it failed for each contact.
+If a message fails, open the campaign's **Recipients** list. The **Error** column shows the reason Meta gave. It usually starts with Meta's error number, for example **131026**.
 
-| Reason | What it means |
+| Error number | What it means and what to do |
 | --- | --- |
-| **Message undeliverable** | The number is not on WhatsApp, or the person cannot receive your message. |
-| **Not delivered to maintain healthy ecosystem engagement** | WhatsApp is limiting how many marketing messages this person gets right now. Try again later, or send fewer marketing messages. |
-| **24-hour window closed** | The contact last messaged you more than 24 hours ago, so a message campaign cannot reach them. Use a template campaign instead. |
-| **Recipient not in allowed list** | Your number is still in test mode. Finish verifying your WhatsApp account to message anyone. |
-| **Country not allowed** | WhatsApp does not allow messages to that contact's country. There is nothing you can change here. |
+| **131026** | The message could not be delivered. The number may not be on WhatsApp, or the person may use an old version of WhatsApp. Check the number. |
+| **131047** | More than 24 hours have passed since this person last wrote to you. A message campaign can only reach people who wrote in the last 24 hours. Use a template campaign instead. |
+| **131049** | Meta held back this marketing message, so that people don't get too many. Try again later. |
+| **131050** | This person has chosen to stop marketing messages on WhatsApp. |
+| **131021** | You tried to send a message to your own sending number. Check the number. |
+| **131031** or **368** | Meta has restricted your WhatsApp Business account because of a policy problem. Check the account status in Meta's WhatsApp Manager. |
+| **131042** | There is a problem with your payment method at Meta. Check the payment method in Meta Business Manager. |
+| **131048** | Meta has limited how many messages your number can send. Send fewer messages, and only to people who want them. |
+| **131056** | Too many messages went to the same person in a short time. Wait a short time, then try again. |
+| **131053** | Meta could not use the file attached to your message. Check that the file still exists, then try again. |
+| **131057** | Your WhatsApp Business account is in maintenance mode. Try again later. |
+| **This person has not messaged you in the last 24 hours.** | Instagram only. Their 24 hours ran out before the message went out. You can reach them again after they message you. |
 
 <Note>
-The table above covers the common reasons. For more details, see [Meta's error codes](https://developers.facebook.com/docs/whatsapp/cloud-api/support/error-codes/).
+For any other number, see Meta's [error codes](https://developers.facebook.com/documentation/business-messaging/whatsapp/support/error-codes) page.
 </Note>
 
 ## Campaign limits
 
-Your plan includes a number of **message campaigns** and **template campaigns** each month, counted separately.
+Your plan includes a number of campaigns each month. Message campaigns and template campaigns count toward the same monthly allowance. The **Campaigns (this month)** counter at the top of the Campaigns page shows how many you have used. See [Free vs. paid](/getting-started/free-vs-paid).
 
 ## What's next
 

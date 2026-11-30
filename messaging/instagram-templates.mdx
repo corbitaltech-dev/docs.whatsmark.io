@@ -1,0 +1,204 @@
+---
+title: "Instagram templates"
+description: "Create and manage reusable Instagram message templates to streamline customer communication."
+icon: "layout-template"
+keywords: ["WhatsMark", "WaMatrix.io", "Instagram templates", "Instagram DM", "quick replies", "buttons", "carousel", "media", "saved messages"]
+---
+
+Templates can include text, buttons, cards, and files, allowing you to deliver consistent messages across Chat, Campaigns, Flows, and Reply Bots.
+
+## How Instagram templates work
+
+Save frequently used messages as templates and reuse them whenever needed. Instead of creating the same message repeatedly, select a saved template to simplify communication and improve workflow efficiency.
+
+## No Meta approval required
+
+Unlike [WhatsApp message templates](/messaging/whatsapp-templates), Instagram templates do not require Meta approval. Once saved, they are ready to use across supported WaMatrix.io features.
+
+<Note>
+You can send an Instagram template only while **24 hours open window**. After that, you must wait for them to message you again. This is Meta's rule, not a WaMatrix.io one. Meta explains it in the [Instagram messaging guide](https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-instagram-login/messaging-api).
+</Note>
+
+## Before you start
+
+<AccordionGroup>
+  <Accordion title="Connect an Instagram account" icon="instagram">
+    Every template belongs to one Instagram account. If no account is connected, the Templates page shows **Connect an Instagram account first** and a **Connect Instagram** button. See [Connect Instagram](/core-setup/channels/instagram).
+  </Accordion>
+  <Accordion title="Have permission to manage templates" icon="shield">
+    You need permission to see, create, edit or delete templates. The workspace owner sets this in [Roles and permissions](/core-setup/roles-and-permissions).
+  </Accordion>
+</AccordionGroup>
+
+## Create a template
+
+<Steps>
+<Step title="Open Instagram templates">
+  In the sidebar, open **Instagram → Templates**. Then click **Add Template**.
+
+  A list called **Select an Instagram account** opens. Click the account the template is for.
+</Step>
+
+<Step title="Fill in the details">
+  The form has three steps: **Details**, **Content** and **Review**. On the **Details** step, fill in:
+
+  - **Template name**. Only you and your team see this name. Customers don't.
+  - **Instagram account**. The template can be sent from this account only.
+  - **Message type**. Choose **Text**, **Quick replies**, **Buttons**, **Carousel** or **Media**. Each type is explained [below](#message-types).
+
+  ![The Details step of the New Template form for Instagram, with the Template name set to Order help, the Instagram account chosen, Message type set to Text, the Details, Content and Review steps on the left, and an empty Live Preview on the right](/messaging/img/instagram/instagram-template-details.png)
+
+  <Warning>
+  You can't change the message type after you save the template. To use a different type, create a new template.
+  </Warning>
+
+  Click **Continue**.
+</Step>
+
+<Step title="Write the content">
+  On the **Content** step, write what the customer receives. What you see here depends on the message type. The **Live Preview** on the right shows how the message looks in Instagram.
+
+  To put a person's name or other details in the message, use variables. See [Variables](#variables).
+
+  Click **Continue**.
+</Step>
+
+<Step title="Check and save">
+  The **Review** step shows the name, account, type and a short summary. Check everything.
+
+  ![The Review step of the New Template form for Instagram, with a summary showing the name Order Help, the account and the type Text, a note that Instagram allows messages only within 24 hours of a person's last message, and the Create template button. The Live Preview on the right shows the message as it looks in Instagram](/messaging/img/instagram/instagram-template-review.png)
+
+  Click **Create template**. When you edit a template later, the button says **Save changes**.
+</Step>
+</Steps>
+
+<Check>
+**Instagram → Templates → Add Template** → choose the account → **Details** → **Content** → **Review** → **Create template**.
+</Check>
+
+## Message types
+
+There are five types. Each one suits a different kind of message.
+
+### Text
+
+A plain message, such as a greeting or an order update.
+
+Write your message in the **Message** box. It can be up to **1,000 bytes** long. Most English letters use 1 byte. An emoji uses up to 4 bytes, and letters in some languages, such as Hindi, use 3. The counter under the box shows how much you have used.
+
+![The Content step for a Text template. The Message box has a greeting with a variable for the person's name, the counter 36/1000 bytes and the Add variable button. Below it, Sample values has Priya as the sample name, and the Live Preview shows Hi Priya, how can we help you today?](/messaging/img/instagram/instagram-template-text.png)
+
+### Quick replies
+
+A message with up to **13** short answers under it. The customer taps one answer instead of typing. The answers disappear after the customer taps one.
+
+Click **Add quick reply** to add an answer. For each answer, fill in:
+
+- **Quick reply**. The text on the answer, up to **20** characters.
+- **When tapped**. What happens when the customer taps it. See [What happens when someone taps a button](#what-happens-when-someone-taps-a-button).
+
+![The Content step for a Quick replies template. The Message box reads Hi! What can we help you with today?, and the Quick replies section shows 2 of 13 with two replies, Track my order and Talk to us, each with a When tapped list set to Quick reply, and an Add quick reply button. The Live Preview shows the message with the two reply buttons under it](/messaging/img/instagram/instagram-template-quick-replies.png)
+
+### Buttons
+
+A message with up to **3** buttons under it. Unlike quick replies, the buttons stay visible after a tap. Click **Add button** to add a button.
+
+- The message text can be up to **640** characters.
+- Each **Button** title can be up to **20** characters.
+- Choose what each button does in **When tapped**.
+
+![The Content step for a Buttons template. The message reads Hi! Our summer sale is on. What would you like to do?, and the Buttons section shows 2 of 3. Button 1, Visit our shop, is set to Open a website with the link https://example.com/shop. Button 2, Talk to us, is set to Start a flow with an empty Flow to start list. The Live Preview shows the message with both buttons under it](/messaging/img/instagram/instagram-template-buttons.png)
+
+### Carousel
+
+A row of up to **10** cards. The customer swipes from one card to the next. Use it to show products, offers or services.
+
+Click **Add card** to add a card. Each card has:
+
+- **Image** *(optional)*. Click **Add image** and pick a picture from your [Media Library](/media/media-library).
+- **Title** *(required)*. Up to **80** characters.
+- **Subtitle** *(optional)*. Up to **80** characters.
+- **Card link** *(optional)*. A website link that opens when the customer taps the card's image or title. It must start with **https://**.
+- **Buttons on this card** *(optional)*. Up to **3** buttons. They work the same way as in a [Buttons](#buttons) template.
+
+![The Content step for a Carousel template, showing 1 of 10 cards. The Blue steel watch card has a photo of a watch, the title Blue steel watch, the subtitle 20% off this week, a card link, and one button, Shop now. The Live Preview shows the card with its photo, title, subtitle and button](/messaging/img/instagram/instagram-template-carousel.png)
+
+### Media
+
+Upload a single file, such as an image, video, audio clip, or PDF. Select the **File Type**, then upload a file from your device or choose an existing file from your [Media Library](/media/media-library).
+
+| File type | Formats WaMatrix.io accepts | Largest size |
+| --- | --- | --- |
+| **Image** | PNG, JPEG or GIF | 8 MB |
+| **Video** | MP4, MOV, WebM, OGG or AVI | 25 MB |
+| **Audio** | AAC, M4A or WAV | 25 MB |
+| **PDF file** | PDF only | 25 MB |
+
+You can also add a **Caption**. This is optional text. WaMatrix.io sends it as a separate message, right after the file.
+
+![The Content step for a Media template, with File type set to Image, a photo of a blue steel watch, and the caption Here is our new blue steel watch!. The Live Preview shows the photo followed by the caption as a separate message](/messaging/img/instagram/instagram-template-media.png)
+
+<Note>
+Most limits on this page come from Meta. Meta lists them in its guides for [quick replies](https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-instagram-login/messaging-api/quick-replies), [buttons](https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-instagram-login/messaging-api/button-template), [carousels](https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-instagram-login/messaging-api/generic-template) and [text and files](https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-instagram-login/messaging-api).
+</Note>
+
+## What happens when someone taps a button
+
+Each quick reply and button has a **When tapped** setting that determines what happens when a customer interacts with it. You can choose from the following actions:
+
+- **Quick reply (default):** Sends the selected button text to your inbox as if the customer had typed it. If the text matches a keyword in one of your [automations](/automation/overview), the corresponding automation responds automatically.
+- **Send a message:** Automatically sends a predefined response when the customer taps the button. Enter your message in the **Message to send** field.
+- **Start a flow:** Starts a selected flow as soon as the customer taps the button. Choose the flow from the **Flow to start** list. Only active flows for the connected Instagram account are available.
+- **Open a website:** Opens a web page within Instagram when the customer taps the button. Enter the destination URL in the **Website link** field. The URL must start with `https://`. This action is available for buttons and carousel buttons, but not for quick replies.
+
+## Variables
+
+A variable is a blank space in your message that is filled in later. It is written as a number in double curly brackets, such as `{{1}}`. For example, `Hi {{1}}` can become `Hi Priya`.
+
+- Click **Add variable** to add the next variable where your cursor is.
+- Number them in order with no gaps: `{{1}}`, `{{2}}`, `{{3}}`.
+- You can use variables in the message text, the media caption, and the card titles and subtitles.
+
+When your template has variables, a **Sample values** box appears. Type an example for each one, such as a name. The sample is only for the preview. Customers never see it.
+
+You fill in the real values each time you send the template. You can type fixed text or choose a [merge field](/messaging/merge-fields), such as the contact's name.
+
+## Where you can use a template
+
+- **Chat.** Click on the **Send template** button in the message box. The **Send Instagram template** window opens. Choose the template, fill in any variables, and send it. See [Chat](/messaging/live-chat).
+- **Campaigns.** Choose **Template Campaign** and pick the template. Only people who messaged you in the last 24 hours receive it. See [Campaigns](/messaging/campaigns).
+- **Flows.** Add the **Send Template** step to a flow. See [Basic flow steps](/automation/flow-steps/basic).
+- **Reply Bots.** A Reply Bot can send a saved template when someone mentions you in a story or replies to your story. See [Reply Bots](/automation/reply-bots). *(Needs a paid plan.)*
+
+For a template with a file or carousel images, you can pick a different file when you send it. The new file is used for that message only.
+
+<Info>
+You can't use a template to answer a comment. When a Reply Bot answers a comment with a direct message (DM), WaMatrix.io sends it as plain text only.
+</Info>
+
+## Manage your templates
+
+The **Instagram Templates** page lists all your templates. It shows the **Template Name**, **Type**, **Account** and when each one was **Updated**.
+
+![The Instagram Templates page with the Add Template button, Filters, Columns and a search box, and a table of three templates, Summer offer, Main menu and Order help, with their type, account and updated date. The three-dot menu on the first row is open, showing Edit and Delete](/messaging/img/instagram/instagram-templates-list.png)
+
+- **Filter the list.** Open the filters to show one **Account** or one **Type**. Choose **All accounts** or **All types** to see everything again.
+- **Edit a template.** Open the three-dot menu (⋮) at the end of the row and click **Edit**. You can change everything except the message type.
+- **Delete a template.** Open the three-dot menu (⋮) and click **Delete**. A campaign that has not sent yet can't send it. Flows and Reply Bots that send it stop sending it.
+
+## What's next
+
+<CardGroup cols={2}>
+  <Card title="Chat" icon="messages-square" href="/messaging/live-chat">
+    Send your templates to customers who are writing to you now.
+  </Card>
+  <Card title="Reply Bots" icon="reply" href="/automation/reply-bots">
+    Answer comments, story mentions and story replies on their own. *(Needs a paid plan.)*
+  </Card>
+  <Card title="Campaigns" icon="megaphone" href="/messaging/campaigns">
+    Send a template to many people at once.
+  </Card>
+  <Card title="Flow Builder" icon="zap" href="/automation/flow-builder">
+    Build flows that send your templates for you.
+  </Card>
+</CardGroup>

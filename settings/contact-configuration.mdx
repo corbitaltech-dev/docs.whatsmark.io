@@ -7,7 +7,7 @@ keywords: ["WhatsMark", "WaMatrix.io", "contacts", "auto-create", "contact defau
 
 import { Figure } from '/snippets/browser-frame.jsx';
 
-In **Settings → Contacts**, you decide the default type, status, source, labels, groups, and assignee given to each new contact that's created automatically.
+Go to **Settings → Contacts**. Here you choose the starting type, status, source, labels, groups and assignee for each contact that WaMatrix.io creates for you.
 
 <Figure
   src="/settings/img/contact-configuration-form.png"
@@ -15,9 +15,11 @@ In **Settings → Contacts**, you decide the default type, status, source, label
   caption="Image shows the Global Defaults form on the Settings → Contacts page."
 />
 
+{/* SCREENSHOT: /settings/img/contact-configuration-form.png — RETAKE: the current image still shows "Lifecycle" and a "WhatsApp Channel" field. The form now shows Type, Status, Source, Assign To, Labels and Groups, with no WhatsApp Channel field */}
+
 ## Global Defaults
 
-These apply to every new contact, whichever channel they come from.
+These apply to every new contact, whichever channel they come from. One channel can also have its own defaults. On that platform's **Channels** page, open the three-dot menu (⋮) at the end of the channel's row and choose **Contact defaults**.
 
 One channel can also have its own defaults. On the **Channels** page, click the ⋮ menu on that channel's row, choose **Contact defaults**, and turn on **Override global defaults**. The fields, including **Team groups**, work the same way there.
 
@@ -35,9 +37,11 @@ Status, Source and Assign To are required. You cannot save until each one is fil
 ### Ways to assign
 
 - **Unassigned** — No one is assigned. Any team member can reply to the contact.
-- **Round Robin** — New contacts are assigned to team members one by one.
-- **Online Team Member** — Assigns the contact to a team member who is currently online. If no one is online, it assigns the contact to any team member.
+- **Round Robin** — New contacts go to your team members in turn, one after another.
+- **Online Team Member** — The contact goes to a team member who is online now. If nobody is online, it goes to your team members in turn, like Round Robin.
 - **Custom Team Member** — Assigns every new contact to the selected team member. Choose the team member from the list.
+
+Round Robin and Online Team Member only choose people who can use the platform the message came from. For example, a team member without Instagram in their **Platform access** never gets a new Instagram chat. See [Choose which platforms a member can use](/core-setup/team-and-roles#choose-which-platforms-a-member-can-use).
 
 ### Share contacts within a team
 
@@ -65,9 +69,10 @@ If a contact is **Unassigned**, their new chat is unassigned too.
 
 A contact is created with these settings whenever a new person reaches you, and not only through chat:
 
-- A message on [WhatsApp](/core-setup/channels/whatsapp) or [Messenger](/core-setup/channels/messenger).
-- An order from [Shopify](/settings/shopify) or [WooCommerce](/settings/woocommerce).
+- A message on [WhatsApp](/core-setup/channels/whatsapp), [Messenger](/core-setup/channels/messenger) or [Instagram](/core-setup/channels/instagram). *(Instagram needs a paid plan.)*
+- An order from [Shopify](/settings/shopify) or [WooCommerce](/settings/woocommerce). *(Needs a paid plan.)*
 - A booking made through [Appointments](/appointment-and-flow/appointments).
+- A lead from [Facebook Lead Ads](/settings/facebook-lead-ads) or [IndiaMART](/settings/indiamart), unless that lead source has its own defaults. *(Needs a paid plan.)*
 
 ## What's next
 

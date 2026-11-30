@@ -1,0 +1,219 @@
+---
+title: "Connecting Instagram"
+description: "Connect your Instagram business or creator account to WaMatrix.io to manage conversations from one place. "
+icon: "instagram"
+keywords: ["WhatsMark", "WaMatrix.io", "Instagram", "Instagram DM", "Instagram professional account", "connect Instagram", "Facebook Page", "Instagram Login", "story mentions"]
+---
+Reply to direct messages (DMs), story replies, and mentions directly in Chat, alongside your other conversations.
+g
+Once connected, you can manage your Instagram conversations within WaMatrix.io without switching between platforms.
+
+## Instagram channels
+
+Each connected Instagram account is called a **channel**. Every channel counts toward your plan's channel limit. You can connect multiple accounts if your plan allows it.
+
+## What you get
+
+<CardGroup cols={2}>
+  <Card title="Instagram DMs in Chat" icon="messages-square">
+    Read and answer Instagram messages.
+  </Card>
+  <Card title="Story replies and mentions" icon="reply">
+    See when someone replies to your story, mentions you in theirs, or shares a post or reel with you.
+  </Card>
+  <Card title="Contacts added for you" icon="contact">
+    Each new person who messages you becomes a contact. You don't need their phone number.
+  </Card>
+  <Card title="Account health in one place" icon="shield-check">
+    See your followers, recent message counts, and whether messages are arriving.
+  </Card>
+</CardGroup>
+
+## Before you start
+
+<AccordionGroup>
+  <Accordion title="A Business or Creator account" icon="briefcase">
+    You can connect an Instagram **Business** or **Creator** account. These are called professional accounts.
+
+    You can't connect a personal account. If account is personal, switch it to a professional account in the Instagram app settings first.
+  </Accordion>
+  <Accordion title="Allow access to messages" icon="toggle-right">
+    In the Instagram app, go to **Settings → Messages and story replies → Message controls**. Under **Connected tools**, turn on **Allow access to messages**.
+
+    Meta asks for this so that apps such as WaMatrix.io can read and send your DMs. See Meta's [Instagram messaging setup guide](https://developers.facebook.com/documentation/business-messaging/instagram-messaging/get-started).
+  </Accordion>
+  <Accordion title="You are the workspace owner" icon="user-check">
+    Only the workspace owner can connect an Instagram account.
+  </Accordion>
+  <Accordion title="Do you have a Facebook Page? (Not required)" icon="facebook">
+    You don't need a Facebook Page. There are two ways to connect:
+
+    - **Your Instagram account is linked to a Facebook Page.** You log in with Facebook.
+    - **Your Instagram account has no Facebook Page.** You log in with Instagram.
+  </Accordion>
+  <Accordion title="Room in your plan" icon="layers">
+    Each Instagram account counts toward the number of accounts your plan lets you connect. If you have reached that number, disconnect an account or upgrade. See [Free vs. paid](/getting-started/free-vs-paid).
+  </Accordion>
+</AccordionGroup>
+
+## Connect your Instagram account
+
+<Steps>
+  <Step title="Open Instagram Channels">
+    In the main menu, open **Instagram**, then click **Channels**. The **Instagram Channels** page opens.
+
+    Click **Connect Instagram**.
+  </Step>
+
+  <Step title="Choose how to log in">
+    A panel opens with up to two choices. Pick the one that matches your account and click **Continue**.
+
+    - **Continue with Facebook**: for Instagram accounts linked to a Facebook Page.
+    - **Continue with Instagram**: for Instagram accounts without a Facebook Page.
+
+    ![The Connect Instagram panel, for an Instagram professional (Business or Creator) account, with two choices: Continue with Facebook, for accounts linked to a Facebook Page, and Continue with Instagram, for accounts without a Facebook Page. Each has a Continue button](/core-setup/channels/img/instagram-connect-sheet.png)
+
+  </Step>
+
+  <Step title="Log in and allow access">
+    Meta's own Facebook or Instagram login page opens. Log in with the account that manages your Instagram.
+
+    Allow every permission it asks for. If Facebook asks which Pages and Instagram accounts to share, select the ones you want to connect. If you leave one out, WaMatrix.io can't find your account.
+  </Step>
+
+  <Step title="Pick your account (Facebook only)">
+    If you chose **Continue with Facebook**, WaMatrix.io looks for Pages that have an Instagram account linked.
+
+    - **One Page found:** the account connects straight away.
+    - **More than one Page found:** you see **Pick an Instagram account**. Each row shows the Instagram @username and the Page name. Select one and click **Continue**.
+
+    ![The Connect Instagram page that opens after logging in with Facebook. Under Pick an Instagram account, two accounts are listed, each with its username and the Facebook Page it is linked to, followed by the Continue and Cancel buttons](/core-setup/channels/img/instagram-pick-account.png)
+
+  </Step>
+
+  <Step title="Wait for Active">
+    You return to **Instagram Channels** and see the message **Channel connecting**. The new account shows **Pending** while WaMatrix.io sets it up.
+
+    The list updates by itself. When the status changes to **Active**, the account is ready.
+
+    ![The Instagram Channels page with the Connect Instagram button and the Channels usage counter at the top, and a table with one connected Instagram account showing its platform, identifier, an Active status, the method and the date it was connected](/core-setup/channels/img/instagram-channels-list.png)
+
+  </Step>
+</Steps>
+
+<Check>
+  **Instagram → Channels → Connect Instagram**, choose Facebook or Instagram, log in, and wait for **Active**.
+</Check>
+
+## What arrives in Chat
+
+Once the account is **Active**, these come into [Chat](/messaging/live-chat):
+
+- **DMs** that people send to your account.
+- **Story mentions.** The chat shows "Mentioned you in their story".
+- **Story replies.** The chat shows "Replied to your story".
+- **Shared posts and reels.** The chat shows "Shared a post" or "Shared a reel".
+
+When a new person messages you, WaMatrix.io adds them as a contact. Their source is set to **Instagram**. You don't need their phone number.
+
+## Instagram rules to know
+
+Most of these rules come from Instagram (Meta). Where WaMatrix.io adds its own rule, this list says so.
+
+- **You can reply for 24 hours.** Instagram lets you reply within 24 hours of the person's last message. After that, you must wait for them to write again. Unlike WhatsApp, no template can restart the chat.
+- **The person must message you first.** You can't start a new chat with someone on Instagram. To reach people who comment on your posts, see [Reply Bots](/automation/reply-bots).
+- **Files have size limits.** Meta accepts:
+  - images (PNG or JPEG) up to 8 MB
+  - videos (MP4, OGG, AVI, MOV or WebM) up to 25 MB
+  - audio (AAC, M4A or WAV) up to 25 MB
+  - PDF documents up to 25 MB
+
+These next points are how WaMatrix.io handles Instagram chats:
+
+- **Text and a file go separately.** If you add text to a photo or file, WaMatrix.io sends the text as a second message, right after the file.
+- **You see "seen", not "delivered".** In Instagram chats, WaMatrix.io shows when a person has seen your message. It doesn't show when a message was delivered.
+- **Some buttons are hidden.** In Instagram chats, the location, contact card and voice recording buttons don't appear.
+
+<Note>
+  Meta explains its rules in the [Instagram messaging guide](https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-instagram-login/messaging-api). Meta changes them from time to time, so check there for the latest version.
+</Note>
+
+## Manage a connected account
+
+On **Instagram Channels**, each account has the three-dot menu (⋮) at the end of the row:
+
+- **View account**: open the account page (see below).
+- **Contact defaults**: choose the default details for new contacts who message this account.
+- **Manage ice breakers**: set the questions people can tap when they start a chat. See [Ice breakers](/core-setup/channels/ice-breakers).
+- **Disconnect**: stop receiving messages from this account. This frees its place in your plan. Your contacts and chat history stay in WaMatrix.io. On a **Suspended** account, this item is called **Remove**.
+
+### What each status means
+
+| Status | Meaning |
+| --- | --- |
+| **Active** | Connected and working. |
+| **Pending** | WaMatrix.io is still setting up the account. |
+| **Disconnecting** | You disconnected the account. WaMatrix.io is closing the connection. When it is done, the account leaves the list. |
+| **Suspended** | The account lost its link with Meta. Open the account page to see why, then [reconnect it](#reconnect-an-account). |
+
+### The account page
+
+Click **View account** to open the account page.
+
+![The page for one Instagram account. At the top are the profile photo, the username with Creator, Active and Instagram Login badges, follower and post counts, and the Open in Instagram, Refresh and Disconnect buttons. Below are four numbers: Conversations, Open 24h windows, Messages received and Messages sent. The Account details card shows the account ID, Connected via, Connected on, Last synced and Access. The Webhooks card shows the callback URL and Subscribed and receiving events](/core-setup/channels/img/instagram-account-page.png)
+
+At the top you see the profile: name, @username, **Business** or **Creator**, followers, posts and bio. There are three buttons:
+
+- **Open in Instagram**: open the profile on Instagram.
+- **Refresh**: get the latest account details from Meta. It can also fix messages that stop arriving. This button is hidden while the account is **Suspended**.
+- **Disconnect**: disconnect the account. On a **Suspended** account, it is called **Remove**.
+
+If the account is **Suspended**, a red **Channel suspended** box below the profile shows the reason.
+
+Below that are four numbers:
+
+- **Conversations**: all chats with this account, all time.
+- **Open 24h windows**: people you can reply to right now, because they wrote in the last 24 hours.
+- **Messages received** and **Messages sent**: counts for the last 30 days.
+
+The **Account details** card shows how the account is connected:
+
+- **Instagram account ID**: Instagram's number for your account.
+- **Connected via**: **Facebook Page**, or **Instagram Login** (the **Continue with Instagram** option).
+- **Linked Facebook Page**: shown only for accounts connected with Facebook.
+- **Connected on** and **Last synced**.
+- **Access**: for Instagram Login accounts, this shows "Valid for" and the number of days left. If the access has run out, it shows "Expired — reconnect". For Facebook accounts it shows "Facebook Page token".
+
+The last card checks that Instagram is sending this account's messages to WaMatrix.io. It is titled **Webhooks**. If it says **Subscribed and receiving events**, all is well. If it says **Some events are not subscribed**, click **Refresh** at the top of the page. Then click **Check** on the card to test again.
+
+<Tip>
+  If you connected with Facebook, keep your Instagram account linked to that Facebook Page. Your Instagram messages reach WaMatrix.io through that link.
+</Tip>
+
+## Reconnect an account
+
+Reconnect when an account is **Suspended**, or when **Access** shows "Expired — reconnect".
+
+1. On **Instagram Channels**, click **Connect Instagram**.
+2. Choose the same option as before. Log in with the same Instagram account.
+
+WaMatrix.io updates the account you already have. Your contacts and chats stay as they are, and it doesn't use another place in your plan.
+
+If you see **Channel Limit Reached** instead, your plan has no free place for the reconnect. Open the three-dot menu (⋮) on the suspended account and click **Remove**. Then connect the account again.
+
+## What's next
+
+<CardGroup cols={2}>
+  <Card title="Reply in Chat" icon="messages-square" href="/messaging/live-chat">
+    Answer your Instagram DMs next to your WhatsApp and Messenger chats.
+  </Card>
+  <Card title="Save replies you send often" icon="file-text" href="/messaging/instagram-templates">
+    Save Instagram messages once and reuse them in chats, campaigns and automations.
+  </Card>
+  <Card title="Reply to comments automatically" icon="bot" href="/automation/reply-bots">
+    Send a DM to people who comment on your posts or mention you. *(Needs a paid plan.)*
+  </Card>
+  <Card title="Add ice breakers" icon="message-circle" href="/core-setup/channels/ice-breakers">
+    Give people questions they can tap to start a chat with you.
+  </Card>
+</CardGroup>
