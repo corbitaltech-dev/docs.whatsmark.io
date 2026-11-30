@@ -1,6 +1,6 @@
 ---
 title: "Managing Contacts"
-description: "Keep your all contacts organized and manage their information from a single place."
+description: "Keep all your contacts organized and manage their information from one place."
 icon: "contact"
 keywords: ["WhatsMark", "contacts", "contact list", "contact detail", "notes", "initiate chat"]
 ---
@@ -11,18 +11,33 @@ Manage all your customers and leads in one place. Keeping your contact list orga
 
 
 <Note>
-Before creating contacts, connect at least one WhatsApp or Messenger channel. Without a connected channel, you can't create contacts or send messages. See [Channels](/core-setup/channels/whatsapp) to set up.
+To add a contact by hand, you need at least one connected [WhatsApp number](/core-setup/channels/whatsapp). Messenger and Instagram contacts are added for you when someone sends you a message.
+</Note>
+
+## Where to find your contacts
+
+There are two ways to see your contacts:
+
+- **All Contacts** in the main menu shows every contact, from every platform.
+- **WhatsApp → Contacts**, **Messenger → Contacts** and **Instagram → Contacts** show the contacts from one platform only. The page title tells you which one you are on, for example **Instagram Contacts**.
+
+The **Create Contact** and **Import Contacts** buttons are only on **All Contacts** and **WhatsApp → Contacts**. On Messenger and Instagram, the person must message you first. This is a Meta rule, not a WaMatrix.io one. For Instagram, Meta explains it in its [Instagram messaging guide](https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-instagram-login/messaging-api).
+
+So the Messenger and Instagram contact pages have no add button. Instead, they say: "Contacts appear here automatically when someone messages your Messenger account" (or "your Instagram account").
+
+<Note>
+If a team member can use only some platforms, they see only the contacts from those platforms. You set this for each team member or role. See [Team](/core-setup/team-and-roles).
 </Note>
 
 ## Creating a contact
 
 <Steps>
-<Step title="Open Contacts">
-  Click **Contacts** in the Sidebar menu.
+<Step title="Open your contacts">
+  Click **All Contacts** in the main menu. You can also open **WhatsApp → Contacts**.
 </Step>
 
 <Step title="Click Create Contact">
-  The button sits at the top right of the page. A form opens on the right side of the screen.
+  The button sits at the top right of the page. A form called **New Contact** opens on the right side of the screen.
 
   <Figure
     src="/contacts/img/contact-form.png"
@@ -54,7 +69,7 @@ Before creating contacts, connect at least one WhatsApp or Messenger channel. Wi
 </Step>
 
 <Step title="Choose a status">
-   In the **Status** field. Click the `+` icon to create a new status without leaving the form.
+  Pick the contact's current stage in the **Status** field. Click the `+` icon to create a new status without leaving the form.
 </Step>
 
 <Step title="Choose a source">
@@ -86,6 +101,17 @@ Before creating contacts, connect at least one WhatsApp or Messenger channel. Wi
 Contacts aren't only created by hand. When a new person messages you first, WaMatrix.io saves them as a contact automatically, with a default status, source, and more. You can choose those defaults in [Contact Configuration](/settings/contact-configuration).
 </Note>
 
+## Contacts from Messenger and Instagram
+
+When someone messages your Facebook Page or [Instagram account](/core-setup/channels/instagram) for the first time, WaMatrix.io saves them as a contact. You don't need to do anything.
+
+- **Instagram contacts** get the source **Instagram** by default. This source is created for you.
+- Messenger and Instagram don't share the person's phone number. So when you edit one of these contacts, **Phone** is optional.
+
+<Note>
+Some people use a WhatsApp username instead of showing their phone number. Meta then may not share their number with your business. Such a person arrives as a contact with no phone number. You can still reply to them in the chat. But campaigns and **Initiate chat** need a phone number, so you can't reach them that way until WhatsApp shares their number. Meta explains this under [business-scoped user IDs](https://developers.facebook.com/documentation/business-messaging/whatsapp/business-scoped-user-ids).
+</Note>
+
 ## Fields worth knowing more about
 
 **Assigned To**
@@ -104,7 +130,7 @@ Extra details you decide to store, such as a company name or an order number. Se
 
 ## Editing a contact
 
-Click the menu icon at the end of a contact's row and click **Edit**. The same form opens with the details already filled in. Change what you need and click **Save**.
+Click the three-dot menu (⋮) at the end of the contact's row and click **Edit**. The same form opens with the details already filled in. Change what you need and click **Save**.
 
 ## Viewing contact details
 
@@ -143,12 +169,12 @@ Use notes to record follow-up reminders, customer preferences, or what was discu
   caption="Image shows the row actions menu on a contact in the Contacts table."
 />
 
-Click the menu icon at the end of a contact row to see these actions:
+Click the three-dot menu at the end of a contact row to see these actions:
 
 - **View** — open the contact details panel.
 - **Edit** — open the contact form to change details.
 - **Open chat** — go to the existing conversation with this contact. Shown only when the contact has already chatted with you.
-- **Initiate chat** — start a new WhatsApp conversation by sending an approved template message. Shown only when the contact has a phone number and a linked WhatsApp channel. See [Live Chat](/messaging/live-chat) to understand the 24-hour messaging window.
+- **Initiate chat** — start a new WhatsApp conversation by sending an approved template message. Shown only when the contact has a phone number and a linked WhatsApp channel. See [Chat](/messaging/live-chat#the-reply-time-limit) to learn why WhatsApp asks for a template here.
 - **Send flow** — send one of your [WhatsApp Flows](/appointment-and-flow/whatsapp-flows) to this contact. Shown only when the contact has a phone number and a linked WhatsApp channel.
 - **Merge with…** — join this contact with a duplicate record. See [Bulk Actions & Merge](/contacts/bulk-actions-and-merge).
 - **Delete** — remove the contact. This also permanently deletes their conversations and chat media, and cannot be undone.
@@ -173,7 +199,8 @@ As your list grows, use these to find the right people quickly:
   - **Source** — where the contact came from.
   - **Active** — show only active or only inactive contacts.
   - **Assignee** — the team member handling the contact.
-  - **Channel** — the WhatsApp or Messenger account the contact is linked to.
+  - **Platform** — WhatsApp, Messenger or Instagram. Shown on **All Contacts** only.
+  - **Channel** — the WhatsApp number the contact is linked to. Shown on **All Contacts** and **WhatsApp → Contacts**.
 
 <Tip>
 Filters also help with bulk work. Filter your list first, then select all matching contacts to update them together. See [Bulk Actions & Merge](/contacts/bulk-actions-and-merge).
