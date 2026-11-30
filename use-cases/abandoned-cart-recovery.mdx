@@ -1,13 +1,13 @@
 ---
 title: "Recover abandoned carts on WhatsApp"
-description: "Win back shoppers who leave your Shopify or WooCommerce checkout with an automatic WhatsApp reminder that links them straight back to their cart."
+description: "Win back shoppers who leave your WooCommerce checkout with an automatic WhatsApp reminder that links them straight back to the cart they left behind."
 icon: "shopping-cart"
-keywords: ["WhatsMark", "WaMatrix.io", "abandoned cart", "cart recovery", "WhatsApp abandoned cart", "Shopify", "WooCommerce", "cart reminder", "ecommerce"]
+keywords: ["WhatsMark", "WaMatrix.io", "abandoned cart", "cart recovery", "WhatsApp abandoned cart", "WooCommerce", "cart reminder", "ecommerce"]
 ---
 
-To recover abandoned carts on WhatsApp, connect your Shopify or WooCommerce store to WaMatrix.io and build an automation that starts on **Cart abandoned** and sends the shopper an approved WhatsApp message with a link back to their cart.
+To recover abandoned carts on WhatsApp, connect your WooCommerce store to WaMatrix.io and build an automation that starts on **Cart abandoned** and sends the shopper an approved WhatsApp message with a link back to their cart.
 
-Once it's switched on, it runs by itself. Every shopper who reaches your checkout, leaves a phone number and walks away gets a friendly nudge on the app they already check all day. *(Shopify and WooCommerce need a paid plan.)*
+Once it's switched on, it runs by itself. Every shopper who reaches your checkout, leaves a phone number and walks away gets a friendly nudge on the app they already check all day. *(WooCommerce needs a paid plan.)*
 
 ## What you get
 
@@ -33,7 +33,7 @@ Once it's switched on, it runs by itself. Every shopper who reaches your checkou
 
 <AccordionGroup>
   <Accordion title="A paid plan" icon="credit-card">
-    The Shopify and WooCommerce connections are part of **Professional**. They aren't on the Free Forever plan. See [Free vs. paid](/getting-started/free-vs-paid).
+    The WooCommerce connection is part of **Professional**. They aren't on the Free Forever plan. See [Free vs. paid](/getting-started/free-vs-paid).
   </Accordion>
 
   <Accordion title="A connected WhatsApp number" icon="message-circle">
@@ -57,11 +57,9 @@ Once it's switched on, it runs by itself. Every shopper who reaches your checkou
 
 <Steps>
   <Step title="Connect your store" icon="store">
-    **Shopify:** go to **Settings → Shopify**, enter your `.myshopify.com` domain, click **Connect Shopify** and approve the permissions in Shopify.
+    Go to **Settings → WooCommerce**, connect with a key you create in WooCommerce, then install the **WooCommerce Connector for WaMatrix.io** plugin in WordPress. The plugin's **Abandoned cart delay (minutes)** setting decides how long to wait before a cart counts as abandoned.
 
-    **WooCommerce:** go to **Settings → WooCommerce**, connect with a key you create in WooCommerce, then install the **WooCommerce Connector for WaMatrix.io** plugin in WordPress. The plugin's **Abandoned cart delay (minutes)** setting decides how long to wait before a cart counts as abandoned.
-
-    Details: [Shopify](/settings/shopify) · [WooCommerce](/settings/woocommerce)
+    Details: [WooCommerce](/settings/woocommerce)
   </Step>
 
   <Step title="Get a cart reminder template approved" icon="file-check">
@@ -73,15 +71,15 @@ Once it's switched on, it runs by itself. Every shopper who reaches your checkou
   </Step>
 
   <Step title="Create the flow" icon="workflow">
-    Go to **Automations**. The quickest start is **Flow Collection**, which includes ready-made **Shopify Cart Recovery** and **WooCommerce Cart Recovery** flows. Click **Use This** and pick your number. To build your own instead, click **Create Flow**.
+    Go to **Automations**. The quickest start is **Flow Collection**, which includes a ready-made **WooCommerce Cart Recovery** flow. Click **Use This** and pick your number. To build your own instead, click **Create Flow**.
 
     Details: [Automation](/automation/overview#flow-collection)
   </Step>
 
   <Step title="Start it on Cart abandoned" icon="play">
-    Open the flow in the **Flow Builder** and click the **Start Trigger**. Set **Trigger Source** to **Shopify** or **WooCommerce**, then choose **Cart abandoned** as the event.
+    Open the flow in the **Flow Builder** and click the **Start Trigger**. Set **Trigger Source** to **WooCommerce**, then choose **Cart abandoned** as the event.
 
-    Details: [Shopify triggers](/automation/flow-builder#shopify) · [WooCommerce triggers](/automation/flow-builder#woocommerce)
+    Details: [WooCommerce triggers](/automation/flow-builder#woocommerce)
   </Step>
 
   <Step title="Send your template first" icon="send">
@@ -107,11 +105,11 @@ Once it's switched on, it runs by itself. Every shopper who reaches your checkou
 
 <AccordionGroup>
   <Accordion title="When does the reminder go out?">
-    It goes out when the store reports the cart as abandoned. On WooCommerce, you choose that wait yourself in the plugin's **Abandoned cart delay (minutes)** setting. On Shopify, the wait is fixed and can't be changed. See [How abandoned carts work on Shopify](/settings/shopify#how-abandoned-carts-work) and [on WooCommerce](/settings/woocommerce#how-abandoned-carts-work).
+    It goes out when the store reports the cart as abandoned. You choose that wait yourself in the plugin's **Abandoned cart delay (minutes)** setting. See [How abandoned carts work](/settings/woocommerce#how-abandoned-carts-work).
   </Accordion>
 
   <Accordion title="Will a shopper who already paid still get a reminder?">
-    On Shopify, no. Paying stops it. On WooCommerce, the cart only counts as abandoned if the shopper doesn't check out within the time you set. Either way, each abandoned cart gets one reminder, not a stream of them.
+    No. The cart only counts as abandoned if the shopper doesn't check out within the time you set. Each abandoned cart gets one reminder, not a stream of them.
   </Accordion>
 
   <Accordion title="Does WhatsApp charge for these messages?">
@@ -126,8 +124,8 @@ Once it's switched on, it runs by itself. Every shopper who reaches your checkou
 ## Where to next
 
 <CardGroup cols={2}>
-  <Card title="Send order and delivery updates" icon="truck" href="/automation/flow-builder#shopify">
-    Use the same store connection to tell customers when an order is placed, shipped or delivered.
+  <Card title="Send order updates" icon="truck" href="/automation/flow-builder#woocommerce">
+    Use the same store connection to tell customers when an order is placed or its status changes.
   </Card>
 
   <Card title="Sell inside WhatsApp" icon="store" href="/commerce/overview">

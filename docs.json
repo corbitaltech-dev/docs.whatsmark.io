@@ -13,6 +13,10 @@
   },
   "redirects": [
     {
+      "source": "/settings/shopify",
+      "destination": "/settings/woocommerce"
+    },
+    {
       "source": "/quickstart",
       "destination": "/"
     },
@@ -224,7 +228,6 @@
           {
             "group": "Integrations",
             "pages": [
-              "settings/shopify",
               "settings/woocommerce",
               "settings/facebook-lead-ads",
               "settings/indiamart"
