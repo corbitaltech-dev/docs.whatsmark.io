@@ -39,11 +39,12 @@ If none fit, click [**Create Template**](#creating-a-template) to build one from
 
 ## Creating a template
 
-After clicking **Create Template**, choose one of three template types:
+After clicking **Create Template**, choose a template type:
 
 - [**Header Template**](#header-template) – For marketing and utility messages like offers, updates, and notifications.
 - [**Carousel Template**](#carousel-template) – For displaying multiple products or a catalog in scrollable cards.
 - [**Authentication**](#authentication) – For sending OTP codes for user verification.
+- [**Commerce Template**](#commerce-templates) – For products from your catalog, payment requests and order status updates. Shown only when your plan includes WhatsApp Catalog.
 
 <Figure
   src="/messaging/img/template-pick-type.png"
@@ -255,6 +256,53 @@ Follow these steps to build one:
   Once a template is submitted, its **name**, **language**, and **category** can no longer be changed. You can still edit the content and resubmit, or delete it and start over.
   </Warning>
 
+
+## Commerce templates
+
+Commerce templates show products from your [catalog](/commerce/catalog), ask for payment, or tell a customer their order status changed. Once Meta approves them, they reach customers even when the customer hasn't messaged you in the last 24 hours. *(Needs a paid plan.)*
+
+Click **Create Template**, choose **Commerce Template**, then click **Continue**.
+
+![The New commerce template form with Name back_to_school, the WhatsApp account, Language English (US), Template type set to Catalog, a Message Body with the Add Variable button and formatting bar, empty Footer and Button text boxes, and a WhatsApp-style preview with a View catalog button](/messaging/img/commerce-template-form.png)
+
+Fill in:
+
+- **Name**: use lowercase letters, numbers and underscores, such as `summer_catalog`.
+- **WhatsApp account** and **Language**.
+- **Template type**: one of the six types below.
+- **Header**: only for a **Product list**. Up to 60 characters.
+- **Message Body**: the main text. Click **Add Variable** to add `{{1}}`, `{{2}}` and so on for values you fill in when you send. Use the buttons above the box for bold, italic and strikethrough.
+- **Footer** (optional): not used for a **Product carousel**.
+- **Button text** (optional): change the button label for **Catalog**, **Single product** and **Product list**.
+- **Number of products**: only for a **Product carousel**, from 2 to 10. Every time you send it, you must pick exactly this many products.
+
+| Template type | What it does | Button |
+| --- | --- | --- |
+| **Catalog** | Opens your whole catalog. | **View catalog** |
+| **Single product** | Shows one product, chosen when you send. | **View** |
+| **Product list** | Shows up to 30 products in sections, chosen when you send. | **View items** |
+| **Product carousel** | Shows product cards the customer swipes through, chosen when you send. | None |
+| **Payment request** | Asks the customer to pay for an order. India only. | **Review and Pay** |
+| **Order status** | Tells the customer their order status changed. | None |
+
+The four product types are in Meta's Marketing category. **Payment request** and **Order status** are in the Utility category. The preview on the right shows how the message looks in WhatsApp.
+
+In **Payment request** and **Order status** templates, WaMatrix.io fills in the variables for you when it sends them:
+
+- `{{1}}` the order number
+- `{{2}}` the total
+- `{{3}}` the customer's name
+- `{{4}}` the order status
+
+Click **Submit for review**. Meta reviews it like any other template.
+
+<Note>
+Commerce templates can't be edited after you submit them. Delete the template and make a new one instead.
+
+**Payment request** and **Order status** templates are sent for one order at a time, so you can't use them in campaigns.
+</Note>
+
+Where they are used: [Send products](/commerce/send-products), [campaigns with products](/messaging/campaigns#campaigns-with-products), [asking for payment](/commerce/payments#ask-for-payment) and [order status updates](/commerce/orders#is-the-customer-told).
 
 ## Submitting for approval
 
