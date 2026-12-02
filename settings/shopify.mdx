@@ -1,0 +1,165 @@
+---
+title: "Shopify"
+description: "Connect your Shopify store to WaMatrix.io and send WhatsApp messages automatically when an order is placed, shipped or delivered, or a cart is left."
+icon: "shopping-bag"
+keywords: ["WhatsMark", "Shopify", "integration", "ecommerce", "cart abandoned"]
+---
+
+import { Figure } from '/snippets/browser-frame.jsx';
+
+Connect your Shopify store to automatically send WhatsApp messages when customers **place an order, their order ships, their order is delivered, or they leave without completing a purchase**.
+
+Your store connects through a small Shopify app that you create yourself, inside your own store. The app is only for your store, so Shopify doesn't need to review it, and it works on every Shopify plan.
+
+<Note>
+The Shopify integration is available on the **Professional plan**. If your plan does not include it, the Shopify card says **Not in your plan**.
+</Note>
+
+## Before you start
+
+- Your Shopify checkout must ask for a phone number. WaMatrix.io can only message a shopper on WhatsApp if it has their number.
+- Sign in to Shopify as the store owner, or as a staff member who is allowed to build apps.
+
+## Connecting your store
+
+<Steps>
+<Step title="Open the Shopify page">
+  Go to **Integrations**. On the **Shopify** card, click **Connect**. The **Shopify** page opens, with a **Your Shopify app** card. Keep it open: you copy three values from it in step 3.
+</Step>
+
+<Step title="Create your app in Shopify">
+  Open the [Shopify Dev Dashboard](https://dev.shopify.com/dashboard/) while signed in to your store. Click **Create app**, choose **Start from Dev Dashboard**, give the app a name you will recognise (for example, WaMatrix.io) and click **Create**.
+</Step>
+
+<Step title="Fill in the app's version">
+  In your new app, open **Versions**. Copy each value from the **Your Shopify app** card in WaMatrix.io into the matching field. Each one has a copy button.
+
+  - **App URL**
+  - **Allowed redirection URL**
+  - **Scopes**
+
+  For **Webhooks API version**, pick the newest one. Then click **Release**.
+</Step>
+
+<Step title="Allow access to customer details">
+  In the app, request access to protected customer data, and choose **Name**, **Phone** and **Email**. WaMatrix.io needs the phone number to find the shopper on WhatsApp. Because the app is only for your store, Shopify grants this without a review.
+</Step>
+
+<Step title="Save the app in WaMatrix.io">
+  In the app's **Settings**, copy the **Client ID** and **Client secret**. Paste them into the **Client ID** and **Client secret** fields on the **Your Shopify app** card, and click **Save app**.
+
+  Your secret stays on our servers and is never shown again. To change it later, type a new one. Leave the field empty to keep the saved one.
+</Step>
+
+<Step title="Connect your store">
+  In the **Connect Shopify** card, enter your store domain in **Store domain**, exactly as Shopify gives it. It ends with `.myshopify.com`, for example `your-store.myshopify.com`. Click **Connect Shopify**.
+
+  Shopify shows what your app needs access to. Click **Install** to approve. The screen shows the name you gave your app.
+
+  <Figure
+    src="/settings/img/shopify-install.png"
+    alt="Shopify's install screen for WaMatrix.io, listing View customer data, View staff and contributor data, and View store data, with Cancel and Install buttons"
+    caption="Image shows the Shopify permissions screen."
+  />
+</Step>
+
+<Step title="You come back automatically">
+  You land on the **Shopify** page in WaMatrix.io. Your store domain is shown with **Connecting…** under it. After a moment, this changes to **Connected**. If it still says **Connecting…**, refresh the page.
+
+  <Figure
+    src="/settings/img/shopify-connected.png"
+    alt="The Shopify Store card showing a connected store with a Disconnect button, the Sync contacts section, and a line pointing to Commerce, Products, Import from Shopify"
+    caption="Image shows a connected Shopify store."
+  />
+</Step>
+</Steps>
+
+<Check>
+Create the app in your Shopify Dev Dashboard → copy the three values into it and release it → allow customer details → save the Client ID and secret in WaMatrix.io → connect your store.
+</Check>
+
+To open this page again later, go to **Integrations** and click **Manage** on the Shopify card.
+
+## What you can build
+
+After you connect your store, Shopify events such as a **new order, shipping updates, order cancellation, or an abandoned cart** can automatically start an automation flow.
+
+Choose the event when creating your flow. See [Shopify triggers](/automation/flow-builder#shopify) for the full list and when each one runs.
+
+## Your first message must be a template
+
+Every Shopify flow starts when something happens in your store, not when a customer messages you. For events like **abandoned carts, new orders, and shipping updates,** the customer usually hasn't contacted you yet, so you can't send a regular WhatsApp message.
+
+Start every Shopify flow with a [**Template Message**](/automation/flow-steps/basic#whatsapp-template). Once the customer replies, you can continue the conversation with normal text messages within [**the 24-hour messaging window**](/getting-started/concepts#two-whatsapp-rules-that-shape-everything).
+
+## How abandoned carts work
+
+An **abandoned cart** is a customer who reached your checkout and left without paying.
+
+If they have not paid **one hour later**, the cart counts as abandoned and your flow runs. Paying stops it, and only one reminder is sent per cart. The one hour is fixed and cannot be changed.
+
+Add `order.recovery_url` to your message to send them straight back to their checkout, with everything still in the basket.
+
+## Order details in your messages
+
+Your messages can include the customer's own order details, what they bought, the total, tracking link and more. Type `@` while writing and pick what you need.
+
+See [Merge fields](/messaging/merge-fields#available-fields) for everything you can use.
+
+## Bringing in your existing customers
+
+On the **Shopify** page, click **Sync contacts**. This brings the customers already in your store into [Contacts](/contacts/managing-contacts).
+
+Only customers **with a phone number** are imported. The rest are skipped.
+
+<Figure
+  src="/settings/img/shopify-connected.png"
+  alt="The connected Shopify store card with the Sync contacts section and its Sync contacts button"
+  caption="Image shows the Sync contacts button on the connected store."
+/>
+
+## Sell your Shopify products on WhatsApp
+
+If you also have a [WhatsApp catalog](/commerce/catalog), you can add your Shopify products to it. Go to **Commerce → Products** and click **Import from Shopify**. See [Import products from your online store](/commerce/products#import-products-from-your-online-store).
+
+Once you have added products, this page shows how many Shopify products are in your WhatsApp catalog.
+
+<Warning>
+If you connected your store before this was available, you see **Reconnect to sell Shopify products on WhatsApp**. Your store has not given WaMatrix.io access to its products yet. Click **Disconnect**, then connect the store again and approve the permissions.
+</Warning>
+
+## Disconnecting
+
+Click **Disconnect** next to your store. Then click **Disconnect** again to confirm. Shopify events stop triggering your automation flows immediately. Your contacts stay in your workspace. Automation flows are not deleted. If you reconnect later, your existing flows will work again. Shopify products you added to your WhatsApp catalog stay there as normal products, but they no longer update from Shopify.
+
+## Common questions
+
+<AccordionGroup>
+<Accordion title="Does Shopify have to approve my app?">
+  No. An app you create in your own store is a custom app for that store only, so Shopify doesn't review it. Shopify documents which app types need a review in [protected customer data](https://shopify.dev/docs/apps/launch/protected-customer-data).
+</Accordion>
+
+<Accordion title="Does it work on the Shopify Basic plan?">
+  Yes. A custom app created in your store can read your customers' names, phone numbers and email addresses on every Shopify plan.
+</Accordion>
+
+<Accordion title="My store says Connection error. What now?">
+  Usually the app was not given access to customer details, or the version with your settings was never released. Open your app in the Dev Dashboard, check step 4, click **Release**, then disconnect and connect your store again. If you added an **IP allowlist** to your app, contact support for the addresses to add to it.
+</Accordion>
+
+<Accordion title="Can I switch to a different Shopify app later?">
+  Yes. Disconnect your store first, then save the new app's Client ID and secret and connect again. WaMatrix.io won't let you swap apps while a store is connected, because that store's connection belongs to the app that made it.
+</Accordion>
+</AccordionGroup>
+
+## What's next
+
+<CardGroup cols={2}>
+  <Card title="Automation Flows" icon="bot" href="/automation/overview">
+    Build the message that goes out on each store event.
+  </Card>
+
+  <Card title="WooCommerce" icon="shopping-cart" href="/settings/woocommerce">
+    Connect a WooCommerce store instead, or as well.
+  </Card>
+</CardGroup>

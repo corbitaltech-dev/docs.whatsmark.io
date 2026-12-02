@@ -1,6 +1,6 @@
 # WaMatrix.io
 
-> WaMatrix.io is a WhatsApp Business platform for small businesses. Connect your WhatsApp number and Facebook Messenger, send campaigns to many contacts at once, answer customers from one shared inbox, build chatbots and WhatsApp Flows, take appointment bookings, sell from a WhatsApp catalog, and connect WooCommerce or your own software through the REST API. You can start on the Free Forever plan.
+> WaMatrix.io is a WhatsApp Business platform for small businesses. Connect your WhatsApp number and Facebook Messenger, send campaigns to many contacts at once, answer customers from one shared inbox, build chatbots and WhatsApp Flows, take appointment bookings, sell from a WhatsApp catalog, and connect Shopify, WooCommerce or your own software through the REST API. You can start on the Free Forever plan.
 
 These docs explain how to set up and use WaMatrix.io. Limits and prices for each plan are listed only on the Free vs. Paid Plans page.
 
@@ -18,7 +18,7 @@ These docs explain how to set up and use WaMatrix.io. Limits and prices for each
 
 ## Use cases
 
-- [Recover abandoned carts on WhatsApp](https://docs.wamatrix.io/use-cases/abandoned-cart-recovery): Win back shoppers who leave your WooCommerce checkout with an automatic WhatsApp reminder that links them straight back to the cart they left behind.
+- [Recover abandoned carts on WhatsApp](https://docs.wamatrix.io/use-cases/abandoned-cart-recovery): Win back shoppers who leave your Shopify or WooCommerce checkout with an automatic WhatsApp reminder that links them straight back to their cart.
 - [Appointment booking and reminders on WhatsApp](https://docs.wamatrix.io/use-cases/appointment-reminders): Let customers book, reschedule or cancel appointments inside WhatsApp, then send automatic confirmations and reminders so fewer people miss their slot.
 - [Send one-time passcodes on WhatsApp](https://docs.wamatrix.io/use-cases/otp-verification): Verify sign-ups and logins with one-time passcodes sent over WhatsApp. WaMatrix.io creates each code, delivers it and checks it for you.
 
@@ -115,6 +115,7 @@ These docs explain how to set up and use WaMatrix.io. Limits and prices for each
 - [Inbound Media](https://docs.wamatrix.io/settings/inbound-media): Automatically save your own copy of the photos and files customers send you on WhatsApp.
 - [Opt-out](https://docs.wamatrix.io/settings/opt-out): Let customers unsubscribe from your marketing messages by replying with a word like STOP.
 - [Read receipts](https://docs.wamatrix.io/settings/read-receipts): Choose whether customers see blue ticks and a typing bubble while your team replies in chat.
+- [Shopify](https://docs.wamatrix.io/settings/shopify): Connect your Shopify store to WaMatrix.io and send WhatsApp messages automatically when an order is placed, shipped or delivered, or a cart is left.
 - [WooCommerce](https://docs.wamatrix.io/settings/woocommerce): Connect your WooCommerce store to automatically send WhatsApp messages to your customers.
 - [Account & Danger Zone](https://docs.wamatrix.io/settings/account-and-danger-zone): What to check before you close your WaMatrix.io workspace, what happens to your account afterwards, and how to close it from Settings → Account.
 - [Profile & Sessions](https://docs.wamatrix.io/settings/profile): Manage your WaMatrix.io profile: change your name, photo and password, turn on two-factor authentication, and sign out devices you don't recognise.

@@ -131,11 +131,13 @@ You must select a template before the flow can be saved. Length limits come from
 
 **Example**
 
-A WooCommerce flow that runs when an order is marked as shipped starts with the `order_shipped` template:
+A Shopify-triggered flow starts with the `order_shipped` template:
 
 > Hi {'{{1}}'}, your order {'{{2}}'} has shipped and should arrive in 2–3 days.
 
 Map `{'{{1}}'}` to the contact's first name and `{'{{2}}'}` to the order number.
+
+![A Start Trigger set to the Shopify Order shipped event, connected to a WhatsApp Template step previewing the shipping confirmation message with the contact first name and order number merge fields](/automation/img/basic/whatsapp-template.png)
 
 <Note>
 You need at least one approved template first. See [WhatsApp Templates](/messaging/whatsapp-templates). This step works only on WhatsApp flows. It is hidden on Messenger and Instagram flows.
