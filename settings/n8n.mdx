@@ -1,0 +1,420 @@
+---
+title: "n8n"
+description: "Connect WaMatrix.io with n8n so your workflows can send WhatsApp messages, sync contacts, send verification codes, and start automatically when a customer messages you."
+icon: "workflow"
+keywords: ["WhatsMark", "WaMatrix.io", "n8n", "automation", "workflow", "integration", "n8n-nodes-wamatrix", "community node", "WaMatrix Trigger"]
+---
+
+n8n is a workflow automation platform that connects your business apps. Each workflow is made of **nodes**, and each node performs a single task. The WaMatrix.io nodes let your workflows send WhatsApp messages, manage contacts, send verification codes, and start automatically when a customer messages you.
+
+For example, a workflow can send a welcome message when someone submits a form on your website, or notify your team when a message fails to deliver.
+
+<Note>
+The n8n integration is available only on **paid plans**. It is not included in the Free Forever plan. See [Free vs. paid](/getting-started/free-vs-paid) for what each plan includes.
+</Note>
+
+## What you can do
+
+<CardGroup cols={2}>
+  <Card title="Send WhatsApp messages" icon="send" href="#message">
+    Send an approved template at any time, or a text reply within 24 hours of the customer's last message.
+  </Card>
+  <Card title="Keep contacts in sync" icon="contact" href="#contact">
+    Create, update, find and delete contacts, and manage their groups.
+  </Card>
+  <Card title="Start workflows from WhatsApp" icon="zap" href="#wamatrix-trigger">
+    Run a workflow when a message arrives, a message status changes, or a template is updated.
+  </Card>
+  <Card title="Send verification codes" icon="key-round" href="#otp">
+    Send a one-time code over WhatsApp and verify the code the customer enters.
+  </Card>
+  <Card title="Access chats and templates" icon="messages-square" href="#conversation">
+    Retrieve conversations, message history, templates and connected numbers.
+  </Card>
+  <Card title="Work with AI agents" icon="bot" href="#ai-agent-tool">
+    Let an n8n AI Agent send messages and look up contacts on your behalf.
+  </Card>
+</CardGroup>
+
+## Before you start
+
+<AccordionGroup>
+  <Accordion title="A self-hosted n8n instance" icon="server">
+    The WaMatrix.io node is a **community node**, which means it is published by WaMatrix.io rather than by n8n. It can be installed on an n8n instance that you host yourself. It is not yet available on n8n Cloud.
+  </Accordion>
+  <Accordion title="Owner or admin access in n8n" icon="user-cog">
+    Only the n8n owner or an admin can install community nodes.
+  </Accordion>
+  <Accordion title="A public HTTPS address for n8n" icon="globe">
+    To start workflows from WhatsApp activity, WaMatrix.io must be able to reach your n8n instance. Your n8n needs a public web address that begins with `https://`. If n8n runs only on a local computer, you can still send messages, but the trigger will not receive events.
+  </Accordion>
+  <Accordion title="A connected WhatsApp number" icon="message-circle">
+    Connect a WhatsApp number in WaMatrix.io first. To send templates, you also need at least one approved template.
+  </Accordion>
+</AccordionGroup>
+
+## Set up the integration
+
+<Steps>
+<Step title="Open the Connect n8n panel">
+  In WaMatrix.io, go to **Setup → API Tokens** and click **Connect n8n**.
+
+  {/* SCREENSHOT: /settings/img/n8n-api-tokens-page.png — The API Tokens page with the Connect n8n, API Docs, Postman Collection and Create Token buttons at the top */}
+
+  A panel opens on the right with the two values you need. Each has a copy button.
+
+  - **Package name**: `n8n-nodes-wamatrix`
+  - **API URL**: the address n8n uses to connect to your workspace
+
+  {/* SCREENSHOT: /settings/img/n8n-connect-panel.png — The Connect n8n panel showing the Package name and API URL boxes with copy buttons and the three numbered steps */}
+
+  Keep this panel open for the next steps.
+</Step>
+
+<Step title="Install the node in n8n">
+  In n8n, go to **Settings → Community Nodes** and click **Install**. Enter `n8n-nodes-wamatrix`, confirm that you understand the risks of installing community code, and click **Install**.
+
+  {/* SCREENSHOT: /settings/img/n8n-community-nodes-install.png — The n8n Install community node dialog with n8n-nodes-wamatrix typed in the npm package name box and the risk box ticked */}
+
+  Once installed, the **WaMatrix** and **WaMatrix Trigger** nodes are available when you add a node to a workflow.
+</Step>
+
+<Step title="Create an API token">
+  Return to **API Tokens** and click **Create Token**.
+
+  1. In **Name**, enter a name that identifies the token, such as `n8n`.
+  2. In **Scopes**, select only the permissions your workflows need. See [Required token scopes](#required-token-scopes).
+  3. Leave **Expiration Date** empty if the token should not expire.
+  4. Click **Create Token**.
+
+  {/* SCREENSHOT: /settings/img/n8n-create-token.png — The Create API Token panel with the name n8n typed in and the Messaging and Webhooks scopes ticked */}
+
+  Copy the token immediately. It is displayed **only once**.
+
+  Details: [API Tokens](/core-setup/api-keys)
+</Step>
+
+<Step title="Add the WaMatrix API credential in n8n">
+  In n8n, create a new credential and select **WaMatrix API**. Complete the fields:
+
+  - **API Token**: the token you copied.
+  - **API URL**: the address shown in the Connect n8n panel.
+  - **Webhook Signing Secret**: leave empty. It is only required for [manual trigger setup](#manual-setup).
+
+  Click **Save**. n8n tests the connection immediately and shows an error if the token or address is incorrect.
+
+  {/* SCREENSHOT: /settings/img/n8n-credential.png — The n8n WaMatrix API credential form with API Token, API URL and Webhook Signing Secret fields and a connection tested message */}
+</Step>
+
+<Step title="Build your first workflow">
+  Add a **WaMatrix** node to send messages or retrieve data, or a **WaMatrix Trigger** node to start a workflow from WhatsApp activity. Select your credential and WhatsApp number, then run a test.
+</Step>
+</Steps>
+
+<Check>
+Install `n8n-nodes-wamatrix` in n8n, create an API token, add it as a **WaMatrix API** credential, and build your workflow.
+</Check>
+
+## Required token scopes
+
+Scopes define what a token is permitted to do. Select only the scopes your workflows need. Scopes cannot be changed after a token is created, so create a new token if you need additional permissions later.
+
+| Workflow purpose | Required scopes |
+|---|---|
+| Send messages | `messages:send`, `channels:read`, `templates:read`, `contacts:read`, `contacts:write` |
+| Check delivery status | `messages:read` |
+| Manage contacts and groups | The **Contacts** scopes, plus `statuses:read`, `sources:read` and `labels:read` |
+| Read conversations | `conversations:read` |
+| Send verification codes | `otp:send`, `otp:verify`, `channels:read`, `templates:read` |
+| Use the **WaMatrix Trigger** | Both **Webhooks** scopes: `webhooks:read` and `webhooks:write` |
+
+<Tip>
+Also select `account:read`. n8n uses it to test the connection when you save the credential.
+</Tip>
+
+## WaMatrix node
+
+The **WaMatrix** node performs one action each time it runs. Select a **Resource** first, then an **Operation**.
+
+{/* SCREENSHOT: /settings/img/n8n-node-resources.png — The WaMatrix block in n8n with the Resource list open, showing Channel, Contact, Contact Group, Conversation, Message, OTP and Template */}
+
+| Resource | Available operations |
+|---|---|
+| [Message](#message) | Send Template, Send Text, Get |
+| [Contact](#contact) | Create, Create or Update, Update, Delete, Get, Get Many |
+| [Contact Group](#contact-group) | Add Contact, Remove Contact, Get Many, Get Members |
+| [Conversation](#conversation) | Get Many, Get Messages |
+| [Template](#template) | Get, Get Many, Sync |
+| [Channel](#channel) | Get, Get Many |
+| [OTP](#otp) | Send, Verify, Get Status |
+
+### Message
+
+Use **Message** to send WhatsApp messages and check their delivery status.
+
+**Send Template** sends a template. Templates are pre-approved message formats with variables for details such as a customer's name or an order number. You can send a template at any time, even if the customer has not messaged you recently.
+
+**Send Text** sends a free-form text message. It can only be sent within 24 hours of the customer's last message. After that, you must send a template.
+
+This is a WhatsApp rule, not a WaMatrix.io one. Meta explains it in its [templates overview](https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/overview).
+
+Both send operations share these fields:
+
+| Field | Description |
+|---|---|
+| **WhatsApp Number Name or ID** | The number to send from. The list shows your connected WhatsApp numbers. |
+| **Send To** | Select **Phone Number** to enter a number, or **Existing Contact** to choose from your contacts. |
+| **Phone Number** | The customer's number, including the country code, for example `+919876543210`. |
+| **Create Contact If Missing** | Enabled by default. If the number is not in your contacts, a new contact is created. |
+| **Contact Name** | The first name for the new contact. If left empty, the phone number is used. |
+
+For **Send Text**, enter your text in **Message**. Messages can be up to 4,096 characters, and WhatsApp formatting such as `*bold*` and `_italic_` is supported.
+
+For **Send Template**, select the template in **Template Name or ID**. Only approved templates for the selected number are listed. With **Variables Input** set to **Using Fields Below**, fill in the template's variables:
+
+| Field | Description |
+|---|---|
+| **Header** | Must match the template's header type: **No Header Variable**, **Text Variable**, **Image**, **Video** or **Document**. |
+| **Header Text** | The value for the header variable. |
+| **Header Media URL** | A public `https://` link to the image, video or document. WhatsApp downloads the file from this link. |
+| **Document Filename** | The file name shown to the customer. |
+| **Body Variables** | Click **Add Variable** for each variable in the message body, in the same order as the template. |
+| **URL Button Variables** | For a URL button that ends with a variable. Set the **Button Position** (the first button is 0) and the **Value**. |
+
+{/* SCREENSHOT: /settings/img/n8n-send-template.png — The WaMatrix block set to Message and Send Template, with a WhatsApp number, phone number, template, an image header link and two body variables filled in */}
+
+<Tip>
+If the variables do not match the template, the message is not sent, and the error states exactly what the template requires, for example one image header and two body variables. If you recently edited the template in WhatsApp, run [Template → Sync](#template) first.
+</Tip>
+
+Some templates contain elements these fields cannot fill, such as carousel cards or a copy-code button. For these templates, set **Variables Input** to **Using JSON** and provide the components in WhatsApp's format. This option is intended for advanced users.
+
+Under **Options**, **Idempotency Key** lets you attach your own reference to the message, up to 64 characters. Use a unique value for each message.
+
+**Get** retrieves a message by its **Message ID** and shows whether it was sent, delivered, read or failed.
+
+<Note>
+After a send, n8n receives the status **queued**. This confirms that WaMatrix.io has accepted the message for delivery. To confirm delivery, use **Message → Get**, or a [WaMatrix Trigger](#wamatrix-trigger) with the **Message Status Updated** event.
+</Note>
+
+The node sends text and template messages only. To send an image, video or document, use a template with a media header.
+
+### Contact
+
+Use **Contact** to keep your WaMatrix.io contacts in sync with other systems, such as a CRM or a website form.
+
+| Operation | Description |
+|---|---|
+| **Create or Update** | Creates the contact, or updates the existing contact with the same phone number. Recommended for most workflows. |
+| **Create** | Creates a new contact. Fails if the phone number already exists. |
+| **Update** | Updates only the fields you provide. |
+| **Get** | Retrieves a single contact. |
+| **Get Many** | Retrieves a list of contacts. Filter by group, status, source or lifecycle stage, or search by name, phone or email. |
+| **Delete** | Deletes the contact. |
+
+A new contact requires a **Phone Number** and a **First Name**. Under **Additional Fields**, you can also set **Last Name**, **Display Name**, **Email**, **Lifecycle Stage** (Lead, Customer or Guest), **Status Name or ID**, **Source Name or ID**, **Group Names or IDs**, **Label Names or IDs**, **Is Active** and **Custom Fields**.
+
+<Warning>
+When you update groups, labels or **Custom Fields**, the new values replace the contact's existing values. Include the current values as well if you want to keep them.
+</Warning>
+
+Phone numbers are accepted in any common format and stored in international format, for example `+919876543210`.
+
+List operations return up to 100 records per request. Enable **Return All** to retrieve every record.
+
+### Contact Group
+
+Use **Contact Group** to organize contacts into groups for campaigns and segmentation.
+
+- **Add Contact** adds a contact to a group.
+- **Remove Contact** removes a contact from a group.
+- **Get Many** retrieves your groups.
+- **Get Members** retrieves the contacts in a group.
+
+### Conversation
+
+Use **Conversation** to retrieve your chats.
+
+- **Get Many** retrieves conversations, newest first. Filter by contact or by status: **Open**, **Pending**, **Assigned**, **Resolved** or **Closed**.
+- **Get Messages** retrieves the message history of a conversation, newest first.
+
+### Template
+
+- **Get** retrieves a single template.
+- **Get Many** retrieves your templates. Filter by **Category** (Marketing, Utility or Authentication) and **Status** (Approved, Pending, Rejected or Paused).
+- **Sync** fetches the latest templates from Meta for all connected numbers. Run it after editing a template in WhatsApp.
+
+### Channel
+
+- **Get** retrieves a connected account and its phone numbers.
+- **Get Many** retrieves all connected accounts and their phone numbers.
+
+### OTP
+
+Use **OTP** to send a one-time verification code over WhatsApp and confirm the code the customer enters.
+
+<Steps>
+<Step title="Send the code">
+  Select **Send**. Choose the **WhatsApp Number Name or ID**, enter the **Recipient Phone Number**, and select an **Authentication Template Name or ID**. Only approved templates in the Authentication category are listed.
+
+  Under **Options**, you can set **Expiry (Minutes)** between 1 and 60 (the default is 10), and a short **Purpose**, such as `login`.
+
+  The node returns a **Reference**. Use it in the next step.
+</Step>
+
+<Step title="Verify the code">
+  Select **Verify**. Enter the **Reference** and the **Code** the customer provided.
+
+  A correct code returns `verified: true`. An incorrect code does not stop the workflow. It returns `verified: false` with a reason, such as an invalid code, an expired code, or too many attempts.
+</Step>
+</Steps>
+
+**Get Status** shows the current status of a code, using its **Reference**.
+
+### AI Agent tool
+
+The **WaMatrix** node can be added as a tool to an n8n **AI Agent**. The agent can then send messages, look up contacts and perform other actions based on your instructions.
+
+## WaMatrix Trigger
+
+The **WaMatrix Trigger** starts a workflow when activity occurs on your WhatsApp account.
+
+{/* SCREENSHOT: /settings/img/n8n-trigger.png — The WaMatrix Trigger block with the Events list open showing Message Received, Message Status Updated, Template Status Updated, Template Quality Updated and All Other Events */}
+
+### Events
+
+In **Events**, select one or more of the following:
+
+| Event | Runs when | Data provided |
+|---|---|---|
+| **Message Received** | A customer sends you a message. | The sender's number and name, message type, text, and any media details. |
+| **Message Status Updated** | A message you sent is delivered or read, or fails to deliver. | The message, its new status and, for failures, the reason. |
+| **Template Status Updated** | Meta approves, rejects or pauses a template. | The template name, language, new status and reason. |
+| **Template Quality Updated** | A template's quality rating changes. | The template, its previous rating and its new rating. |
+| **All Other Events** | Other WhatsApp activity, such as calls or account updates. | The full event data from WhatsApp. |
+
+For **Message Received**, the text field contains the message text. When the customer taps a button or selects a list option, it contains the title of their selection. For media messages, it contains the caption, and for reactions, the emoji.
+
+Each item also identifies which of your WhatsApp numbers received the event.
+
+### Options
+
+- **Message Statuses**: run the workflow only for selected statuses, such as **Failed**. Leave empty to include all statuses.
+- **Reject Requests Older Than (Seconds)**: ignore events older than the set time. The default of 0 accepts all events. If you set a value, allow about 2 minutes, because WaMatrix.io retries delivery when n8n does not respond.
+
+### How the trigger connects
+
+**Registration** is set to **Automatic** by default, so no setup is needed in WaMatrix.io:
+
+- When you click **Listen for test event**, or activate the workflow, the trigger registers for the selected events.
+- When you deactivate the workflow, the registration is removed.
+- Every event is signed, so the trigger accepts only events sent by WaMatrix.io.
+
+If n8n does not respond, WaMatrix.io tries again, making up to three attempts in total.
+
+<Tip>
+If you already forward events to another system with **Webhook Forwarding**, it continues to work alongside n8n.
+</Tip>
+
+### Manual setup
+
+Use **Manual** registration only if automatic registration does not work in your setup.
+
+<Steps>
+<Step title="Copy the Production URL">
+  In the **WaMatrix Trigger**, set **Registration** to **Manual** and copy the **Production URL** shown in the node.
+</Step>
+
+<Step title="Add the URL in WaMatrix.io">
+  In WaMatrix.io, go to **Settings → Webhooks**. Paste the URL into **Webhook URL**, set **Method** to POST, and select the events you need, such as **Messages**.
+</Step>
+
+<Step title="Set the signing secret">
+  Generate a **Signing Secret** on the same page and enter the same value in **Webhook Signing Secret** in your **WaMatrix API** credential in n8n. Then click **Save changes** in WaMatrix.io.
+</Step>
+
+<Step title="Activate the workflow">
+  Manual setup uses the Production URL, so events are received only while the workflow is active.
+</Step>
+</Steps>
+
+<Warning>
+Each workspace has a single **Webhook URL**. Manual setup replaces any URL already configured there. Details: [Webhooks](/settings/webhooks)
+</Warning>
+
+## Troubleshooting
+
+When an operation fails, the error includes the original WaMatrix.io message so you can identify the cause. Common errors:
+
+| Error | Cause | Resolution |
+|---|---|---|
+| 24-hour window expired | The customer has not messaged you in the last 24 hours. | Use **Send Template**. |
+| Template parameters do not match | The variables provided do not match the template. | Review the error message, which lists what the template requires. |
+| Contact opted out | The customer has opted out of marketing messages. | Do not send marketing templates to this contact. |
+| Recipient blocked | The contact is blocked in your workspace. | Review the contact's status. |
+| Send rate limited | Messages are being sent too quickly from one number. | Wait briefly and try again. |
+| Conversation limit reached | Your plan's monthly limit has been reached. | See [Free vs. paid](/getting-started/free-vs-paid). |
+
+<Tip>
+In the node settings, set **On Error** to **Continue**. A single failed message will then not stop the workflow, and you can route failed items to a spreadsheet or a team alert.
+</Tip>
+
+## Example workflows
+
+The node includes four example workflows that you can import:
+
+| Workflow | Purpose |
+|---|---|
+| Keyword auto-reply | Replies automatically when a customer sends a specific keyword. |
+| CRM sync and welcome | Adds a contact from your CRM and sends a welcome template. |
+| Delivery failure alert | Notifies your team when a message fails to deliver. |
+| OTP login | Sends a verification code and verifies it. |
+
+In n8n, use **Import from File** to load a workflow. Then select your own credential, WhatsApp number and template in each node.
+
+## Common questions
+
+<AccordionGroup>
+  <Accordion title="Can I use this on n8n Cloud?">
+    Not yet. n8n Cloud supports only nodes that n8n has verified, and the WaMatrix.io node is not yet on that list. Use a self-hosted n8n instance for now.
+  </Accordion>
+  <Accordion title="Can I send Instagram or Messenger messages from n8n?">
+    Not yet. The WaMatrix node sends WhatsApp messages only. **Channel → Get Many** lists your other connected accounts, but n8n cannot send messages to them.
+  </Accordion>
+  <Accordion title="Why did my text message fail?">
+    Free-form text messages can only be sent within 24 hours of the customer's last message. After that, WhatsApp allows only templates. Use **Send Template** instead.
+  </Accordion>
+  <Accordion title="Why is my trigger not running?">
+    Check the following:
+
+    1. Your token includes both **Webhooks** scopes.
+    2. Your n8n instance has a public `https://` address.
+    3. The workflow is active.
+    4. Your plan includes Webhook Forwarding.
+
+    Each workspace can register a limited number of triggers, so remove triggers from workflows you no longer use.
+  </Accordion>
+  <Accordion title="Can a message be sent twice?">
+    Yes, if n8n runs the same step again, for example after a retry. Design your workflow so the send step runs only once for each customer.
+  </Accordion>
+  <Accordion title="How do I keep my token secure?">
+    A token grants access to your entire workspace, so keep it private and select only the scopes you need. If you believe a token has been exposed, open its `⋮` menu on **API Tokens** and click **Regenerate** or **Revoke**, then update the credential in n8n.
+  </Accordion>
+</AccordionGroup>
+
+## Where to next
+
+<CardGroup cols={2}>
+  <Card title="WhatsApp templates" icon="file-text" href="/messaging/whatsapp-templates">
+    Create the templates your workflows send.
+  </Card>
+  <Card title="Webhooks" icon="webhook" href="/settings/webhooks">
+    Forward WhatsApp events to your own systems.
+  </Card>
+  <Card title="Flow builder" icon="git-branch" href="/automation/flow-builder">
+    Build chatbot flows inside WaMatrix.io.
+  </Card>
+  <Card title="n8n technical reference" icon="code" href="/n8n-integration">
+    Endpoints, parameters and event signing used by the node.
+  </Card>
+</CardGroup>

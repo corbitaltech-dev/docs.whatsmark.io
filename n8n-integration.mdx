@@ -1,0 +1,352 @@
+---
+title: "n8n integration"
+description: "What the WaMatrix.io n8n node calls behind the scenes: setup on both sides, every endpoint it uses, required parameters, and how trigger events are signed and sent."
+icon: "workflow"
+keywords: ["WhatsMark", "WaMatrix.io", "n8n", "n8n-nodes-wamatrix", "webhooks", "API", "scopes", "HMAC", "signature"]
+---
+
+Use this reference if you set up n8n for your team or build advanced workflows. It lists the WaMatrix.io API endpoints the n8n node calls, the parameters each request needs, and the settings required on both platforms.
+
+For step-by-step setup instructions, see [n8n](/settings/n8n).
+
+## How it fits together
+
+The integration works in two directions:
+
+- **n8n → WaMatrix.io.** The **WaMatrix** node calls the REST API at `https://api.wamatrix.io/api/v1` with a workspace API token.
+- **WaMatrix.io → n8n.** The **WaMatrix Trigger** registers its webhook URL through `POST /api/v1/webhooks`. WaMatrix.io then delivers each WhatsApp event to that URL, signed with a shared secret.
+
+## Configuration requirements
+
+### On the WaMatrix.io side
+
+| Requirement | Purpose | Location |
+|---|---|---|
+| A paid plan with **API access** | Required for every API request. Without it, requests return `403`. | [Free vs. paid](/getting-started/free-vs-paid) |
+| A paid plan with **Webhook Forwarding** | Required to register the trigger and receive events. Without it, `POST /webhooks` returns `403 feature_unavailable`. | [Free vs. paid](/getting-started/free-vs-paid) |
+| An API token with the right scopes | Each endpoint requires a specific scope. A missing scope returns `403`. | **Setup → API Tokens** |
+| A connected WhatsApp number | Every message is sent from a connected number. | **Channels** |
+
+### On the n8n side
+
+| Requirement | Purpose |
+|---|---|
+| Self-hosted n8n | The node is not yet verified by n8n, so it cannot be installed on n8n Cloud. |
+| n8n owner or admin role | Only these roles can install community nodes. |
+| The package `n8n-nodes-wamatrix` | Installed from **Settings → Community Nodes → Install**. |
+| `N8N_UNVERIFIED_PACKAGES_ENABLED=true` | According to the **Connect n8n** panel, required on n8n 3.0 and later before installation. |
+| A public `https://` address for n8n | Required for the trigger only. WaMatrix.io must be able to reach n8n, and it rejects `http://`, `localhost` and private network addresses. In n8n, this is typically set with `WEBHOOK_URL`. |
+
+### The WaMatrix API credential
+
+| Field | Required | Value |
+|---|---|---|
+| **API Token** | Yes | The token from **Setup → API Tokens**, sent as `Authorization: Bearer <token>`. |
+| **API URL** | Yes | `https://api.wamatrix.io`, or the API URL shown in the **Connect n8n** panel. |
+| **Webhook Signing Secret** | No | Used only for **Manual** trigger registration. Must match the secret set in **Settings → Webhooks**. |
+
+When the credential is saved, n8n tests it with `GET /api/v1/ping`, which requires the `account:read` scope.
+
+## Authentication and responses
+
+Every request must include these headers:
+
+```text
+Authorization: Bearer YOUR_API_TOKEN
+Accept: application/json
+Content-Type: application/json
+```
+
+Successful responses wrap the result in a `data` object:
+
+```json
+{ "data": { "id": 42, "first_name": "Priya" } }
+```
+
+List responses also include `links` and `meta`. `per_page` accepts values from 5 to 100.
+
+Errors use a consistent format:
+
+```json
+{
+  "message": "24h messaging window has expired. Send a template instead.",
+  "error_code": "window_expired",
+  "status": 422
+}
+```
+
+| Status | Meaning |
+|---|---|
+| `401` | The token is missing, invalid, revoked or expired. |
+| `402` | The workspace has no active subscription (`subscription_required`) or a payment is pending (`payment_pending`). |
+| `403` | The plan does not include the feature, or the token lacks the required scope. |
+| `404` | The record does not exist in this workspace. |
+| `422` | A parameter is missing or invalid. `errors` lists each affected field. |
+| `429` | Rate limit exceeded: 120 requests per minute per token, plus a per-number sending limit. Retry after the time given in `Retry-After`. |
+
+## Endpoints the node uses
+
+| n8n operation | Method and path | Scope |
+|---|---|---|
+| Credential test | `GET /api/v1/ping` | `account:read` |
+| **Message → Send Text** | `POST /api/v1/messages` | `messages:send` |
+| **Message → Send Template** | `POST /api/v1/messages` | `messages:send` |
+| **Message → Get** | `GET /api/v1/messages/{message_id}` | `messages:read` |
+| **Contact → Create** | `POST /api/v1/contacts` | `contacts:write` |
+| **Contact → Create or Update** | `GET /api/v1/contacts?search=…`, then `POST /api/v1/contacts` or `PUT /api/v1/contacts/{contact_id}` | `contacts:read`, `contacts:write` |
+| **Contact → Update** | `PUT /api/v1/contacts/{contact_id}` | `contacts:write` |
+| **Contact → Get** | `GET /api/v1/contacts/{contact_id}` | `contacts:read` |
+| **Contact → Get Many** | `GET /api/v1/contacts` | `contacts:read` |
+| **Contact → Delete** | `DELETE /api/v1/contacts/{contact_id}` | `contacts:write` |
+| **Contact Group → Get Many** | `GET /api/v1/groups` | `groups:read` |
+| **Contact Group → Get Members** | `GET /api/v1/groups/{group_id}/contacts` | `groups:read` |
+| **Contact Group → Add Contact** | `POST /api/v1/groups/{group_id}/contacts` | `groups:write` |
+| **Contact Group → Remove Contact** | `DELETE /api/v1/groups/{group_id}/contacts/{contact_id}` | `groups:write` |
+| **Conversation → Get Many** | `GET /api/v1/conversations` | `conversations:read` |
+| **Conversation → Get Messages** | `GET /api/v1/conversations/{conversation_id}/messages` | `conversations:read` |
+| **Template → Get** | `GET /api/v1/templates/{template_id}` | `templates:read` |
+| **Template → Get Many** | `GET /api/v1/templates` | `templates:read` |
+| **Template → Sync** | `POST /api/v1/templates/sync` | `templates:read` |
+| **Channel → Get** | `GET /api/v1/channels/{channel_id}` | `channels:read` |
+| **Channel → Get Many** | `GET /api/v1/channels` | `channels:read` |
+| **OTP → Send** | `POST /api/v1/otp` | `otp:send` |
+| **OTP → Get Status** | `GET /api/v1/otp/{reference}` | `otp:verify` |
+| **OTP → Verify** | `POST /api/v1/otp/{reference}/verify` | `otp:verify` |
+| Trigger: list | `GET /api/v1/webhooks` | `webhooks:read` |
+| Trigger: register | `POST /api/v1/webhooks` | `webhooks:write` |
+| Trigger: remove | `DELETE /api/v1/webhooks/{webhook_id}` | `webhooks:write` |
+
+The node's dropdown lists also call `GET /channels`, `GET /templates`, `GET /groups`, `GET /labels`, `GET /statuses` and `GET /sources`. Include `labels:read`, `statuses:read` and `sources:read` in the token, or those lists will be empty.
+
+## Required parameters
+
+### Send a message: `POST /api/v1/messages`
+
+| Parameter | Type | Required | Notes |
+|---|---|---|---|
+| `type` | string | Yes | `text` or `template`. |
+| `contact_id` | integer | Yes | The recipient contact. The node first finds or creates the contact from the phone number. |
+| `channel_id` | integer | Yes | The phone number to send from: `phone_numbers[].id` from `GET /channels`. |
+| `body` | string | For `text` | Up to 4,096 characters. Allowed only within 24 hours of the customer's last message. |
+| `template_id` | integer | For `template` | An approved template that belongs to the same WhatsApp account as `channel_id`. |
+| `template_data.components` | array | For templates with variables | The WhatsApp `components` array. See below. |
+| `idempotency_key` | string | No | Your own reference, up to 64 characters. |
+
+A text message:
+
+```json
+{
+  "type": "text",
+  "contact_id": 42,
+  "channel_id": 7,
+  "body": "Thanks, your order is on its way."
+}
+```
+
+A template with an image header, two body variables and a URL button:
+
+```json
+{
+  "type": "template",
+  "contact_id": 42,
+  "channel_id": 7,
+  "template_id": 15,
+  "template_data": {
+    "components": [
+      { "type": "header", "parameters": [ { "type": "image", "image": { "link": "https://example.com/banner.jpg" } } ] },
+      { "type": "body", "parameters": [ { "type": "text", "text": "Priya" }, { "type": "text", "text": "ORD-1043" } ] },
+      { "type": "button", "sub_type": "url", "index": "0", "parameters": [ { "type": "text", "text": "ORD-1043" } ] }
+    ]
+  }
+}
+```
+
+The API responds with `202` and `"status": "queued"`, and the message is sent asynchronously. Track delivery with `GET /messages/{message_id}` or the trigger's **Message Status Updated** event.
+
+<Note>
+Parameters are validated against the template before the message is queued. A mismatch returns `422 invalid_template_params` with a message describing what the template requires, for example "requires: 1 IMAGE header and 2 body parameters". Validation covers named variables, each carousel card, and copy-code and OTP buttons. Quick-reply buttons require no parameters.
+</Note>
+
+### Create or update a contact: `POST /api/v1/contacts`, `PUT /api/v1/contacts/{contact_id}`
+
+| Parameter | Type | Required | Notes |
+|---|---|---|---|
+| `first_name` | string | Yes on create | Up to 100 characters. |
+| `phone` | string | Yes on create | With country code, like `+919876543210`. Must be unique in the workspace. |
+| `last_name` | string | No | Up to 100 characters. |
+| `email` | string | No | A valid email. |
+| `display_name` | string | No | Up to 255 characters. |
+| `type` | string | No | `lead`, `customer` or `guest`. |
+| `contact_status_id` | integer | No | From `GET /statuses`. The default status is used if empty. |
+| `contact_source_id` | integer | No | From `GET /sources`. |
+| `is_active` | boolean | No | |
+| `group_ids` | integer array | No | Replaces the contact's groups. |
+| `label_ids` | integer array | No | Replaces the contact's labels. |
+| `custom_fields` | object | No | Key and value pairs. Replaces the contact's custom fields. |
+
+`PUT` updates only the fields included in the request.
+
+The API has no upsert endpoint. The node's **Create or Update** operation searches by phone number, then sends `PUT` if a match exists or `POST` if it does not.
+
+### Filters for list calls
+
+| Endpoint | Query parameters |
+|---|---|
+| `GET /contacts` | `search` (name, phone or email), `type`, `contact_status_id`, `contact_source_id`, `group_id`, `is_active`, `per_page` |
+| `GET /conversations` | `contact_id`, `channel_id`, `status` (`open`, `pending`, `assigned`, `resolved`, `closed`) |
+| `GET /templates` | `channel_id` (the WhatsApp account), `status` (`APPROVED`, `PENDING`, `REJECTED`, `PAUSED`), `category` (`marketing`, `utility`, `authentication`) |
+
+### Add a contact to a group: `POST /api/v1/groups/{group_id}/contacts`
+
+| Parameter | Type | Required |
+|---|---|---|
+| `contact_id` | integer | Yes |
+
+### Send a login code: `POST /api/v1/otp`
+
+| Parameter | Type | Required | Notes |
+|---|---|---|---|
+| `phone` | string | Yes | Up to 20 characters, with country code. |
+| `channel_id` | integer | Yes | The phone number to send from. |
+| `template_id` | integer | Yes | An approved template in the Authentication category. |
+| `expiry_minutes` | integer | No | 1 to 60. Default 10. |
+| `purpose` | string | No | Up to 50 characters, like `login`. |
+
+The response includes a `reference`, which is used to verify the code.
+
+### Check a login code: `POST /api/v1/otp/{reference}/verify`
+
+| Parameter | Type | Required | Notes |
+|---|---|---|---|
+| `code` | string | Yes | 4 to 8 characters. |
+
+An incorrect code does not cause the n8n node to fail. It returns `verified: false` with a `reason`: `invalid_code`, `otp_expired`, `max_attempts_reached`, `already_verified` or `otp_cancelled`.
+
+## Webhook subscriptions
+
+The trigger uses these endpoints. They can also be used directly to connect other tools.
+
+### Register: `POST /api/v1/webhooks`
+
+| Parameter | Type | Required | Notes |
+|---|---|---|---|
+| `url` | string | Yes | Must start with `https://`. Up to 1,000 characters. Private, loopback and local addresses are refused. |
+| `events` | string array | Yes | At least one event name from the list below. |
+| `description` | string | No | Up to 255 characters. The trigger sends `n8n: <workflow name>`. |
+| `secret` | string | No | 16 to 255 characters. If you leave it out, a 40-character secret is generated for you. |
+
+```json
+{
+  "url": "https://n8n.example.com/webhook/3f2a…/webhook",
+  "events": ["messages", "message_template_status_update"],
+  "description": "n8n: Order updates"
+}
+```
+
+The API responds with `201`. This is the only response that includes the `secret`, so store it securely:
+
+```json
+{
+  "data": {
+    "id": 3,
+    "url": "https://n8n.example.com/webhook/3f2a…/webhook",
+    "events": ["messages", "message_template_status_update"],
+    "description": "n8n: Order updates",
+    "created_at": "2026-12-11T09:30:00+00:00",
+    "secret": "…"
+  }
+}
+```
+
+| Error | Cause |
+|---|---|
+| `403 feature_unavailable` | The plan does not include Webhook Forwarding. |
+| `422 webhook_limit_reached` | The workspace already has 10 subscriptions. |
+| `422` with `errors` | The URL is not `https://`, points to a private address, or contains an unknown event name. |
+
+### List: `GET /api/v1/webhooks`
+
+Returns all subscriptions without their secrets. Because a workspace can have at most 10, the list is not paginated.
+
+### Remove: `DELETE /api/v1/webhooks/{webhook_id}`
+
+Returns `204`. You can delete subscriptions even after a plan downgrade.
+
+### Event names
+
+The trigger's event options map to these event names:
+
+| Trigger event | Event name |
+|---|---|
+| **Message Received** and **Message Status Updated** | `messages` |
+| **Template Status Updated** | `message_template_status_update` |
+| **Template Quality Updated** | `message_template_quality_update` |
+| **All Other Events** | the other names below |
+
+Supported event names: `account_alerts`, `account_review_update`, `account_settings_update`, `account_update`, `ad_referral`, `automatic_events`, `business_capability_update`, `business_status_update`, `calls`, `flows`, `group_lifecycle_update`, `group_participants_update`, `group_settings_update`, `group_status_update`, `history`, `message_echoes`, `message_template_components_update`, `message_template_quality_update`, `message_template_status_update`, `messages`, `messaging_handovers`, `partner_solutions`, `payment_configuration_update`, `phone_number_name_update`, `phone_number_quality_update`, `security`, `template_category_update`, `tracking_events`, `user_id_update`, `user_preferences`, `web_app_data_sync`, `web_message_echoes`.
+
+Meta does not deliver every field to every app, so some events may never be received.
+
+## How events are delivered
+
+For each event, WaMatrix.io sends a `POST` request to every subscription registered for it. If the workspace also has a **Webhook Forwarding** URL, that URL gets its own copy.
+
+### Headers
+
+| Header | Value |
+|---|---|
+| `Content-Type` | `application/json` |
+| `X-Webhook-Event` | The event name, like `messages`. |
+| `X-Webhook-Tenant` | Your workspace ID. |
+| `X-Webhook-Signature` | `sha256=` followed by the HMAC-SHA256 of the raw body, computed with the secret. |
+
+### Body
+
+```json
+{
+  "event": "messages",
+  "tenant_id": 12,
+  "channel_id": 7,
+  "payload": { "...": "the value object exactly as WhatsApp sent it" },
+  "wamatrix_contacts": { "919876543210": { "...": "the saved contact" } },
+  "timestamp": "2026-12-11T09:31:05+00:00"
+}
+```
+
+`wamatrix_contacts` is included only in `messages` events, and only when the sender is a saved contact. It contains the contact's name, email, phone, status and custom fields. The n8n trigger does not expose this field in its output yet; it is available to custom webhook receivers.
+
+### Checking the signature
+
+The n8n trigger verifies signatures automatically. For a custom receiver, compute an HMAC of the **raw** request body and compare it with the header:
+
+```js
+const crypto = require('node:crypto');
+
+function isValid(rawBody, header, secret) {
+  const expected = 'sha256=' + crypto.createHmac('sha256', secret).update(rawBody).digest('hex');
+  return header.length === expected.length &&
+    crypto.timingSafeEqual(Buffer.from(header), Buffer.from(expected));
+}
+```
+
+### Retries
+
+- Respond with any `2xx` status within 15 seconds.
+- Otherwise, WaMatrix.io tries again. It makes up to 3 attempts in total, waiting 10 seconds before the second and 30 seconds before the third.
+- After the final attempt, the event is discarded. No delivery log is available for replay.
+- Deliveries have no unique ID, so a retried event may arrive more than once. Use the WhatsApp message ID in `payload` to detect duplicates.
+- Deliveries stop if the plan no longer includes Webhook Forwarding.
+
+## Limits at a glance
+
+| Limit | Value |
+|---|---|
+| Requests per token | 120 a minute |
+| Webhook subscriptions per workspace | 10 |
+| Text message length | 4,096 characters |
+| Items per list call | 5 to 100 |
+| Login code expiry | 1 to 60 minutes |
+| Event delivery timeout | 15 seconds |
+| Event delivery attempts | 3 in total |
+
+Your plan may also set monthly limits on API requests and conversations. See [Free vs. paid](/getting-started/free-vs-paid).

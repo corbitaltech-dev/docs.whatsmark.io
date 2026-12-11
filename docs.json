@@ -230,7 +230,8 @@
             "pages": [
               "settings/woocommerce",
               "settings/facebook-lead-ads",
-              "settings/indiamart"
+              "settings/indiamart",
+              "settings/n8n"
             ]
           },
           {
@@ -257,6 +258,7 @@
         "openapi": "/api-collection/wamatrix-api-v1.json",
         "pages": [
           "overview",
+          "n8n-integration",
           {
             "group": "Auth & Account",
             "pages": [
