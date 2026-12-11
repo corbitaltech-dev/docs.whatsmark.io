@@ -258,7 +258,6 @@
         "openapi": "/api-collection/wamatrix-api-v1.json",
         "pages": [
           "overview",
-          "n8n-integration",
           {
             "group": "Auth & Account",
             "pages": [
