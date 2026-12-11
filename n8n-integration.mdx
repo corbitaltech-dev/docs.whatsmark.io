@@ -1,5 +1,5 @@
 ---
-title: "n8n integration"
+title: "n8n technical reference"
 description: "What the WaMatrix.io n8n node calls behind the scenes: setup on both sides, every endpoint it uses, required parameters, and how trigger events are signed and sent."
 icon: "workflow"
 keywords: ["WhatsMark", "WaMatrix.io", "n8n", "n8n-nodes-wamatrix", "webhooks", "API", "scopes", "HMAC", "signature"]
@@ -7,7 +7,7 @@ keywords: ["WhatsMark", "WaMatrix.io", "n8n", "n8n-nodes-wamatrix", "webhooks", 
 
 Use this reference if you set up n8n for your team or build advanced workflows. It lists the WaMatrix.io API endpoints the n8n node calls, the parameters each request needs, and the settings required on both platforms.
 
-For step-by-step setup instructions, see [n8n](/settings/n8n).
+For step-by-step setup instructions, see [n8n integration](/settings/n8n).
 
 ## How it fits together
 
@@ -24,7 +24,7 @@ The integration works in two directions:
 |---|---|---|
 | A paid plan with **API access** | Required for every API request. Without it, requests return `403`. | [Free vs. paid](/getting-started/free-vs-paid) |
 | A paid plan with **Webhook Forwarding** | Required to register the trigger and receive events. Without it, `POST /webhooks` returns `403 feature_unavailable`. | [Free vs. paid](/getting-started/free-vs-paid) |
-| An API token with the right scopes | Each endpoint requires a specific scope. A missing scope returns `403`. | **Setup → API Tokens** |
+| An API token with the right scopes | Each endpoint requires a specific scope. A missing scope returns `403`. Every n8n token needs `account:read` (credential test) and `channels:read` (WhatsApp number list). | **Setup → API Tokens** |
 | A connected WhatsApp number | Every message is sent from a connected number. | **Channels** |
 
 ### On the n8n side
@@ -313,7 +313,7 @@ For each event, WaMatrix.io sends a `POST` request to every subscription registe
 }
 ```
 
-`wamatrix_contacts` is included only in `messages` events, and only when the sender is a saved contact. It contains the contact's name, email, phone, status and custom fields. The n8n trigger does not expose this field in its output yet; it is available to custom webhook receivers.
+`wamatrix_contacts` is included only in `messages` events, and only when the sender is a saved contact. It contains the contact's name, email, phone, status and custom fields. The n8n trigger shows it as the `contact` field on **Message Received** items, or `null` when no contact was sent.
 
 ### Checking the signature
 
