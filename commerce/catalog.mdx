@@ -1,29 +1,155 @@
 ---
-title: "Connect your catalog"
-description: "Create a product catalog for your WhatsApp account, or connect the one you already have in Meta."
+title: "Your catalogs"
+sidebarTitle: "Catalogs"
+description: "Your product catalog connects on its own when you connect a WhatsApp number. See every catalog in one place, and use the same products in chats and in your ads."
 icon: "store"
-keywords: ["WhatsMark", "WaMatrix.io", "catalog", "Meta catalog", "Commerce Manager", "shopping cart", "storefront", "sync"]
+keywords: ["WhatsMark", "WaMatrix.io", "catalog", "catalogs", "Meta catalog", "Commerce Manager", "connect catalog", "shopping cart", "storefront", "sync", "ads catalog"]
 ---
 
-A **catalog** is the list of products you sell on WhatsApp. It is stored in Meta, and WaMatrix.io keeps a copy so you can send products and see orders. You connect it on the WhatsApp account page. *(Needs a paid plan.)*
+A **catalog** is the list of products you sell, with a photo, name and price for each one. It's stored in Meta, the company behind WhatsApp. WaMatrix.io keeps a copy, so you can send products in chats, take orders, and show products in your ads.
 
-## Open the Catalog card
+You don't have to set it up yourself. When you connect a WhatsApp number, WaMatrix.io finds your catalog in Meta and connects it for you. If you don't have one yet, it creates one.
 
-1. Go to **Channels**.
-2. Click the ⋮ menu on your WhatsApp channel, then click **View account**.
-3. Find the **Catalog** card on the right.
+<Info>
+**Where:** **Commerce → Catalogs** · **Plan:** paid · **You need:** a connected WhatsApp number
+</Info>
 
-{/* SCREENSHOT: /commerce/img/catalog-card-empty.png — The Catalog card before a catalog is connected, with the Create catalog, Check Meta and Connect by ID buttons */}
+## What you get
 
-You need the **Manage** permission for **WhatsApp Catalog** to use the buttons on this card. With only **View**, you can see the card but not change it. See [Roles & Permissions](/core-setup/roles-and-permissions).
+<CardGroup cols={2}>
+  <Card title="Connects on its own" icon="zap">
+    Connect a WhatsApp number, and its catalog is connected, or created, for you.
+  </Card>
+
+  <Card title="Every catalog in one list" icon="list">
+    All your businesses and their catalogs on one page, with what each one needs.
+  </Card>
+
+  <Card title="One set of products for chats and ads" icon="layers">
+    The same products show in your WhatsApp chats and in your carousel ads.
+  </Card>
+
+  <Card title="Nothing lost when you disconnect" icon="archive">
+    Disconnect a number, and its catalog is kept. It comes back when you reconnect.
+  </Card>
+</CardGroup>
+
+## How your catalog gets connected
+
+When you connect a WhatsApp number, WaMatrix.io looks in Meta and does the first of these that fits:
+
+1. **The number already has a catalog in Meta:** WaMatrix.io uses it.
+2. **Your business has exactly one product catalog:** WaMatrix.io connects it to the number.
+3. **Your business has no product catalog yet:** WaMatrix.io creates one and connects it.
+
+Then it copies your products across. They show up under [Products](/commerce/products).
+
+WaMatrix.io never guesses for you. If your business has **more than one** catalog, it waits for you to choose. See [Choose between several catalogs](#choose-between-several-catalogs).
+
+<Note>
+Sometimes Meta lets only a business admin create a catalog. If that happens, WaMatrix.io asks you to log in with Facebook once. See [When Meta asks for a business admin](#when-meta-asks-for-a-business-admin).
+</Note>
 
 ## One catalog for each WhatsApp account
 
 A WhatsApp account can have only one catalog. If the account has more than one number, all its numbers share the same catalog. This is Meta's rule, not ours. See [Meta's guide to uploading products](https://developers.facebook.com/documentation/business-messaging/whatsapp/catalogs/upload-inventory).
 
-## Connect a catalog
+You can still have many catalogs in WaMatrix.io: one for each WhatsApp account or business you connect.
 
-Pick the way that fits you.
+## Before you start
+
+<AccordionGroup>
+  <Accordion title="A paid plan" icon="lock">
+    Catalogs, products and orders aren't on the Free Forever plan. When your plan doesn't include them, **Commerce** isn't shown in the menu. See [Free vs. paid](/getting-started/free-vs-paid).
+  </Accordion>
+
+  <Accordion title="A connected WhatsApp number" icon="message-circle">
+    Your catalog connects when you connect a WhatsApp number. See [Connecting WhatsApp](/core-setup/channels/whatsapp).
+  </Accordion>
+
+  <Accordion title="The WhatsApp Catalog permission" icon="key-round">
+    With **View** ticked for **WhatsApp Catalog** in your role, you can see your catalogs. With **Manage**, you can connect, sync and change them. See [Roles & Permissions](/core-setup/roles-and-permissions).
+  </Accordion>
+</AccordionGroup>
+
+## The Catalogs page
+
+Go to **Commerce → Catalogs**. You see one row for each business, with its catalog.
+
+{/* SCREENSHOT: /commerce/img/catalogs-page.png — The Catalogs page with the Businesses, Catalog connected and Needs action boxes at the top, and a list of businesses with their catalog, status, products, Used for labels and last sync */}
+
+The boxes at the top count your **Businesses**, how many have a **Catalog connected**, and how many **Needs action**. Use the **All** and **Connected** tabs to filter the list.
+
+For each row you see:
+
+| Column | What it shows |
+| --- | --- |
+| **Business** | The Meta business, and where its catalog comes from: a WhatsApp account, or an **Ad account**. |
+| **Catalog** | The catalog's name, or **No catalog yet** with a short reason. |
+| **Status** | **Connected**, **Not connected** or **Reconnect needed**. |
+| **Products** | How many products the catalog has. |
+| **Used for** | **WhatsApp**, **Ads**, or both. |
+| **Synced** | When WaMatrix.io last copied the products from Meta. |
+
+A warning icon next to a catalog name means the last sync had a problem. Point at it to see what went wrong.
+
+If you see **No catalog yet** and no rows at all, connect a WhatsApp number first. Click **Go to Channels**.
+
+### When there's no catalog yet
+
+A row without a catalog shows a short reason. Point at it to read the full fix.
+
+| Reason | What to do |
+| --- | --- |
+| **Needs a business admin** | Meta lets only an admin of this business create a catalog. Click **Connect with Facebook** in the row's ⋮ menu. See [When Meta asks for a business admin](#when-meta-asks-for-a-business-admin). |
+| **Choose a catalog** | Your business has more than one catalog. See [Choose between several catalogs](#choose-between-several-catalogs). |
+| **Could not create a catalog** | Click **Connect catalog** to try again. |
+
+### What you can do with each catalog
+
+Open the row's ⋮ menu:
+
+| Option | What it does |
+| --- | --- |
+| **Sync now** | Copies the latest products from Meta straight away. |
+| **Manage catalog** | Opens the catalog's settings, where you can disconnect it and choose shopping options for each number. |
+| **View products** | Opens [Products](/commerce/products), showing only this catalog's products. |
+| **Connect catalog** | Shown when there's no catalog yet. Opens the place to connect or create one. |
+| **Connect with Facebook** | Shown when Meta needs a business admin. Starts the Facebook login. |
+| **Reconnect WhatsApp** | Shown when the connection behind the catalog stopped working. Takes you to **Channels**. |
+| **Remove** | Only for [catalogs for ads only](#catalogs-for-ads-only). Removes the catalog from WaMatrix.io. |
+
+## Manage a WhatsApp catalog
+
+A WhatsApp catalog's settings open in a panel called **Catalog**. There are two ways to open it:
+
+- In **Commerce → Catalogs**, open the row's ⋮ menu and click **Manage catalog**.
+- In **Channels**, open your WhatsApp account's ⋮ menu and click **Catalog**.
+
+![The Catalog card for a connected catalog called E-com shop, with a green Connected label, Products 5 and Last synced 2 hours ago, the Manage products and Sync now buttons, and under Shopping on each number the Shopping cart switch turned on and the Storefront switch turned off](/commerce/img/catalog-card-connected.png)
+
+The panel shows the catalog's name and ID, how many **Products** it has, and when it was **Last synced**. It has these buttons:
+
+- **Manage products** opens [Products](/commerce/products).
+- **Sync now** copies the latest products from Meta straight away.
+- The red unlink button disconnects the catalog. See [Disconnect a catalog](#disconnect-a-catalog).
+
+### Choose what customers see on each number
+
+Under **Shopping on each number**, there are two switches for every number:
+
+| Switch | What it does | Starts as |
+| --- | --- | --- |
+| **Shopping cart** | Customers can add products to a cart and send it to you as an order. | On |
+| **Storefront** | Shows a shop icon in the chat and on your WhatsApp business profile. | Off |
+
+Turn off **Shopping cart** if you only want to show products, without taking orders on that number.
+
+## Connect a catalog yourself
+
+Most of the time your catalog connects on its own. If it didn't, open the **Catalog** panel. When no catalog is connected, it has three buttons:
+
+{/* SCREENSHOT: /commerce/img/catalog-panel-empty.png — The Catalog panel opened from Channels with no catalog connected, showing the Create catalog, Check Meta and Connect by ID buttons */}
 
 <AccordionGroup>
   <Accordion title="You don't have a catalog yet: Create catalog" icon="plus">
@@ -34,14 +160,14 @@ Pick the way that fits you.
     The catalog is created in Meta and connected to this WhatsApp account. It starts empty. Add your products next. See [Products](/commerce/products).
   </Accordion>
 
-  <Accordion title="Your catalog is already connected in Meta: Check Meta" icon="refresh-cw">
+  <Accordion title="You connected a catalog in Meta: Check Meta" icon="refresh-cw">
     If you already connected a catalog to this WhatsApp account in Meta, click **Check Meta**. WaMatrix.io finds it, connects it, and copies its products.
 
-    **Check Meta** also picks up changes you made in Meta. If you removed the catalog in Meta, it is removed here too, together with its products.
+    **Check Meta** also picks up changes you made in Meta. If you removed the catalog in Meta, it's removed here too.
   </Accordion>
 
   <Accordion title="You know the catalog ID: Connect by ID" icon="hash">
-    1. Open Meta Commerce Manager and copy your catalog ID. It is a long number.
+    1. Open Meta Commerce Manager and copy your catalog ID. It's a long number.
     2. Click **Connect by ID**.
     3. Paste it in **Catalog ID** and click **Connect**.
 
@@ -49,57 +175,111 @@ Pick the way that fits you.
   </Accordion>
 </AccordionGroup>
 
-## After you connect
+### Choose between several catalogs
 
-![The Catalog card for a connected catalog called E-com shop, with a green Connected label, Products 5 and Last synced 2 hours ago, the Manage products and Sync now buttons, and under Shopping on each number the Shopping cart switch turned on and the Storefront switch turned off](/commerce/img/catalog-card-connected.png)
+If your business has more than one product catalog, WaMatrix.io doesn't pick one for you. The row on **Catalogs** says **Choose a catalog**.
 
-The card shows:
+1. In Meta Commerce Manager, find the catalog you want and copy its ID.
+2. Open the **Catalog** panel for your WhatsApp account.
+3. Click **Connect by ID**, paste the ID and click **Connect**.
 
-- The catalog name and its ID, with a green **Connected** label.
-- **Products**: how many products are in the catalog.
-- **Last synced**: when WaMatrix.io last copied the products from Meta.
+### When Meta asks for a business admin
 
-And these buttons:
+Meta lets only an admin of your business create a catalog. Sometimes the key WaMatrix.io got when you connected WhatsApp isn't allowed to. You then see a window called **One more step for your catalog**, or the row on **Catalogs** says **Needs a business admin**.
 
-- **Manage products** opens the [Products](/commerce/products) page.
-- **Sync now** copies the latest products from Meta right away.
-- The red unlink button disconnects the catalog. See [Disconnect a catalog](#disconnect-a-catalog).
+{/* SCREENSHOT: /commerce/img/catalog-facebook-step.png — The One more step for your catalog window explaining that only a business admin can create the catalog, with three numbered steps and the Continue with Facebook button */}
 
-WaMatrix.io also copies your products from Meta once a day. If you change a product in Meta Commerce Manager, click **Sync now** to see the change straight away.
+To fix it, log in with Facebook once:
+
+1. Click **Continue with Facebook**, or **Connect with Facebook** in the row's ⋮ menu.
+2. Log in as a person with full control of the business.
+3. Choose your business, and keep the catalog permission switched on.
+4. Pick its ad account.
+
+You come back to **Catalogs**, and the catalog shows up after a few seconds.
+
+<Note>
+The Facebook login needs a plan with an Ads feature, and the **Manage** box ticked for **Ads** in your role. If you can't use it, create an **E-commerce** catalog in Meta Commerce Manager instead, then use **Connect by ID**.
+</Note>
+
+### Numbers that also use the WhatsApp Business app
+
+If your number also runs on the WhatsApp Business app on a phone, Meta doesn't let any app connect or disconnect its catalog. Do it in Meta instead:
+
+1. In **WhatsApp Manager**, go to **Account tools → Catalogue** and connect your catalog there.
+2. Copy the catalog ID from Commerce Manager.
+3. Back in WaMatrix.io, open the **Catalog** panel and use **Connect by ID**.
+
+## Catalogs for ads only
+
+Some businesses run ads but have no WhatsApp number connected. Their products need a catalog too, so you can show them in [carousel ads](/ads/create-an-ad). These are **catalogs for ads only**. *(Needs a plan with an Ads feature.)*
+
+If the business has a WhatsApp catalog, you don't need one: your ads use the WhatsApp catalog's products.
+
+A business with an ad account but no catalog shows up on **Catalogs** with **Ad account** under its name. To connect one:
+
+1. Open the row's ⋮ menu and click **Connect catalog**.
+2. Choose where the products come from:
+   - **Your WooCommerce store**: WaMatrix.io sends your products to Meta, and keeps them up to date every night.
+   - **A catalog you manage in Meta**: WaMatrix.io reads its products for ads. You keep managing them in Meta.
+3. Choose **Create a new catalog**, or **Use an existing catalog** and pick it from the list.
+
+{/* SCREENSHOT: /commerce/img/ads-catalog-setup.png — The Set up your catalog screen with the product source and the Create a new catalog and Use an existing catalog choices */}
+
+To stop using it, click **Remove** in the row's ⋮ menu. It's removed here only. It stays in Meta Commerce Manager, so you can connect it again later.
+
+## Keeping products up to date
+
+WaMatrix.io copies your products from Meta once a day. If you change a product in Meta Commerce Manager, click **Sync now** to see the change straight away.
 
 ### Your currency
 
 Prices use the currency of your WhatsApp Business account in Meta. You can't pick a different currency for a product.
 
-## Choose what customers see on each number
-
-Under **Shopping on each number** there are two switches for every number:
-
-| Switch | What it does | Starts as |
-| --- | --- | --- |
-| **Shopping cart** | Customers can add products to a cart and send it to you as an order. | On |
-| **Storefront** | Shows a shop icon in the chat and on your WhatsApp business profile. | Off |
-
-Turn off **Shopping cart** if you only want to show products, without taking orders on that number.
-
 ## Disconnect a catalog
 
-Click the red unlink button, then click **Disconnect**.
+Open the **Catalog** panel, click the red unlink button, then click **Disconnect**.
 
 - Orders you already received are kept.
 - Your products stay in Meta. Only the connection to this WhatsApp account is removed.
 - Product messages stop working until you connect a catalog again.
 
+### When you disconnect a WhatsApp number
+
+Your catalog and its products are kept, but hidden. When you connect the number again, they come back.
+
 ## If something goes wrong
 
 | What you see | What to do |
 | --- | --- |
-| "This WhatsApp connection has no catalog permission…" | WaMatrix.io is not allowed to manage your catalog. Reconnect your WhatsApp number and choose **Signup with Catalog** if you see it. Or, in Meta Business Settings, give the system user access to manage catalogs. To create a catalog from WaMatrix.io, it also needs access to manage the business. |
-| "The WhatsApp access token has expired…" | Reconnect this WhatsApp account, then try again. |
+| "This workspace has no catalog permission for this WhatsApp account…" | Meta lets only a business admin manage catalogs. Log in with Facebook as an admin of your business. See [When Meta asks for a business admin](#when-meta-asks-for-a-business-admin). |
+| "The WhatsApp access token has expired…" | Reconnect this WhatsApp account in **Channels**, then try again. |
 | "Meta could not find that catalog…" | Check the catalog ID in Commerce Manager. The catalog must belong to the same business as your WhatsApp account. |
 | "This WhatsApp account already has a catalog…" | Disconnect the current catalog first. A WhatsApp account can have only one. |
+| "This number also uses the WhatsApp Business app…" | Connect or disconnect the catalog in WhatsApp Manager. See [Numbers that also use the WhatsApp Business app](#numbers-that-also-use-the-whatsapp-business-app). |
 | "Meta is limiting requests right now…" | Wait a few minutes and try again. |
-| A red message under the card after a sync | The last product copy failed. Click **Sync now** to try again. |
+| **Reconnect needed** on a row | The connection behind the catalog stopped working. Reconnect the WhatsApp number in **Channels**, or the ad account with Facebook. |
+| A warning icon next to a catalog name | The last sync failed. Point at it to see why, then click **Sync now** to try again. |
+
+## Common questions
+
+<AccordionGroup>
+  <Accordion title="Do I have to set up my catalog myself?">
+    Usually not. When you connect a WhatsApp number, WaMatrix.io connects your catalog, or creates one if you don't have any. You only step in when your business has several catalogs, or when Meta needs a business admin.
+  </Accordion>
+
+  <Accordion title="Can I have more than one catalog?">
+    Yes, one for each WhatsApp account. Meta allows one catalog per WhatsApp account. If you connect several accounts or businesses, each one has its own catalog, and you see them all on **Catalogs**.
+  </Accordion>
+
+  <Accordion title="Do my ads and my chats use the same products?">
+    Yes. When a business has a WhatsApp catalog, its ads use the same products. You add and change them in one place, under [Products](/commerce/products).
+  </Accordion>
+
+  <Accordion title="What happens to my products if I disconnect my number?">
+    They're kept, but hidden. Connect the number again, and your catalog and products come back.
+  </Accordion>
+</AccordionGroup>
 
 ## What's next
 
@@ -110,5 +290,13 @@ Click the red unlink button, then click **Disconnect**.
 
   <Card title="Send products" icon="send" href="/commerce/send-products">
     Send products to customers in chat.
+  </Card>
+
+  <Card title="Orders" icon="receipt" href="/commerce/orders">
+    See the carts customers send you.
+  </Card>
+
+  <Card title="Create an ad" icon="megaphone" href="/ads/create-an-ad">
+    Show your products in a carousel ad.
   </Card>
 </CardGroup>
