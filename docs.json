@@ -156,6 +156,19 @@
             ]
           },
           {
+            "group": "Ads",
+            "pages": [
+              "ads/overview",
+              "ads/connect-ad-account",
+              "ads/create-an-ad",
+              "ads/manage-your-ads",
+              "ads/leads",
+              "ads/conversions",
+              "ads/conversion-events",
+              "ads/audiences"
+            ]
+          },
+          {
             "group": "Commerce",
             "pages": [
               "commerce/overview",

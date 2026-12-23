@@ -1,0 +1,208 @@
+---
+title: "Check what was sent to Meta"
+sidebarTitle: "Conversion events"
+description: "See every lead and sale reported to Meta and what Meta said, report sales from the chat, and upload sales you made in your shop or over the phone."
+icon: "list-checks"
+keywords: ["WhatsMark", "WaMatrix.io", "conversion events", "Meta Conversions API", "offline sales", "upload sales", "report sale to Meta", "Automatic events", "Meta detected lead", "skipped events"]
+---
+
+This page is the log of everything WaMatrix.io told Meta about your ad chats: every lead and sale, and what Meta said back. It also shows the leads and sales Meta found in your chats by itself.
+
+From here you can also tell Meta about sales that happened outside WaMatrix.io, such as in your shop or over the phone.
+
+<Info>
+**Where:** **Ads → Conversion events** · **Plan:** paid (**Meta Conversions**) · **You need:** at least one [conversion rule](/ads/conversions), or a sale you report yourself
+</Info>
+
+## What you get
+
+<CardGroup cols={2}>
+  <Card title="Proof it reached Meta" icon="circle-check">
+    See every event, and if Meta took it.
+  </Card>
+
+  <Card title="Know why something was skipped" icon="circle-help">
+    Every skipped event says why, in plain words.
+  </Card>
+
+  <Card title="Credit for offline sales" icon="store">
+    Upload sales from your shop or phone, so your ads get credit for them.
+  </Card>
+
+  <Card title="Report a sale in one click" icon="mouse-pointer-click">
+    Close a deal in the chat, and tell Meta from the same screen.
+  </Card>
+</CardGroup>
+
+## The two tabs
+
+{/* SCREENSHOT: /ads/img/conversion-events.png — The Conversion events page on the Reported to Meta tab, with the Lead quality and Upload sales buttons at the top and a list of events with their contact, value, match and status */}
+
+| Tab | What it shows |
+| --- | --- |
+| **Reported to Meta** | Every event WaMatrix.io sent to Meta, and what Meta said. |
+| **Detected by Meta** | Leads and sales Meta found in your ad chats by itself. |
+
+The two are always kept apart. A lead Meta found may be the same lead you reported, so the second tab is never added to your numbers. That way nothing is counted twice.
+
+## Reported to Meta
+
+Each row is one event:
+
+| Column | What it shows |
+| --- | --- |
+| **Event** | The Meta event, such as **Purchase**, and the rule or way it was sent. |
+| **Contact** | Who it's about. Click **Open chat** to see the chat. |
+| **Value** | How much it was worth, if it had a value. |
+| **Matched by** | How Meta knows who it is: **Ad click**, **Phone**, **Messenger ID** or **Instagram ID**. |
+| **Status** | What happened to it (see below). |
+| **When** | When it was sent. |
+
+Under **Event**, you see how it was sent: the name of the rule, **Reported from chat**, **Offline upload**, **Automation** or **API**.
+
+### What the status means
+
+| Status | What it means |
+| --- | --- |
+| **Sent** | Meta took the event. |
+| **Pending** | It's waiting to be sent. |
+| **Failed** | Meta refused it. Click the icon to see **What Meta said**. |
+| **Skipped** | WaMatrix.io didn't send it, on purpose. Click the icon to see **Why it was skipped**. |
+
+{/* SCREENSHOT: /ads/img/event-skipped-reason.png — An event row with the Skipped status and the Why it was skipped box open, saying the contact did not come from an ad */}
+
+A **Failed** event has a **Send again** button. Fix the problem Meta named, then click it.
+
+<Note>
+New events can take a while to show in Meta's Events Manager. This list shows them straight away.
+</Note>
+
+To find events, click the filter button. You can filter by **Status** and by **Meta event**. If you have more than one ad account, pick one at the top.
+
+### Why an event was skipped
+
+WaMatrix.io skips an event when Meta wouldn't accept it, or when sending it wouldn't be right.
+
+| Reason | What it means |
+| --- | --- |
+| **Contact did not come from an ad** | The rule only reports contacts from an ad, and this one didn't tap one. |
+| **Ad click is older than 7 days** | They tapped the ad more than 7 days ago. |
+| **The sale is older than 7 days** | Meta only takes recent sales. |
+| **No ad click or phone number to match** | Meta would have no way to know who it is. |
+| **Contact has no WhatsApp conversation** | There's no chat to link the event to. |
+| **WhatsApp ad chat has no click id (Status ads never send one)** | Meta didn't send ad details with this chat. Ads on WhatsApp Status never do. |
+| **A purchase needs a value and a currency** | Give the rule a value. See [Give an event a value](/ads/conversions#give-an-event-a-value). |
+| **Contact replied STOP (not shared with Meta)** | They opted out, so they are never shared. |
+| **Instagram account is connected with Instagram Login** | Reconnect it through its Facebook Page. |
+| **The rule was paused or deleted** | The rule was turned off before the event was sent. |
+| **Monthly conversion-event limit reached** | Your plan's limit for this month is used up. See [Free vs. paid](/getting-started/free-vs-paid). |
+| **Plan no longer includes Meta Conversions** | Your plan changed. |
+| **The contact was deleted** | The contact is gone. |
+
+## Detected by Meta
+
+Meta can spot leads and sales in your ad chats on its own. Meta calls these **Automatic events**. Each row shows the event, the contact, its value and when Meta found it.
+
+{/* SCREENSHOT: /ads/img/detected-by-meta.png — The Detected by Meta tab listing leads and purchases Meta found, each with the contact, value and when it was found */}
+
+To switch it on, go to **Meta WhatsApp Manager → Automatic events**.
+
+<Tip>
+You can start an automation when Meta finds one. In the [Flow Builder](/automation/flow-builder), set the **Trigger Source** to **Meta ads**, then pick **Meta detected a lead** or **Meta detected a purchase**. For example, send a thank-you message, or tell your team.
+</Tip>
+
+## Report a sale from the chat
+
+When you close a deal in the chat, tell Meta right there.
+
+1. Open the chat in **Chat**.
+2. Click the ⋮ menu at the top of the chat, then **Report sale to Meta**.
+
+   {/* SCREENSHOT: /ads/img/chat-menu-report-sale.png — The ⋮ menu at the top of a chat open, with Report sale to Meta highlighted */}
+
+3. Under **What happened**, pick **Purchase**, **Qualified lead** or **Lead**.
+4. For a purchase, enter the **Value** and the **Currency**.
+5. Click **Report**.
+
+{/* SCREENSHOT: /ads/img/report-sale-dialog.png — The Report to Meta window from the chat, with What happened set to Purchase, a Value and Currency entered, and the Report button */}
+
+It shows up on **Reported to Meta** as **Reported from chat**.
+
+You need **Edit** ticked for **Contacts** in your role. See [Roles & Permissions](/core-setup/roles-and-permissions). It works for WhatsApp, Messenger and Instagram chats.
+
+## Upload sales you made offline
+
+Some sales happen in your shop or over the phone, after someone saw your ad. Upload them, so your ads get credit for them too.
+
+<Steps>
+<Step title="Get the sample file">
+  Click **Upload sales**, then **Download sample**. It's a CSV file, which you can open in Excel or Google Sheets.
+</Step>
+
+<Step title="Fill it in">
+  Add one sale per row. Only **phone** is required. You can also add **value**, **currency**, **date**, **order_id** and **event**.
+</Step>
+
+<Step title="Pick the defaults">
+  Choose the **Default event**, such as **Purchase**. Add a **Default currency (optional)**. These are used for rows that leave them empty.
+
+  {/* SCREENSHOT: /ads/img/offline-upload.png — The Upload offline sales panel with a CSV file added, Default event set to Purchase, a Default currency, the Only contacts who came from an ad switch, and the Upload button */}
+
+</Step>
+
+<Step title="Choose who to report">
+  Leave **Only contacts who came from an ad** on to report only people who tapped your ads. Turn it off to also report everyone else, matched by their phone number.
+</Step>
+
+<Step title="Upload">
+  Drop the file in and click **Upload**. You see how many sales were sent, and why any were left out.
+</Step>
+</Steps>
+
+<Check>
+**Upload sales** → **Download sample** → fill in one sale per row → pick the defaults → **Upload**.
+</Check>
+
+<Note>
+A file can have up to 1,000 sales from the last 7 days, and be up to 2 MB. A sale with an **order_id** you uploaded before is never reported twice, so uploading the same file again is safe.
+</Note>
+
+## Common questions
+
+<AccordionGroup>
+  <Accordion title="Why are Meta's numbers different from this list?">
+    Meta can take a while to show new events, and it counts them in its own way. This list shows exactly what WaMatrix.io sent, and what Meta said.
+  </Accordion>
+
+  <Accordion title="Can I fix a failed event?">
+    Yes. Click the icon to see what Meta said, fix the problem, then click **Send again**.
+  </Accordion>
+
+  <Accordion title="Do Meta's own detected leads count in my ads report?">
+    No. They are kept apart, because they may be the same leads and sales you already reported. Counting both would show more than really happened.
+  </Accordion>
+
+  <Accordion title="Is my customers' data safe when I upload sales?">
+    Phone numbers are scrambled before they're sent to Meta. Contacts who replied STOP are never shared.
+  </Accordion>
+</AccordionGroup>
+
+## Where to next
+
+<CardGroup cols={2}>
+  <Card title="Audiences" icon="users" href="/ads/audiences">
+    Show ads again to people who chatted but didn't buy.
+  </Card>
+
+  <Card title="Ads overview report" icon="chart-column" href="/ads/overview#the-ads-overview-report">
+    See the leads, sales and money your ads bring in.
+  </Card>
+
+  <Card title="Flow Builder" icon="workflow" href="/automation/flow-builder">
+    Start an automation when Meta finds a lead.
+  </Card>
+
+  <Card title="Roles & Permissions" icon="shield" href="/core-setup/roles-and-permissions">
+    Choose who can see and report conversions.
+  </Card>
+</CardGroup>

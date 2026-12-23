@@ -1,0 +1,286 @@
+---
+title: "Connect your ad accounts"
+sidebarTitle: "Ad accounts"
+description: "Bring your Meta ad accounts into WaMatrix.io, through your WhatsApp number or with Facebook, and keep them working."
+icon: "plug"
+keywords: ["WhatsMark", "WaMatrix.io", "ad account", "Meta ad account", "connect Facebook", "Facebook login", "ads permission", "disconnect ad account", "Automatic events"]
+---
+
+Your **ad account** is your account in Meta that runs your ads and pays for them. Connect it to WaMatrix.io to see what your ads cost, make new ads and build audiences, all from one place.
+
+<Info>
+**Where:** **Ads → Ad accounts** · **Plan:** paid (any plan with **Ad Performance**, **Ads Manager** or **Ad Audiences**) · **You need:** a Meta ad account with a payment method
+</Info>
+
+## What you get
+
+<CardGroup cols={2}>
+  <Card title="Added on their own" icon="refresh-cw">
+    Ad accounts your WhatsApp number can reach show up without any extra step.
+  </Card>
+
+  <Card title="As many as you need" icon="layers">
+    Connect several ad accounts, even from different businesses.
+  </Card>
+
+  <Card title="Health at a glance" icon="shield-check">
+    See if each account is working, when it last updated, and what to fix.
+  </Card>
+
+  <Card title="Your ads stay yours" icon="lock">
+    Meta keeps billing your own ad account. Nothing changes in Meta until you choose to.
+  </Card>
+</CardGroup>
+
+## Before you start
+
+<AccordionGroup>
+  <Accordion title="A paid plan with an Ads feature" icon="lock">
+    To connect an ad account, your plan needs at least one of **Ad Performance**, **Ads Manager** or **Ad Audiences**. Without one, the page shows **Meta ad features are not in your plan**. Chats from your ads still arrive in [Leads](/ads/leads) on every plan. See [Free vs. paid](/getting-started/free-vs-paid).
+  </Accordion>
+
+  <Accordion title="An ad account in Meta, with a payment method" icon="credit-card">
+    Make the ad account in Meta first, and add a card or other way to pay. Meta won't run ads without one.
+  </Accordion>
+
+  <Accordion title="The ad account is in a business portfolio" icon="building-2">
+    A **business portfolio** is your business's home in Meta, where your Pages, ad accounts and WhatsApp numbers live together. Meta calls it **Business settings**. An ad account that isn't in one can't be connected. Move it into one in Meta first.
+  </Accordion>
+
+  <Accordion title="The Ads permission" icon="key-round">
+    To connect, update or disconnect an ad account, you need the **Manage** box ticked for **Ads** in your role. With only **View**, you can see the page but not change it. See [Roles & Permissions](/core-setup/roles-and-permissions).
+  </Accordion>
+</AccordionGroup>
+
+## Two ways to connect
+
+| Way | Best when | What you do |
+| --- | --- | --- |
+| **Through your WhatsApp number** | Your ad account is in the same Meta business as your WhatsApp number | Nothing. It shows up on its own. |
+| **Connect with Facebook** | The ad account isn't showing up, or belongs to another business | Log in with Facebook and pick the ad accounts. |
+
+You can use both. Every ad account ends up in the same list.
+
+### Way 1: Through your WhatsApp number
+
+When your WhatsApp connection has permission to see ads, WaMatrix.io finds its ad accounts and adds them for you. In the list, they show a green **WhatsApp** label with the name of the number.
+
+If you changed something in Meta, such as giving your WhatsApp connection ads permission, click **Check WhatsApp numbers**. WaMatrix.io looks again, and new ad accounts appear on the list after a short wait.
+
+If a number brings no ad accounts, a yellow box says **Some WhatsApp numbers bring no ad accounts** and tells you why:
+
+{/* SCREENSHOT: /ads/img/whatsapp-no-ad-accounts.png — The yellow Some WhatsApp numbers bring no ad accounts box, naming one WhatsApp number and the reason */}
+
+| What it says | What to do |
+| --- | --- |
+| Its token has no ads permission | Reconnect the WhatsApp number and allow the ads permission when Meta asks. Or use **Connect with Facebook** instead. |
+| No ad accounts were shared with this connection | In Meta, share the ad account with your WhatsApp connection. Or use **Connect with Facebook**. |
+| Could not be checked | Click **Check WhatsApp numbers** to try again. |
+
+### Way 2: Connect with Facebook
+
+<Steps>
+<Step title="Start the connection">
+  Go to **Ads → Ad accounts** and click **Connect with Facebook**. A new page called **Connect your ad account** opens.
+
+  {/* SCREENSHOT: /ads/img/connect-start.png — The Connect your ad account page with the three steps listed and the blue Continue with Facebook button */}
+
+</Step>
+
+<Step title="Log in to Facebook">
+  Click **Continue with Facebook**. A Facebook window opens. Log in as a person who can manage the ad account.
+</Step>
+
+<Step title="Share your ad account and Page">
+  Facebook asks what to share. Pick your ad account, and the Facebook Page your WhatsApp number is linked to. Leave every permission switched on. If you turn one off, some parts of Ads won't work.
+
+  {/* SCREENSHOT: /ads/img/facebook-share.png — Facebook's window asking which ad accounts and Pages to share, with one ad account and one Page ticked and the permissions switched on */}
+
+</Step>
+
+<Step title="Pick the ad accounts to connect">
+  You see each ad account under its business. Tick the ones you want, then click **Connect**. You can connect more later.
+</Step>
+
+<Step title="Back to your list">
+  WaMatrix.io loads your ads and takes you back to **Ad accounts**. The new account has a blue **Facebook login** label.
+
+  {/* SCREENSHOT: /ads/img/ad-accounts-facebook-label.png — The Ad accounts list with a new ad account showing the blue Facebook login label and the Active status */}
+
+</Step>
+</Steps>
+
+{/* SCREENSHOT: /ads/img/connect-pick-accounts.png — The "Pick the ad accounts to connect" step, with two ad accounts listed under their business and the Connect button */}
+
+<Note>
+An ad account marked **Not in a business portfolio** can't be ticked. Move it into a business portfolio in Meta's Business settings, then try again.
+</Note>
+
+<Check>
+Click **Connect with Facebook** → log in → share your ad account and Page → tick the accounts → **Connect**.
+</Check>
+
+## Your list of ad accounts
+
+{/* SCREENSHOT: /ads/img/ad-accounts-list.png — The Ad accounts page with the Check WhatsApp numbers and Connect with Facebook buttons, and a list of ad accounts with their business, label, status and last sync */}
+
+Every ad account you connected is listed with:
+
+- **Ad account**: its name and ID.
+- **Business**: the Meta business it belongs to.
+- **Connected through**: **WhatsApp** or **Facebook login**.
+- **Currency**: the currency Meta bills you in.
+- **Status**: if it's working (see below).
+- **Last sync**: when WaMatrix.io last got your ad numbers from Meta.
+
+### What the status means
+
+| Status | What it means |
+| --- | --- |
+| **Active** | All good. The account is working. |
+| **Not active in Meta** | Meta has turned the account off, so ads can't run. This is often a payment problem. Check the payment method in Meta Ads Manager. |
+| **Needs attention** | Something went wrong. Click the icon next to it to see **Why it needs attention**. |
+
+## One ad account's page
+
+Click an ad account's name, or open the ⋮ menu and click **View account**.
+
+{/* SCREENSHOT: /ads/img/ad-account-page.png — One ad account's page, showing the four boxes at the top, the What you can use list with Ready labels, and the Facebook Pages list */}
+
+At the top you see:
+
+- **Ad account**: the name, ID and business.
+- **Billing currency**: and the account's time zone.
+- **Last sync**: WaMatrix.io updates your numbers every hour, and fully once a night.
+- **Facebook login**: when the login runs out, if it does.
+
+### What you can use
+
+This list shows the 4 things the ad account can do, and if each one is ready:
+
+{/* SCREENSHOT: /ads/img/ad-account-what-you-can-use.png — The What you can use list on an ad account's page, with Spend & ROAS and Ads Manager marked Ready, Audiences marked Needs permission and Product catalog marked Not in your plan */}
+
+| Part | What it does |
+| --- | --- |
+| **Spend & ROAS** | See what each ad costs and what it brings back. |
+| **Audiences** | Send contact lists to Meta to show them ads, or to find similar people. |
+| **Ads Manager** | Create, pause and change the budget of your ads. |
+| **Product catalog** | Show your store products in carousel ads. |
+
+Each part has one of these labels:
+
+- **Ready**: you can use it.
+- **Needs permission**: a permission was switched off when you logged in with Facebook. Reconnect and leave it on.
+- **Not in your plan**: your plan doesn't include it. Click **View plans** to see the plans that do.
+
+### Facebook Pages
+
+Your ads run from one of these Pages. For WhatsApp ads, the Page must be linked to your WhatsApp number. You do that in the Page's settings, under **WhatsApp**.
+
+{/* SCREENSHOT: /ads/img/ad-account-pages.png — The Facebook Pages box on an ad account's page, listing two Pages with their IDs, and the WhatsApp numbers this account's ads can send people to */}
+
+If you see **No Pages were shared**, reconnect and tick the Page in the Facebook window.
+
+### Your WhatsApp numbers
+
+Below the Pages, you see the WhatsApp numbers this ad account's ads can send people to. These are the numbers in the same Meta business.
+
+## Ad accounts from more than one business
+
+You can connect ad accounts from different Meta businesses. Each one stays separate. An ad only uses the WhatsApp numbers and products of its own business. That way, one business's ads never send people to another business's number.
+
+On the other **Ads** pages, pick an ad account at the top to see only its ads, leads and audiences.
+
+## Keep your ad account working
+
+| Button | What it does |
+| --- | --- |
+| **Sync now** | Gets your latest ads and spend from Meta straight away, instead of waiting for the next hourly update. |
+| **Check connection** | Asks Meta if the login still works, and updates the permission list. It shows **Connection checked** when all is well. |
+| **Reconnect with Facebook** | Logs in again. Use it when the login is running out, or a permission is missing. |
+
+{/* SCREENSHOT: /ads/img/ad-account-menu.png — An ad account's ⋮ menu open in the list, showing View account, Sync now, Check connection and Disconnect */}
+
+You find **Sync now** and **Check connection** in each account's ⋮ menu and on the account's page.
+
+<Warning>
+A Facebook login can run out. When it's close, WaMatrix.io shows **The Facebook login expires soon**, with the date. Click **Reconnect with Facebook** before then, so your spend, audiences and ads keep updating.
+</Warning>
+
+## Disconnect an ad account
+
+Disconnecting only removes the ad account from WaMatrix.io. **Nothing changes in Meta.**
+
+1. Open the ad account's ⋮ menu, or its page.
+2. Click **Disconnect**, then confirm.
+
+{/* SCREENSHOT: /ads/img/disconnect-dialog.png — The Disconnect the ad account? window warning that ads already running in Meta keep running and keep spending, with Cancel and Disconnect buttons */}
+
+What happens next:
+
+- Your ads in Meta stay exactly as they are. **Ads that are running keep running and keep spending.** If you want them to stop, pause them before you disconnect.
+- In WaMatrix.io, the account's spend numbers, audiences and ad drafts are removed.
+- The account's product catalog is hidden. It comes back if you connect the account again.
+
+An ad account that came **through your WhatsApp number** has no **Disconnect** button. It leaves when you disconnect that WhatsApp number.
+
+## Leads and sales Meta finds on its own
+
+At the bottom of **Ad accounts**, the **Leads and purchases detected by Meta** box shows if Meta is spotting leads and sales in your ad chats by itself. This works on every plan.
+
+{/* SCREENSHOT: /ads/img/automatic-events-box.png — The Leads and purchases detected by Meta box at the bottom of Ad accounts, with a green badge showing when the last one was found */}
+
+To switch it on, go to **Meta WhatsApp Manager → Automatic events**. When it's working, the box shows when Meta last found one. Until then, it says **Nothing received yet**.
+
+These show up in [Leads](/ads/leads) and [Conversion events](/ads/conversion-events). WaMatrix.io keeps them apart from the leads and sales you report, so nothing is counted twice.
+
+## If something goes wrong
+
+| What you see | What to do |
+| --- | --- |
+| **Facebook could not be opened** | Try **Connect with Facebook** again. If it keeps happening, contact support. |
+| **Connecting with Facebook is not set up yet** | Ad accounts your WhatsApp number can reach still appear. To connect others, contact support. |
+| **The last sync failed** | Click **Try again**. If it fails again, click **Check connection**. |
+| **This ad account is not active in Meta** | Ads can't run until it is. Check the payment method in Meta Ads Manager. |
+| **Needs permission** next to a part | Click **Reconnect with Facebook** and leave every permission switched on. |
+| **The ad account login expired. Reconnect it.** | Click **Reconnect with Facebook**. For an account that came through WhatsApp, reconnect the WhatsApp number. |
+
+## Common questions
+
+<AccordionGroup>
+  <Accordion title="Does connecting cost anything extra?">
+    No. Connecting is part of your plan. Meta charges you only for the ads you run, from your own ad account.
+  </Accordion>
+
+  <Accordion title="Will WaMatrix.io change my ads in Meta?">
+    Only when you ask it to, for example when you publish, pause or change an ad in **Ads Manager**. Connecting an account changes nothing in Meta.
+  </Accordion>
+
+  <Accordion title="My ad account doesn't show up. What do I do?">
+    Click **Check WhatsApp numbers** first. If it still doesn't appear, use **Connect with Facebook** and log in as a person who can manage that ad account.
+  </Accordion>
+
+  <Accordion title="Who on my team can connect an ad account?">
+    Anyone whose role has the **Manage** box ticked for **Ads**. See [Roles & Permissions](/core-setup/roles-and-permissions).
+  </Accordion>
+</AccordionGroup>
+
+## Where to next
+
+<CardGroup cols={2}>
+  <Card title="Create an ad" icon="megaphone" href="/ads/create-an-ad">
+    Make a WhatsApp ad step by step, or with AI.
+  </Card>
+
+  <Card title="Manage your ads" icon="sliders-horizontal" href="/ads/manage-your-ads">
+    Pause ads, change budgets, and sort new leads with rules.
+  </Card>
+
+  <Card title="Leads" icon="messages-square" href="/ads/leads">
+    See every chat that came from an ad.
+  </Card>
+
+  <Card title="Audiences" icon="users" href="/ads/audiences">
+    Show ads to your own contacts.
+  </Card>
+</CardGroup>

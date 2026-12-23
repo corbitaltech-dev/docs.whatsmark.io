@@ -1,0 +1,235 @@
+---
+title: "Show ads to your own contacts"
+sidebarTitle: "Audiences"
+description: "Turn your contact lists into Meta audiences, so you can show ads to past chats, leave out buyers, or reach new people who are like your best customers."
+icon: "users"
+keywords: ["WhatsMark", "WaMatrix.io", "ad audiences", "Custom Audience", "Lookalike", "retargeting", "Meta audiences", "exclude buyers", "customer list"]
+---
+
+An **audience** is a list of people you choose to show an ad to. With audiences, you can show an ad again to people who chatted but didn't buy, leave out people who already bought, or let Meta find new people who are like your best customers.
+
+WaMatrix.io builds these lists from your contacts and sends them to Meta for you. With daily sync, they stay up to date by themselves.
+
+<Info>
+**Where:** **Ads → Audiences** · **Plan:** paid (**Ad Audiences**) · **You need:** a connected ad account
+</Info>
+
+## What you get
+
+<CardGroup cols={2}>
+  <Card title="Win back people who chatted" icon="rotate-ccw">
+    Show an ad again to people who messaged you from an ad but didn't buy.
+  </Card>
+
+  <Card title="Stop paying for buyers" icon="ban">
+    Leave out people who already bought, so your money goes on new customers.
+  </Card>
+
+  <Card title="Find more people like your best" icon="sparkles">
+    A lookalike finds new people who are like the people in your list.
+  </Card>
+
+  <Card title="Lists that keep themselves fresh" icon="refresh-cw">
+    With daily sync, new contacts join and removed ones leave, every night.
+  </Card>
+</CardGroup>
+
+## Words you'll see
+
+| Word | What it means |
+| --- | --- |
+| **Audience** | A list of people you choose to show an ad to, or to leave out. |
+| **Retargeting** | Showing an ad again to people who already know you, such as past chats. |
+| **Lookalike** | New people Meta finds who are like the people in one of your audiences. |
+| **Matched** | When Meta finds a person from your list on Facebook or Instagram. Only matched people can see your ad. |
+
+## Before you start
+
+<AccordionGroup>
+  <Accordion title="A paid plan with Ad Audiences" icon="lock">
+    Without it, the page shows **Audiences are not in your plan**. See [Free vs. paid](/getting-started/free-vs-paid).
+  </Accordion>
+
+  <Accordion title="A connected ad account" icon="plug">
+    Audiences are made inside your own ad account, so connect it first. On its page, **Audiences** should say **Ready**. See [Connect your ad accounts](/ads/connect-ad-account).
+  </Accordion>
+
+  <Accordion title="Enough people in the list" icon="users">
+    Meta needs at least 100 matched people before you can use an audience in an ad. This is Meta's rule. A small list may match fewer people than it has.
+  </Accordion>
+
+  <Accordion title="The Ads permission" icon="key-round">
+    To add, sync or delete audiences, you need **Manage** ticked for **Ads** in your role. See [Roles & Permissions](/core-setup/roles-and-permissions).
+  </Accordion>
+</AccordionGroup>
+
+## Who can be in an audience
+
+| Who is in it | Good for |
+| --- | --- |
+| **Contact group** | Everyone in one of your [groups](/core-setup/groups), such as "VIP customers". |
+| **Contact label** | Everyone with one [label](/core-setup/labels), such as "Interested". |
+| **Contact status** | Everyone with one [status](/core-setup/statuses), such as "Won". |
+| **Everyone who chatted from an ad** | Showing a new offer to people who already messaged you from an ad. |
+| **Ad chats that did not buy** | Winning back people who chatted but didn't buy. |
+| **Customers who bought** | Leaving out buyers, or making a lookalike of your best customers. |
+
+## Add an audience
+
+<Steps>
+<Step title="Start a new audience">
+  Go to **Ads → Audiences** and click **Add audience**.
+</Step>
+
+<Step title="Name it">
+  Give it a **Name** you'll recognise, such as "Ad leads who didn't buy".
+</Step>
+
+<Step title="Choose who is in it">
+  Under **Who is in it**, pick one of the options above. For a group, label or status, pick which one.
+</Step>
+
+<Step title="Keep it up to date">
+  Leave **Daily sync** on. Every night, new contacts join the audience and removed ones leave.
+</Step>
+
+<Step title="Save">
+  Click **Save**. WaMatrix.io sends the list to Meta. Meta then needs some time to match the people.
+</Step>
+</Steps>
+
+<Check>
+**Add audience** → name it → pick who is in it → keep **Daily sync** on → **Save**.
+</Check>
+
+{/* SCREENSHOT: /ads/img/add-audience.png — The Add audience panel with a Name, Who is in it set to Ad chats that did not buy, and the Daily sync switch turned on */}
+
+<Note>
+Your contacts' privacy is protected. Phone numbers and emails are scrambled before they leave WaMatrix.io. Contacts who opted out of marketing are never uploaded.
+</Note>
+
+## Make a lookalike
+
+A lookalike finds new people who are like the people in one of your audiences. For example, make one from **Customers who bought** to reach people who are likely to buy too.
+
+1. Open the audience's ⋮ menu and click **Add lookalike**.
+2. Enter a **Country code**: two letters, such as **IN** or **US**. A lookalike works in one country.
+3. Choose the **Size (%)**, from 1 to 20.
+4. Click **Save**.
+
+{/* SCREENSHOT: /ads/img/lookalike.png — The Add lookalike panel with Country code set to IN and Size (%) set to 1, and the Save button */}
+
+| Size | What you get |
+| --- | --- |
+| **1%** | The closest match to your list. Fewer people, but most like them. |
+| **Bigger** | More people, but less like your list. |
+
+While Meta builds it, the lookalike shows **Building in Meta**.
+
+<Note>
+You can't make a lookalike from another lookalike. Start from one of your own audiences.
+</Note>
+
+## Your audiences
+
+The list shows every audience:
+
+| Column | What it shows |
+| --- | --- |
+| **Audience** | Its name, and who is in it. |
+| **Size** | About how many people Meta matched. |
+| **Status** | **Waiting**, **Uploading**, **Synced** or **Sync failed**. |
+| **Last sync** | When it was last sent to Meta. **Not yet** means it hasn't been sent. |
+| **Daily sync** | A switch to turn the nightly update on or off. |
+
+{/* SCREENSHOT: /ads/img/audiences-list.png — The Your audiences list with three audiences, showing their Size, Synced status, Last sync and Daily sync switch, and one audience's ⋮ menu open */}
+
+If a sync fails, click the icon next to **Sync failed** to see **Why the sync failed**.
+
+Each audience's ⋮ menu has:
+
+- **Sync now**: send the latest contacts to Meta straight away.
+- **Add lookalike**: make a lookalike of it.
+- **Delete**: remove it.
+
+If you have more than one ad account, pick one at the top. Each audience lives in one ad account.
+
+### Audiences you made in Meta
+
+Audiences you made in Meta's own Ads Manager show up here too, marked **Made in Meta**. You can use them in your ads, and refresh their size with **Refresh size**. To change who is in them, or to delete them, use Meta. Their **Daily sync** column says **Meta keeps it fresh**.
+
+{/* SCREENSHOT: /ads/img/audiences-made-in-meta.png — An audience marked Made in Meta · Customer list in the list, with Meta keeps it fresh in the Daily sync column */}
+
+Made a new one in Meta? Click **Refresh from Meta** to see it here.
+
+## Delete an audience
+
+Open its ⋮ menu, click **Delete**, then confirm.
+
+{/* SCREENSHOT: /ads/img/delete-audience.png — The Delete this audience? window explaining the audience and its lookalikes are deleted here and in Meta, with Cancel and Delete buttons */}
+
+<Warning>
+Deleting removes the audience, and its lookalikes, both here and in your Meta ad account. Ads that use it lose that targeting. Your contacts aren't touched.
+</Warning>
+
+## Use an audience in an ad
+
+When you [create an ad](/ads/create-an-ad), go to the **Audience** step:
+
+- **Show to these audiences**: only people in your audiences see the ad.
+- **Leave out these audiences**: these people never see the ad.
+
+{/* SCREENSHOT: /ads/img/ad-audience-step.png — The Audience step of Create an ad with Show to these audiences set to a lookalike and Leave out these audiences set to Customers who bought */}
+
+<Tip>
+A good first set-up: show your ad to a lookalike of **Customers who bought**, and leave out **Customers who bought** themselves. You reach new people like your buyers, and don't pay to reach people who already bought.
+</Tip>
+
+## If something goes wrong
+
+| What you see | What to do |
+| --- | --- |
+| **Audiences can be seen but not changed** | The ad account was connected without a permission. Reconnect it and leave every permission switched on. See [Connect your ad accounts](/ads/connect-ad-account#keep-your-ad-account-working). |
+| **Connect your Meta ad account** | Audiences live in your ad account. Connect one first. |
+| **Sync failed** | Click the icon to see why, then click **Sync now** to try again. |
+| The audience isn't in the ad's list | Meta may still be matching it, or fewer than 100 people matched. Wait a little, or add more people to it. |
+
+## Common questions
+
+<AccordionGroup>
+  <Accordion title="Can my customers see they're in an audience?">
+    No. Audiences are private to your ad account. People only see your ad.
+  </Accordion>
+
+  <Accordion title="Why is the size smaller than my list?">
+    Meta can only match people who use Facebook or Instagram with the same phone number or email. Not everyone in your list will match.
+  </Accordion>
+
+  <Accordion title="Are contacts who opted out included?">
+    No. Contacts who opted out of marketing are never uploaded to Meta.
+  </Accordion>
+
+  <Accordion title="Can I use audiences on ads I make in Meta?">
+    Yes. Audiences are made in your own ad account, so you can pick them in Meta's Ads Manager too.
+  </Accordion>
+</AccordionGroup>
+
+## Where to next
+
+<CardGroup cols={2}>
+  <Card title="Create an ad" icon="megaphone" href="/ads/create-an-ad">
+    Use your audience in a new ad.
+  </Card>
+
+  <Card title="Groups" icon="users-round" href="/core-setup/groups">
+    Put contacts in groups, to turn into audiences.
+  </Card>
+
+  <Card title="Labels" icon="tag" href="/core-setup/labels">
+    Tag contacts, to build audiences from them.
+  </Card>
+
+  <Card title="Opt-out" icon="bell-off" href="/settings/opt-out">
+    See how contacts stop marketing messages.
+  </Card>
+</CardGroup>

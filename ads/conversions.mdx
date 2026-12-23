@@ -1,0 +1,266 @@
+---
+title: "Tell Meta which chats became customers"
+sidebarTitle: "Conversions"
+description: "Report leads, bookings and sales from your ad chats back to Meta, so it shows your ads to more people who actually buy."
+icon: "trending-up"
+keywords: ["WhatsMark", "WaMatrix.io", "Meta Conversions API", "conversions", "conversion rules", "report sales to Meta", "lead quality", "Purchase event", "Click-to-WhatsApp conversions", "test events"]
+---
+
+Meta shows your ads to people it thinks will tap them. But it can't see what happens in the chat afterwards. When you tell Meta "this chat became a lead" or "this chat bought something", it learns who your real customers are, and shows your ads to more people like them.
+
+You don't have to do this by hand. Add a **conversion rule** once, and WaMatrix.io tells Meta every time it happens.
+
+<Info>
+**Where:** **Ads → Conversions** · **Plan:** paid (**Meta Conversions**) · **You need:** a connected WhatsApp number, Facebook Page or Instagram account
+</Info>
+
+## What you get
+
+<CardGroup cols={2}>
+  <Card title="Ads that find buyers" icon="target">
+    Meta learns from your real sales, not just from taps, and finds more people who buy.
+  </Card>
+
+  <Card title="Set it once" icon="repeat">
+    A rule reports every matching lead or sale for you, from then on.
+  </Card>
+
+  <Card title="Real numbers in your report" icon="chart-column">
+    Your reported leads and sales fill in the **Leads**, **Sales** and **Revenue** in your [ads report](/ads/overview#the-ads-overview-report).
+  </Card>
+
+  <Card title="Safe to test" icon="flask-conical">
+    Try your rules in test mode first. Nothing counts until you go live.
+  </Card>
+</CardGroup>
+
+## Words you'll see
+
+| Word | What it means |
+| --- | --- |
+| **Conversion** | Something good that happened after an ad, such as a lead, a booking or a sale. |
+| **Event** | One conversion you tell Meta about, such as one sale. |
+| **Conversion rule** | "When this happens in my business, tell Meta it was this event." |
+| **Dataset** | The place in Meta where your events are kept. Meta makes it for you the first time an event is sent. |
+
+## Before you start
+
+<AccordionGroup>
+  <Accordion title="A paid plan with Meta Conversions" icon="lock">
+    Without it, the page shows **Meta Conversions is not in your plan**. Your plan may also limit how many events you can send each month. See [Free vs. paid](/getting-started/free-vs-paid).
+  </Accordion>
+
+  <Accordion title="A connected number, Page or Instagram account" icon="message-circle">
+    Events are sent through the WhatsApp number, Facebook Page or Instagram account the ad chats come in on. Connect at least one in **Channels**.
+  </Accordion>
+
+  <Accordion title="Ads that open a chat" icon="megaphone">
+    Run ads that open a WhatsApp, Messenger or Instagram chat. Chats from these ads show a **From ad** label. Those are the chats WaMatrix.io can report. See [Leads](/ads/leads).
+  </Accordion>
+
+  <Accordion title="The Settings permission" icon="key-round">
+    To see this page, you need **View** ticked for **Settings** in your role. To add or change rules, you need **Edit** too. See [Roles & Permissions](/core-setup/roles-and-permissions).
+  </Accordion>
+</AccordionGroup>
+
+## The fast way: Lead quality
+
+Lead quality adds a ready-made set of rules in one go. It reports each step, from first chat to sale. Meta then looks for more people like your best leads, not just people who tap.
+
+1. Go to **Ads → Conversion events** and click **Lead quality**.
+2. Pick the **Status that means qualified**: the contact status your team uses for a serious lead, such as "Interested".
+3. Click **Save**.
+
+{/* SCREENSHOT: /ads/img/lead-quality.png — The Optimise for quality leads panel showing the three rules it adds, and the Status that means qualified dropdown set to Interested */}
+
+It adds these rules:
+
+| Rule | When it reports |
+| --- | --- |
+| **Lead submitted** | A chat starts from an ad. |
+| **Qualified lead** | The contact reaches the status you picked. |
+| **Purchase** | A WooCommerce order is paid. Only added when your store is connected. |
+
+Rules you already have are kept.
+
+<Tip>
+No online store? Report sales from the chat with **Report sale to Meta**, or upload them in one go. See [Conversion events](/ads/conversion-events).
+</Tip>
+
+## Add a conversion rule
+
+<Steps>
+<Step title="Start a new rule">
+  Go to **Ads → Conversions** and click **Add conversion rule**.
+</Step>
+
+<Step title="Name it">
+  Give it a **Name** you'll recognise, such as "Paid order → Purchase".
+</Step>
+
+<Step title="Pick what happens in your business">
+  Under **When**, pick the moment to report. See [What can start a rule](#what-can-start-a-rule).
+</Step>
+
+<Step title="Pick the Meta event">
+  Under **Report to Meta as**, pick what Meta should call it, such as **Purchase** or **Lead submitted**.
+</Step>
+
+<Step title="Add a value, if it has one">
+  Under **Value**, choose how much the event was worth. See [Give an event a value](#give-an-event-a-value).
+</Step>
+
+<Step title="Save">
+  Click **Save**. From now on, every match is reported to Meta once.
+</Step>
+</Steps>
+
+<Check>
+**Add conversion rule** → name it → pick **When** → pick the Meta event → add a value → **Save**.
+</Check>
+
+{/* SCREENSHOT: /ads/img/conversion-rule-sheet.png — The Add conversion rule panel with Name, When, Report to Meta as and Value filled in, and the Only contacts from an ad switch turned on */}
+
+### What can start a rule
+
+| When | Good for |
+| --- | --- |
+| **A chat started from an ad** | Telling Meta about every new lead from an ad. |
+| **Contact status changed to…** | When your team marks a contact as serious, booked or won. You pick the status. |
+| **Lead captured (forms, Facebook Lead Ads, IndiaMART)** | Leads that come in from a form or a lead app. |
+| **Appointment booked** | Bookings made through WaMatrix.io. |
+| **WooCommerce order paid (processing or completed)** | Shops on WooCommerce. |
+| **WooCommerce order cancelled or refunded** | Orders that didn't go through. |
+
+WooCommerce rules need your store to be connected. See [WooCommerce](/settings/woocommerce).
+
+### Which Meta event to pick
+
+You can pick from 14 events. The ones most businesses use:
+
+| Meta event | Use it for |
+| --- | --- |
+| **Lead submitted** | Someone showed interest. |
+| **Qualified lead** | A serious lead, worth following up. |
+| **Purchase** | A sale. |
+| **Order created**, **shipped**, **delivered**, **canceled** | Steps of an order. |
+| **Cart abandoned** | Someone left without paying. |
+
+### Give an event a value
+
+A value tells Meta how much an event was worth. That way, Meta can look for people who spend more.
+
+| Value | What it sends |
+| --- | --- |
+| **No value** | Just that it happened. |
+| **Order total** | The amount of the order. For WooCommerce rules. |
+| **Fixed value** | The same **Amount** every time, in the currency you pick. |
+| **From a contact field** | The number saved in a [custom field](/core-setup/custom-fields) on the contact, such as a deal value. |
+
+{/* SCREENSHOT: /ads/img/rule-value.png — The Value dropdown in the conversion rule panel open, showing No value, Order total, Fixed value and From a contact field */}
+
+<Note>
+A **Purchase** always needs a value and a currency. Without one, Meta doesn't accept it.
+</Note>
+
+### Only contacts from an ad
+
+This switch is on by default. Then a rule only reports a contact who tapped one of your ads in the last 7 days.
+
+Turn it off to also report other contacts. Meta then matches them by their phone number, which is scrambled before it's sent. For this to work, set the **Facebook Page of the ads** in the account's settings (see below).
+
+## Your connected accounts
+
+The **Connected accounts** list shows every WhatsApp number, Facebook Page and Instagram account that can send events, and if each one is ready:
+
+| Status | What it means |
+| --- | --- |
+| **Ready** | Events from this account reach Meta. |
+| **Missing permission** | Meta didn't give the permission to send events. Reconnect the account and allow every permission. |
+| **Can't report** | Meta can't take events from this account. Point at the label to see **Why it can't report**. |
+| **Not checked** | Click **Check connection** in the account's ⋮ menu. |
+| **Test mode** | A test code is set. Events show in Meta's test screen, but don't count for your ads yet. |
+
+{/* SCREENSHOT: /ads/img/connected-accounts.png — The Connected accounts list with a WhatsApp number marked Ready, a Facebook Page marked Missing permission and an Instagram account marked Test mode */}
+
+Each account's ⋮ menu has:
+
+- **Check connection**: asks Meta if events from this account will get through.
+- **Send test event**: sends one test event, so you can see it arrive in Meta.
+- **Settings**: opens the account's settings.
+
+### Account settings
+
+{/* SCREENSHOT: /ads/img/account-settings.png — The Account settings panel with the Facebook Page of the ads dropdown and the Test event code (optional) box */}
+
+- **Facebook Page of the ads**: the Page this number's ads run from. Meta needs it to accept an event matched by phone number, without an ad click. Choose **No Page (ad clicks only)** if you only report contacts who tapped an ad.
+- **Test event code (optional)**: see below.
+
+## Test before you go live
+
+1. In Meta, open **Events Manager → Test events** and copy the test code.
+2. In WaMatrix.io, open the account's ⋮ menu, click **Settings**, and paste it in **Test event code**.
+3. Click **Send test event**, or wait for a rule to run. The event shows up in Meta's **Test events** screen.
+4. When you're happy, remove the code. Your events now count for your ads.
+
+While the code is set, the account shows **Test mode**.
+
+## Your rules
+
+The **Conversion rules** list shows each rule with:
+
+- **Rule**: its name.
+- **When**: what starts it.
+- **Meta event**: what it tells Meta.
+- **Value**: the value it sends.
+- **Active**: a switch to turn it off and on.
+
+{/* SCREENSHOT: /ads/img/conversion-rules.png — The Conversion rules list with three rules, each showing its When, Meta event, Value and an Active switch */}
+
+To change a rule, open its ⋮ menu and click **Edit**. To remove it, click **Delete**. Events it already sent stay in the log.
+
+To see what each rule sent, and what Meta said, go to [Conversion events](/ads/conversion-events).
+
+## Common questions
+
+<AccordionGroup>
+  <Accordion title="Why should I tell Meta about my sales?">
+    Without it, Meta only knows who tapped your ad. With it, Meta knows who bought, and looks for more people like them. Over time, you get more sales for the same spend.
+  </Accordion>
+
+  <Accordion title="Is the same sale reported twice?">
+    No. Each matching event is reported once.
+  </Accordion>
+
+  <Accordion title="What does Meta get about my customers?">
+    When a phone number is used to match an event, it's scrambled before it leaves WaMatrix.io. Contacts who replied STOP are never shared with Meta.
+  </Accordion>
+
+  <Accordion title="Can I report a sale that happened in my shop?">
+    Yes. Use **Report sale to Meta** in the chat, or upload many sales at once. See [Conversion events](/ads/conversion-events).
+  </Accordion>
+
+  <Accordion title="I added a rule but don't see anything in Meta. Why?">
+    Meta can take a while to show new events. In the meantime, check [Conversion events](/ads/conversion-events). It shows every event WaMatrix.io sent, and why any were skipped.
+  </Accordion>
+</AccordionGroup>
+
+## Where to next
+
+<CardGroup cols={2}>
+  <Card title="Conversion events" icon="list-checks" href="/ads/conversion-events">
+    Check what was sent to Meta, and upload offline sales.
+  </Card>
+
+  <Card title="Audiences" icon="users" href="/ads/audiences">
+    Show ads to people who chatted but didn't buy.
+  </Card>
+
+  <Card title="Ads overview report" icon="chart-column" href="/ads/overview#the-ads-overview-report">
+    See the leads, sales and money your ads bring in.
+  </Card>
+
+  <Card title="Custom fields" icon="text-cursor-input" href="/core-setup/custom-fields">
+    Save a deal value on each contact, to report it to Meta.
+  </Card>
+</CardGroup>

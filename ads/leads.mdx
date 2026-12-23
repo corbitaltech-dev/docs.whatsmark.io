@@ -1,0 +1,172 @@
+---
+title: "See who messaged you from an ad"
+sidebarTitle: "Leads"
+description: "One list of every chat that started from your WhatsApp, Messenger or Instagram ads, with who it is, which ad brought them, and what happened next."
+icon: "messages-square"
+keywords: ["WhatsMark", "WaMatrix.io", "ad leads", "Click-to-WhatsApp leads", "ad chats", "From ad", "free entry point", "lead tracking", "Meta detected lead"]
+---
+
+Every time someone taps one of your ads and messages you, WaMatrix.io adds them to **Leads**. You see who they are, which ad brought them, if someone on your team has picked up the chat, and if they became a lead or bought.
+
+<Info>
+**Where:** **Ads → Leads** · **Plan:** every plan · **You need:** nothing. Chats from ads show up on their own.
+</Info>
+
+## What you get
+
+<CardGroup cols={2}>
+  <Card title="No ad chat gets lost" icon="inbox">
+    Every chat from an ad lands in one list, from WhatsApp, Messenger and Instagram.
+  </Card>
+
+  <Card title="Know which ad worked" icon="target">
+    Each chat shows the ad that brought it, with its picture and headline.
+  </Card>
+
+  <Card title="Spot chats nobody answered" icon="circle-alert">
+    See at a glance which ad chats no one on your team has picked up yet.
+  </Card>
+
+  <Card title="Message for free while you can" icon="clock">
+    See how long you can keep messaging each WhatsApp lead without paying Meta.
+  </Card>
+</CardGroup>
+
+## How a chat gets here
+
+1. Someone taps **Send message** on your Facebook or Instagram ad.
+2. A chat with you opens, and they send their first message.
+3. WaMatrix.io sees that the chat came from an ad, and adds it to **Leads**.
+4. In **Chat**, the chat shows a **From ad** label at the top.
+
+{/* SCREENSHOT: /ads/img/chat-from-ad-label.png — A chat open in Chat with the From ad label at the top, and the card showing the ad's picture, headline and View ad link */}
+
+This works for every ad, whether you made it in WaMatrix.io or in Meta's own Ads Manager. You don't need to connect an ad account for it.
+
+## The numbers at the top
+
+Pick **Last 7 days**, **Last 30 days** or **Last 90 days** at the top of the page. The numbers count chats from that time.
+
+{/* SCREENSHOT: /ads/img/ad-leads.png — The Ad leads page with the five boxes at the top (Ad chats, Not picked up, Free to message, Became leads, Bought) and the list of chats from ads below */}
+
+| Box | What it counts |
+| --- | --- |
+| **Ad chats** | Chats that started from an ad. |
+| **Not picked up** | Ad chats with no person or team on them yet. Reply to these first. |
+| **Free to message** | WhatsApp ad chats you can still message for free. |
+| **Became leads** | Ad chats that became leads, and what share of all ad chats that is. |
+| **Bought** | Ad chats that ended in a sale, and what share of all ad chats that is. |
+
+## The list of chats from ads
+
+Each row is one chat from an ad:
+
+| Column | What it shows |
+| --- | --- |
+| **Contact** | The person's name and number, and the app they used: WhatsApp, Messenger or Instagram. |
+| **Ad** | The ad they tapped, with its picture and headline. |
+| **Clicked** | When they tapped the ad. |
+| **Status** | Their contact status, such as "New" or "Interested". |
+| **Assigned** | Who on your team has the chat, or the team inbox it's in. |
+| **Free window** | How long you can still message them for free (see below). |
+| **Outcome** | How far they got: **Lead**, **Qualified lead**, or **Sale** with the amount. |
+
+{/* SCREENSHOT: /ads/img/leads-row.png — One row in the Leads list, showing the contact with the WhatsApp icon, the ad's picture and headline, the status, the person assigned, a 5d left badge and a Lead outcome */}
+
+On each row:
+
+- **Open chat** opens the chat, so you can reply.
+- **View ad** opens the ad itself.
+
+### Find the chats you want
+
+Click the filter button to show only some chats. You can filter by:
+
+- **Ad**: one ad, or **All ads**.
+- **App**: WhatsApp, Messenger or Instagram, or **All apps**.
+- **Status**: one contact status, or **Any status**.
+- **Who has it**: **Assigned to me**, **Picked up** or **Not picked up**.
+- **Outcome**: **Became a lead**, **Bought** or **No lead or sale yet**.
+- **Free window**: **Still free to message** only.
+
+{/* SCREENSHOT: /ads/img/leads-filters.png — The Leads filters open, with All ads, All apps, Any status, Not picked up, Any outcome and the Still free to message switch */}
+
+Click **Clear filters** to see every chat again. If you have more than one ad account, pick one at the top to see only its chats.
+
+<Tip>
+In **Ads Manager**, the **View leads** option on an ad opens this page with only that ad's chats.
+</Tip>
+
+## The free window
+
+When someone messages you from a WhatsApp ad and you reply within 24 hours, Meta doesn't charge you for your messages to them for **up to 7 days**. Meta calls this a **free entry point**.
+
+The **Free window** column shows how much of that time is left, such as **3d left** or **5h left**. When it's empty, the free time is over.
+
+{/* SCREENSHOT: /ads/img/leads-free-window.png — The Free window column in the Leads list, with green badges such as 6d left and 5h left, and one row with no badge */}
+
+<Note>
+This is a Meta rule, not a WaMatrix.io one, and only Meta decides it. Meta explains it under [free entry point window](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing#free-entry-point-window-fep).
+</Note>
+
+The free window only covers what you pay. You can still only write back in your own words for 24 hours after their last message. After that, send a [template](/messaging/whatsapp-templates). Templates are pre-approved messages, and they're free too while the window is open.
+
+## Where the outcome comes from
+
+**Lead**, **Qualified lead** and **Sale** show up when you report them to Meta. You can do that with [conversion rules](/ads/conversions), or with **Report sale to Meta** in the chat. Until then, the **Outcome** column is empty.
+
+### Leads and sales Meta finds itself
+
+Meta can also spot leads and sales in your ad chats by itself. When it does, the row shows **Meta: lead** or **Meta: sale**.
+
+{/* SCREENSHOT: /ads/img/leads-meta-detected.png — A row in the Leads list showing Meta: lead under the outcome, with the note that Meta found it in the chat on its own */}
+
+These are kept apart from the ones you report. They may be the same lead or sale, so WaMatrix.io never adds them to your numbers. That way nothing is counted twice.
+
+To switch this on, go to **Meta WhatsApp Manager → Automatic events**. It works on every plan. See [Leads and sales Meta finds on its own](/ads/connect-ad-account#leads-and-sales-meta-finds-on-its-own).
+
+## Sort new ad chats for you
+
+You don't have to sort every ad chat by hand. A **lead rule** can give each new chat a group, a label or a status, or hand it to the right person, the moment it starts.
+
+See [Lead rules](/ads/manage-your-ads#lead-rules).
+
+## Common questions
+
+<AccordionGroup>
+  <Accordion title="Do I need a paid plan to see my ad leads?">
+    No. **Leads** works on every plan, including Free Forever. You don't need to connect an ad account either.
+  </Accordion>
+
+  <Accordion title="Someone messaged me from an ad, but they're not in Leads. Why?">
+    WaMatrix.io can only tell a chat came from an ad when Meta says so with the first message. If the person found your number another way, such as from your website, the chat isn't marked as from an ad.
+  </Accordion>
+
+  <Accordion title="Why is the Outcome column empty?">
+    Outcomes show up when you report leads and sales to Meta. Add a conversion rule, or use **Report sale to Meta** in the chat. See [Conversions](/ads/conversions).
+  </Accordion>
+
+  <Accordion title="Why does Meta show a different number of chats?">
+    Meta counts chats in its own way. WaMatrix.io counts the chats that actually reached your inbox from an ad. Both numbers are right. They just count different things.
+  </Accordion>
+</AccordionGroup>
+
+## Where to next
+
+<CardGroup cols={2}>
+  <Card title="Conversions" icon="trending-up" href="/ads/conversions">
+    Tell Meta which chats became customers.
+  </Card>
+
+  <Card title="Conversion events" icon="list-checks" href="/ads/conversion-events">
+    Check what was sent to Meta.
+  </Card>
+
+  <Card title="Audiences" icon="users" href="/ads/audiences">
+    Show ads again to people who chatted but didn't buy.
+  </Card>
+
+  <Card title="Live chat" icon="message-circle" href="/messaging/live-chat">
+    Reply to your ad chats and hand them to your team.
+  </Card>
+</CardGroup>
