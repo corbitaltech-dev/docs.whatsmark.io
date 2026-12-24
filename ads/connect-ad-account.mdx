@@ -65,6 +65,8 @@ You can use both. Every ad account ends up in the same list.
 
 When your WhatsApp connection has permission to see ads, WaMatrix.io finds its ad accounts and adds them for you. In the list, they show a green **WhatsApp** label with the name of the number.
 
+When you connect WhatsApp, Meta's setup asks you to pick an **Ad Account**. The one you pick shows up here on its own. See [Connecting WhatsApp](/core-setup/channels/whatsapp#connecting-whatsapp).
+
 If you changed something in Meta, such as giving your WhatsApp connection ads permission, click **Check WhatsApp numbers**. WaMatrix.io looks again, and new ad accounts appear on the list after a short wait.
 
 If a number brings no ad accounts, a yellow box says **Some WhatsApp numbers bring no ad accounts** and tells you why:
@@ -83,16 +85,20 @@ If a number brings no ad accounts, a yellow box says **Some WhatsApp numbers bri
 <Step title="Start the connection">
   Go to **Ads → Ad accounts** and click **Connect with Facebook**. A new page called **Connect your ad account** opens.
 
-  {/* SCREENSHOT: /ads/img/connect-start.png — The Connect your ad account page with the three steps listed and the blue Continue with Facebook button */}
+  ![The Connect your ad account page listing Log in to Facebook, Share your ad account and the Page your WhatsApp number is linked to, and Pick the ad account to use here, with the blue Continue with Facebook button](/ads/img/connect-start.png)
 
 </Step>
 
 <Step title="Log in to Facebook">
-  Click **Continue with Facebook**. A Facebook window opens. Log in as a person who can manage the ad account.
+  Click **Continue with Facebook**. Facebook's login page opens. Log in as a person who can manage the ad account.
 </Step>
 
 <Step title="Share your ad account and Page">
   Facebook asks what to share. Pick your ad account, and the Facebook Page your WhatsApp number is linked to. Leave every permission switched on. If you turn one off, some parts of Ads won't work.
+
+  Connected with Facebook before? Then Facebook asks **Continue as** and your name instead. Click **Continue** to share the same things as last time, or **Edit settings** to change them.
+
+  ![Facebook's Continue as screen asking if you want to keep your previous settings, with the Edit settings and Continue buttons](/ads/img/facebook-continue-as.png)
 
   {/* SCREENSHOT: /ads/img/facebook-share.png — Facebook's window asking which ad accounts and Pages to share, with one ad account and one Page ticked and the permissions switched on */}
 
@@ -100,17 +106,21 @@ If a number brings no ad accounts, a yellow box says **Some WhatsApp numbers bri
 
 <Step title="Pick the ad accounts to connect">
   You see each ad account under its business. Tick the ones you want, then click **Connect**. You can connect more later.
+
+  ![The Pick the ad accounts to connect step with two ad accounts in INR: one greyed out and marked Not in a business portfolio, the other ready to tick, and the Connect button below](/ads/img/connect-pick-accounts.png)
 </Step>
 
 <Step title="Back to your list">
-  WaMatrix.io loads your ads and takes you back to **Ad accounts**. The new account has a blue **Facebook login** label.
+  The page shows **Connected!** while WaMatrix.io loads your ads, then takes you back to **Ad accounts**.
 
-  {/* SCREENSHOT: /ads/img/ad-accounts-facebook-label.png — The Ad accounts list with a new ad account showing the blue Facebook login label and the Active status */}
+  ![The Connect your ad account page showing a green tick, Connected!, and Your ads are being loaded](/ads/img/connect-ad-account-connected.png)
+
+  The new account has a blue **Facebook login** label.
+
+  ![The Ad accounts list with one ad account connected through Facebook login, in INR, with an Active status and Not synced yet](/ads/img/ad-accounts-facebook-label.png)
 
 </Step>
 </Steps>
-
-{/* SCREENSHOT: /ads/img/connect-pick-accounts.png — The "Pick the ad accounts to connect" step, with two ad accounts listed under their business and the Connect button */}
 
 <Note>
 An ad account marked **Not in a business portfolio** can't be ticked. Move it into a business portfolio in Meta's Business settings, then try again.
@@ -179,7 +189,7 @@ Your ads run from one of these Pages. For WhatsApp ads, the Page must be linked 
 
 ![The Facebook Pages box listing two Pages, with the WhatsApp numbers this account's ads can send people to below](/ads/img/ad-account-pages.png)
 
-If you see **No Pages were shared**, reconnect and tick the Page in the Facebook window.
+If you see **No Pages were shared**, reconnect and tick the Page when Facebook asks what to share.
 
 ### Your WhatsApp numbers
 
@@ -214,7 +224,7 @@ Disconnecting only removes the ad account from WaMatrix.io. **Nothing changes in
 1. Open the ad account's ⋮ menu, or its page.
 2. Click **Disconnect**, then confirm.
 
-{/* SCREENSHOT: /ads/img/disconnect-dialog.png — The Disconnect the ad account? window warning that ads already running in Meta keep running and keep spending, with Cancel and Disconnect buttons */}
+![The Disconnect window for an ad account, saying its spend, audiences and ad drafts are removed here while ads already running in Meta keep running and keep spending, with the Cancel and red Disconnect buttons](/ads/img/disconnect-dialog.png)
 
 What happens next:
 

@@ -40,28 +40,101 @@ You don't need to verify your business with Meta to connect. But verifying is on
 <Step title="Pick a connection method">
   The **Connect a WhatsApp Account** panel opens. It has two tabs:
 
-  <Figure
-    src="/core-setup/channels/img/whatsapp-connect-methods.png"
-    alt="Connect a WhatsApp Account panel shown twice: the Embedded Signup tab with a Standard Signup Launch button, and the Manual tab with fields for channel name, Business Account ID, access token, Meta App ID and Meta App Secret"
-    caption="Image shows the Connect a WhatsApp Account panel with its Embedded Signup and Manual tabs."
-  />
-
-  - **Embedded Signup**: Meta's own pop-up window walks you through it. This is the easiest way.
-    - Click **Launch** next to **Standard Signup**.
-    - In Meta's window, log in to Facebook and choose your business.
-    - Choose or add your WhatsApp number.
-    - Allow the permissions Meta asks for.
-
-    When you finish, WaMatrix.io creates the channel for you.
+  - **Embedded Signup**: Meta's own pop-up window walks you through it. This is the easiest way, and the steps below follow it.
   - **Manual**: use this only if you already have your own Meta app.
     - Enter a **Channel Name** and your **Business Account ID (WABA ID)**.
     - Paste your **Access Token**.
     - Enter your **Meta App ID** and **Meta App Secret**.
     - Click **Connect**.
+
+  On the **Embedded Signup** tab, type a **Channel Name** you'll recognise, such as your shop name. Then click **Connect**.
+
+  <Figure
+    src="/core-setup/channels/img/whatsapp-embedded-channel-name.png"
+    alt="The Connect a WhatsApp Account panel on the Embedded Signup tab, with Sharma Stationery typed in Channel Name and the Connect button at the bottom"
+    caption="Image shows the Embedded Signup tab with a channel name typed in."
+  />
+</Step>
+
+<Step title="Launch Meta's setup">
+  A **Connect WhatsApp** page opens and lists what happens next.
+
+  - Leave **Import existing chats and contacts** ticked if you already use this number in the WhatsApp Business app. Your past chats come in too. This only works while you connect: if you skip it, you can't import them later.
+  - Click **Launch Meta Setup**. Meta's window opens.
+
+  <Figure
+    src="/core-setup/channels/img/whatsapp-launch-meta-setup.png"
+    alt="The Connect WhatsApp page listing three steps, the Import existing chats and contacts box ticked, and the green Launch Meta Setup button"
+    caption="Image shows the Connect WhatsApp page before Meta's window opens."
+  />
+</Step>
+
+<Step title="Go through Meta's window">
+  1. **Log in to Facebook** with the account that manages your business.
+
+     <Figure
+       src="/core-setup/channels/img/meta-facebook-login.png"
+       alt="Facebook's Log in to Facebook form with the email and password boxes and the blue Log in button"
+       caption="Image shows Facebook's login form."
+     />
+
+  2. **Read what you agree to**, then click **Continue**.
+
+     <Figure
+       src="/core-setup/channels/img/meta-signup-start.png"
+       alt="Meta's first screen, Seamlessly connect your account, listing what you'll be able to do and the terms, with the Cancel and Continue buttons"
+       caption="Image shows the first screen of Meta's window."
+     />
+
+  3. **Add your WhatsApp phone number.** Pick a number you already have, or add a new one. Click **Next**.
+
+     <Figure
+       src="/core-setup/channels/img/meta-signup-phone-number.png"
+       alt="Meta's Add your WhatsApp phone number screen with the Phone number dropdown, the country code and the number, and the Next button"
+       caption="Image shows Meta's phone number step."
+     />
+
+  4. **Pick what to share.** Choose your **Business portfolio**, **WhatsApp account**, **Catalog**, **Page** and **Ad Account**. Click **Next**.
+
+     <Figure
+       src="/core-setup/channels/img/meta-signup-business-assets.png"
+       alt="Meta's Select the business assets to share screen with the Business portfolio, WhatsApp account, Catalog, Page and Ad Account dropdowns filled in"
+       caption="Image shows Meta's step for picking what to share."
+     />
+
+  5. **Check your display name.** This is the name customers see in WhatsApp. It must follow WhatsApp's naming guidelines. Click **Next**.
+
+     <Figure
+       src="/core-setup/channels/img/meta-signup-display-name.png"
+       alt="Meta's WhatsApp Business display name screen with the Display name box marked with a green tick and the Next button"
+       caption="Image shows Meta's display name step."
+     />
+
+  6. **Review and confirm.** Meta lists everything you share: your business, WhatsApp account, ad account, Facebook Page and catalog. Click **Confirm**.
+
+     <Figure
+       src="/core-setup/channels/img/meta-signup-review.png"
+       alt="Meta's Review what you'll share screen listing Business, WhatsApp account, Messaging account, Ad account, Facebook page and Catalog, with the Back and Confirm buttons"
+       caption="Image shows Meta's review step."
+     />
+
+  <Tip>
+  WaMatrix.io can also use the catalog and ad account you share here, for [your catalogs](/commerce/catalog) and for your [ad accounts](/ads/connect-ad-account#way-1-through-your-whatsapp-number).
+  </Tip>
+
+  Meta may also open **WhatsApp Manager** in a new tab. You can close it.
 </Step>
 
 <Step title="Check that it's connected">
-  The channel appears in your Channels list with the status **Active**. New WhatsApp messages now arrive in [Chat](/messaging/live-chat).
+  The page shows **Connected!** and takes you back to WaMatrix.io.
+
+  <Figure
+    src="/core-setup/channels/img/whatsapp-signup-connected.png"
+    alt="The Connect WhatsApp page showing a green tick, Connected!, and a note that you're being taken back"
+    caption="Image shows the page you see when the connection worked."
+  />
+
+  The channel appears in your Channels list. It shows **Pending** while WaMatrix.io finishes setting it up, then **Active**. New WhatsApp messages now arrive in [Chat](/messaging/live-chat).
 </Step>
 </Steps>
 
