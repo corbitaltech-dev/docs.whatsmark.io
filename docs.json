@@ -244,7 +244,10 @@
               "settings/woocommerce",
               "settings/facebook-lead-ads",
               "settings/indiamart",
-              "settings/n8n"
+              "settings/n8n",
+              "settings/mcp",
+              "settings/claude",
+              "settings/chatgpt"
             ]
           },
           {

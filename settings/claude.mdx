@@ -1,0 +1,109 @@
+---
+title: "Connect Claude"
+description: "Add WaMatrix.io to Claude from its directory, choose what Claude may do, and manage your WhatsApp contacts, chats and templates by asking."
+icon: "sparkles"
+keywords: ["WhatsMark", "WaMatrix.io", "Claude", "Claude connector", "Wamatrix connector", "MCP", "WhatsApp Claude", "Anthropic"]
+---
+
+Connect Claude to your workspace and ask for what you need: "show me my latest chats", "add this customer to the VIP group", "send the order update to Priya". Claude does it in WaMatrix.io.
+
+WaMatrix.io is listed in Claude's directory under the name **Wamatrix**.
+
+<Note>
+You need a **paid WaMatrix.io plan**, and an owner, admin, or team member who can create API tokens. See [Before you start](/settings/mcp#before-you-start).
+</Note>
+
+## Connect your workspace
+
+<Steps>
+<Step title="Find Wamatrix in Claude">
+  In Claude, open **Plugins** from the sidebar and search for `wamatrix`. Choose **Wamatrix**, the connector **By Corbital**, the company behind WaMatrix.io.
+
+  ![Claude's Plugins page with wamatrix typed in the search box and the Wamatrix connector by Corbital highlighted as the first result](/settings/img/claude-directory-search.png)
+
+  Some accounts show **Customize → Connectors** instead of **Plugins**.
+</Step>
+
+<Step title="Start the connection">
+  Open the listing and click **Connect to Claude** or **Add**. A WaMatrix page opens in your browser.
+</Step>
+
+<Step title="Enter your workspace address">
+  Type the address you use to open WaMatrix.io, such as `yourworkspace.wamatrix.io`, and click **Continue to sign in**. Sign in if you're asked to.
+
+  ![The Connect Claude box under the WaMatrix logo, with an empty Workspace address field showing yourworkspace.wamatrix.io as an example, and a blue Continue to sign in button](/settings/img/claude-workspace-address.png)
+</Step>
+
+<Step title="Choose what Claude may do">
+  Check the ticked boxes, or click **Read only** to let Claude look but not change anything. Then click **Allow access**.
+
+  Details: [Choose what the assistant may do](/settings/mcp#choose-what-the-assistant-may-do)
+</Step>
+
+<Step title="Check that it works">
+  Start a new chat and ask:
+
+  ```text
+  Use Wamatrix to check my WhatsApp connection status.
+  ```
+
+  Claude should name your connected WhatsApp number. If it doesn't use Wamatrix, click **+** in the chat, open **Connectors**, and turn Wamatrix on.
+</Step>
+</Steps>
+
+<Check>
+Search for Wamatrix in Claude, connect it, enter your workspace address, choose the permissions, and ask your first question.
+</Check>
+
+<Info>
+The **Community** badge means the connector was made by a company other than Anthropic, which makes Claude. Anthropic explains its badges in [connector verification](https://claude.com/docs/connectors/verification).
+</Info>
+
+### On a Claude Team or Enterprise plan
+
+A Claude **Owner** adds Wamatrix for the organization first, under **Organization settings → Connectors**. Each person then connects it and signs in with their own WaMatrix.io account.
+
+## Decide when Claude asks first
+
+Claude has its own permission setting for each action. Open **Wamatrix** in your connectors to see them.
+
+For anything that sends or deletes, choose **Always ask**. If you don't see it, choose **Needs approval**. In some modes Claude can use **Needs approval** actions without stopping to ask, so for full control leave **Send messages** unticked when you connect.
+
+## Things to ask
+
+- "Show me my three most recent WhatsApp conversations and tell me who is waiting for a reply."
+- "Find the contacts in the VIP group."
+- "Show me all approved WhatsApp templates."
+- "Send the order_update template to Priya Sharma."
+- "Was the last message to Priya Sharma delivered?"
+
+## If Wamatrix is not in the results
+
+You can add it by its address instead:
+
+1. In Claude, open **Plugins**, click **Add**, and choose **Add custom connector**.
+2. Enter `https://api.wamatrix.io/mcp` and click **Continue**.
+3. Keep the sign-in option Claude suggests, click **Add**, then **Connect**.
+4. Carry on from [Enter your workspace address](#connect-your-workspace).
+
+Claude's steps can change. Anthropic keeps the current ones in [Getting started with connectors](https://claude.com/docs/connectors/getting-started).
+
+## Disconnect Claude
+
+Claude stays connected until you revoke it.
+
+1. In WaMatrix.io, go to **Setup → API Tokens**, open the `⋮` menu next to **Claude (AI assistant)**, and click **Revoke**. Access stops right away.
+2. In Claude, open **Wamatrix** in your connectors and click **Disconnect**.
+
+Something not working? See [Fix common problems](/settings/mcp#fix-common-problems).
+
+## Where to next
+
+<CardGroup cols={2}>
+  <Card title="Connect ChatGPT" icon="messages-square" href="/settings/chatgpt">
+    Use the same workspace from ChatGPT.
+  </Card>
+  <Card title="Business hours" icon="clock" href="/settings/business-hours">
+    Set when you're open, so customers only book times that suit you.
+  </Card>
+</CardGroup>

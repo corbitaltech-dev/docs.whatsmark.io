@@ -1,0 +1,197 @@
+---
+title: "Connect ChatGPT"
+description: "Connect the WaMatrix plugin to ChatGPT, choose what it may do, and look up contacts, read chats and send WhatsApp templates by asking."
+icon: "messages-square"
+keywords: ["WhatsMark", "WaMatrix.io", "ChatGPT", "ChatGPT plugin", "ChatGPT app", "WaMatrix plugin", "MCP", "WhatsApp ChatGPT", "OpenAI"]
+---
+
+Connect ChatGPT to your workspace, mention **@WaMatrix** in a chat, and ask. ChatGPT finds the contact, reads the conversation or sends the template for you.
+
+<Note>
+You need a **paid WaMatrix.io plan**, and an owner, admin, or team member who can create API tokens. See [Before you start](/settings/mcp#before-you-start).
+</Note>
+
+<Info>
+OpenAI is reviewing the WaMatrix plugin. Until it's approved, it may not appear when you search. You can [add it by its address](#if-wamatrix-is-not-in-the-results) instead.
+</Info>
+
+## Connect your workspace
+
+<Steps>
+<Step title="Find WaMatrix in ChatGPT">
+  In ChatGPT, open **Plugins** from the sidebar and search for `wamatrix`. Click **WaMatrix** to open it.
+
+  ![The ChatGPT Plugins page with wamatrix in the search box and WaMatrix as the only result](/settings/img/chatgpt-search.png)
+
+  Not in the results? See [If WaMatrix is not in the results](#if-wamatrix-is-not-in-the-results).
+</Step>
+
+<Step title="Click Connect">
+  Click **Connect**. If you see **Install plugin** first, click that, then connect. A WaMatrix page opens.
+
+  ![The WaMatrix plugin page in ChatGPT with a black Connect button on the right](/settings/img/chatgpt-plugin-connect.png)
+</Step>
+
+<Step title="Enter your workspace address">
+  Type the address you use to open WaMatrix.io and click **Continue to sign in**. Sign in if you're asked to.
+
+  ![The Connect ChatGPT box under the WaMatrix logo, with an empty Workspace address field showing yourworkspace.wamatrix.io as an example, and a blue Continue to sign in button](/settings/img/mcp-workspace-address.png)
+</Step>
+
+<Step title="Choose what ChatGPT may do">
+  ChatGPT can ask for every permission, so check the ticked boxes. Click **Read only** to let it look but not change anything. Then click **Allow access**.
+
+  ![The approval page asking Allow ChatGPT to use this workspace, with every permission ticked and an Allow access button at the bottom right](/settings/img/mcp-approval-page.png)
+
+  Details: [Choose what the assistant may do](/settings/mcp#choose-what-the-assistant-may-do)
+</Step>
+
+<Step title="Try it in a chat">
+  ChatGPT shows **WaMatrix connected**. Click **Try in chat**.
+
+  ![The WaMatrix plugin page in ChatGPT after connecting, with a WaMatrix connected message and Settings and Try in chat buttons](/settings/img/chatgpt-connected.png)
+
+  Ask it to check your WhatsApp connection. It should reply with your connected number.
+
+  ![A new ChatGPT chat with WaMatrix mentioned in the message box, followed by the words check my whatsapp connection status](/settings/img/chatgpt-prompt.png)
+
+  The answer also lists your other connected channels:
+
+  ![ChatGPT's answer listing WhatsApp, Messenger and Instagram as Active, and saying the WhatsApp connection is active, the business is verified and the number has a GREEN quality rating](/settings/img/chatgpt-status-result.png)
+</Step>
+</Steps>
+
+<Check>
+Open WaMatrix in ChatGPT, click Connect, enter your workspace address, choose the permissions, and ask your first question.
+</Check>
+
+### On a ChatGPT Business, Enterprise or Edu plan
+
+Your ChatGPT admin controls which plugins people can use. If WaMatrix shows **Disabled by admin**, ask them to turn it on.
+
+## Look things up
+
+In a new chat, type `@` and pick **WaMatrix**, then ask in your own words. The examples below use a sample contact called Corbital Tech.
+
+### Find a contact
+
+```text
+Find the contact Corbital Tech and show the details.
+```
+
+ChatGPT shows what your workspace has saved, such as the phone number, contact type and marketing consent.
+
+![A ChatGPT answer showing a contact card for Corbital Tech, marked Active, with the contact's type, marketing consent, assigned user, and created and updated dates](/settings/img/chatgpt-contact-result.png)
+
+### Check groups and labels
+
+```text
+Show me the groups and labels assigned to Corbital Tech.
+```
+
+![ChatGPT's answer showing Corbital Tech in one group, wamatrix, with two labels, Wholesale and Returning Customer](/settings/img/chatgpt-groups-labels.png)
+
+### See your recent conversations
+
+```text
+Show me my three most recent WhatsApp conversations.
+```
+
+You get the contact, the last message and the time of the last activity for each one. Messenger and Instagram chats can appear in the list too.
+
+### List your approved templates
+
+```text
+Show me all approved WhatsApp templates.
+```
+
+![ChatGPT's answer listing ten approved WhatsApp templates in a table with each template's name, category and language](/settings/img/chatgpt-templates.png)
+
+<Tip>
+ChatGPT writes its own summary, so it can misread a detail. For anything important, check the contact or chat in WaMatrix.io.
+</Tip>
+
+## Send a message
+
+<Steps>
+<Step title="Ask for the template and the contact by name">
+  ```text
+  Send the order_update template to Corbital Tech.
+  ```
+
+  Use the name of one of your own approved templates.
+</Step>
+
+<Step title="Check it, then allow it">
+  ChatGPT normally asks before it sends. Click **See details** to check the recipient and the template, then click **Allow once**.
+
+  ![ChatGPT asking Allow ChatGPT to use WaMatrix to send a WhatsApp template message to a contact, with Always allow, Deny and Allow once buttons](/settings/img/chatgpt-allow-once.png)
+</Step>
+
+<Step title="See that it was accepted">
+  **Queued** means the message is on its way, not delivered yet. In this example, ChatGPT sent a welcome template.
+
+  ![ChatGPT's answer saying Message queued successfully, with the contact, template, message ID and a status of Queued](/settings/img/chatgpt-message-queued.png)
+</Step>
+
+<Step title="Find it in Live Chat">
+  The message also appears in the customer's chat in WaMatrix.io, like any other message you send.
+
+  ![The Corbital Tech chat in WaMatrix.io with the welcome template sent today on the right, and a notice below that the 24-hour reply window has closed](/settings/img/chatgpt-live-chat.png)
+
+  Details: [Live Chat](/messaging/live-chat)
+</Step>
+
+<Step title="Check that it arrived">
+  ```text
+  Check the delivery status of the last message sent to Corbital Tech.
+  ```
+
+  ![ChatGPT's answer showing the message was sent, delivered and read, with the final status Read by recipient](/settings/img/chatgpt-message-read.png)
+</Step>
+</Steps>
+
+<Warning>
+**Always allow** lets ChatGPT do this again without asking. A sent WhatsApp message can't be taken back from ChatGPT, so use **Allow once** for sending and deleting.
+</Warning>
+
+## When ChatGPT can't do something
+
+ChatGPT can only use the actions WaMatrix.io offers and the permissions you ticked. Here it was asked to delete the WhatsApp activity log. There is no such action, so nothing was deleted.
+
+![ChatGPT replying that it couldn't find a WaMatrix action for deleting WhatsApp activity logs and that no records have been deleted](/settings/img/chatgpt-not-available.png)
+
+See [what an assistant can and can't do](/settings/mcp#what-you-can-ask).
+
+## If WaMatrix is not in the results
+
+Add it by its address on the ChatGPT website:
+
+1. Open **Plugins**, click **Add**, and choose **Add custom MCP server**.
+2. Enter `WaMatrix` as the name and `https://api.wamatrix.io/mcp` as the server URL.
+3. Choose **OAuth** for sign-in, read the notice and tick the box to accept it, then click **Create as a plugin**.
+4. Install the new plugin from your personal plugins, then carry on from [Click Connect](#connect-your-workspace).
+
+If you don't see **Add custom MCP server**, your ChatGPT plan or organization may not have it. OpenAI lists who can use it in [Connecting custom MCP servers](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt).
+
+ChatGPT's steps can change. OpenAI keeps the current ones in [Plugins in ChatGPT](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt).
+
+## Disconnect ChatGPT
+
+ChatGPT stays connected until you revoke it.
+
+1. In WaMatrix.io, go to **Setup → API Tokens**, open the `⋮` menu next to **ChatGPT (AI assistant)**, and click **Revoke**. Access stops right away.
+2. In ChatGPT, go to **Settings → Plugins**, select **WaMatrix**, open the `•••` menu, and click **Disconnect**.
+
+Something not working? See [Fix common problems](/settings/mcp#fix-common-problems).
+
+## Where to next
+
+<CardGroup cols={2}>
+  <Card title="Business hours" icon="clock" href="/settings/business-hours">
+    Set when you're open, so customers only book times that suit you.
+  </Card>
+  <Card title="Opt-out" icon="bell-off" href="/settings/opt-out">
+    Let customers stop your messages with one word.
+  </Card>
+</CardGroup>

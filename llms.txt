@@ -116,6 +116,9 @@ These docs explain how to set up and use WaMatrix.io. Limits and prices for each
 - [Opt-out](https://docs.wamatrix.io/settings/opt-out): Let customers unsubscribe from your marketing messages by replying with a word like STOP.
 - [Read receipts](https://docs.wamatrix.io/settings/read-receipts): Choose whether customers see blue ticks and a typing bubble while your team replies in chat.
 - [WooCommerce](https://docs.wamatrix.io/settings/woocommerce): Connect your WooCommerce store to automatically send WhatsApp messages to your customers.
+- [Use WaMatrix.io in AI assistants](https://docs.wamatrix.io/settings/mcp): Connect Claude or ChatGPT to your workspace, then find contacts, read chats and send WhatsApp templates by asking in plain words.
+- [Connect Claude](https://docs.wamatrix.io/settings/claude): Add WaMatrix.io to Claude from its directory, choose what Claude may do, and manage your WhatsApp contacts, chats and templates by asking.
+- [Connect ChatGPT](https://docs.wamatrix.io/settings/chatgpt): Connect the WaMatrix plugin to ChatGPT, choose what it may do, and look up contacts, read chats and send WhatsApp templates by asking.
 - [Account & Danger Zone](https://docs.wamatrix.io/settings/account-and-danger-zone): What to check before you close your WaMatrix.io workspace, what happens to your account afterwards, and how to close it from Settings → Account.
 - [Profile & Sessions](https://docs.wamatrix.io/settings/profile): Manage your WaMatrix.io profile: change your name, photo and password, turn on two-factor authentication, and sign out devices you don't recognise.
 
